@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Shop sample. Stands alone: nothing from the site's stylesheet or script. Checkout goes to the payment worker (Stripe); no lab connection yet. */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 16px; scrollbar-gutter: stable; }
+    body {
+      margin: 0;
+      background: #fff;
+      color: #111;
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+    img { display: block; }
+    [hidden] { display: none !important; }
+
+    /* top bar: name, sets, cart */
+    .bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      height: 76px;
+      padding: 0 4vw;
+      background: #fff;
+      border-bottom: 1px solid #e7e7e4;
+    }
+    .bar-name {
+      justify-self: start;
+      font-family: 'Urbanist', sans-serif;
+      font-weight: 600;
+      font-size: 1.3rem;
+      letter-spacing: 0.02em;
+    }
+    .bar-sets { display: flex; gap: 3.2vw; }
+    .bar-sets a {
+      padding: 8px 0;
+      border-bottom: 1px solid transparent;
+      font-family: 'Urbanist', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      transition: border-color 0.2s ease;
+    }
+    .bar-sets a:hover { border-bottom-color: #111; }
+    .bar-cart {
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0 8px 8px;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+    .bar-cart svg, .cart-mark svg, .cart-close svg { width: 24px; height: 24px; }
+    .count {
+      min-width: 2ch;
+      font-family: 'Urbanist', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+      text-align: left;
+    }
+
+    /* product cards, 4 across */
+    .shop { padding: 0 4vw 120px; }
+    .set { padding-top: 72px; scroll-margin-top: 76px; }
+    .set-title {
+      margin: 0 0 36px;
+      font-family: 'Urbanist', sans-serif;
+      font-weight: 500;
+      font-size: clamp(28px, 3.2vw, 48px);
+      line-height: 1.1;
+      letter-spacing: 0.04em;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 52px 2vw;
+    }
+    .card { display: block; }
+    .card-pic {
+      position: relative;
+      display: block;
+      aspect-ratio: 4 / 3;
+      background: #f3f3f0;
+      overflow: hidden;
+    }
+    .card-pic img {
+      position: absolute;
+      inset: 9%;
+      width: 82%;
+      height: 82%;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 14px rgba(0,0,0,0.22));
+      transition: transform 0.35s ease;
+    }
+    .card:hover .card-pic img { transform: scale(1.035); }
+    .card-title {
+      display: block;
+      margin-top: 14px;
+      font-family: 'Urbanist', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+    }
+    .card-price {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    /* product screen: picture left two-thirds, buying column right third */
+    .product {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 4vw;
+      align-items: start;
+      padding: 40px 4vw 120px;
+    }
+    .product-pic {
+      position: relative;
+      height: calc(100vh - 76px - 80px);
+      min-height: 420px;
+      background: #f3f3f0;
+    }
+    .product-pic img {
+      position: absolute;
+      inset: 7%;
+      width: 86%;
+      height: 86%;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 26px rgba(0,0,0,0.24));
+    }
+    /* Framed: while Framed is picked, the picture sits in the lab's classic frame (20 mm wide from the front, no mount),
+       black or white, built to the numbers of the two pictures approved 2026-12-10: paper = the picked size, the picture
+       at 80% of its paper, a shadow inside under the top and right sides, the wall shadow to the lower left.
+       The script places the frame and the picture and sets --band (frame width) and --fl (frame's long side), in px. */
+    .product-pic .frame {
+      position: absolute;
+      box-sizing: border-box;
+      border-style: solid;
+      border-width: var(--band);
+      border-color: #0d0d0d #0e0e0e #090909 #080808;
+      background: #efefef;
+      box-shadow:
+        inset calc(var(--band) * -0.164) calc(var(--band) * 0.134) calc(var(--band) * 0.255) rgba(0,0,0,0.36),
+        inset 0 0 calc(var(--band) * 0.276) rgba(0,0,0,0.18),
+        calc(var(--fl) * -0.0213) calc(var(--fl) * 0.0006) calc(var(--fl) * 0.0887) calc(var(--fl) * -0.0079) rgba(0,0,0,0.291),
+        calc(var(--fl) * -0.0227) calc(var(--fl) * 0.0320) calc(var(--fl) * 0.0324) calc(var(--fl) * -0.0006) rgba(0,0,0,0.244);
+    }
+    .product-pic .frame.white { border-color: #f7f7f7 #f8f8f8 #f1f1f1 #f0f0f0; }
+    /* Natural and Silver: tones measured on the lab's own pictures of those two frames (the corner pieces, 2026-12-11) */
+    .product-pic .frame.natural { border-color: #d7bd98 #d5ba94 #c9a980 #c8a77e; }
+    .product-pic .frame.silver { border-color: #b4b5b7 #b6b7b9 #a3a4a6 #a1a2a4; }
+    /* Silver: a flat grey face with a thin bright line along the outer edge, as in the lab's photo of that frame.
+       Natural: each side filled with a strip cut from the lab's own photo of the natural frame (2026-12-11): the lighter arm
+       on top and right, the darker arm on bottom and left; each strip is mirrored end to end so it repeats without a seam.
+       Two layers over the frame's four sides, cut to the mitred corners: ::before = top and bottom, ::after = left and right.
+       --side runs from the outer edge of a side to its inner edge. */
+    .product-pic .frame.silver { --side: rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.7) 7%, rgba(255,255,255,0) 13%, rgba(255,255,255,0) 100%; }
+    .product-pic .frame.silver::before, .product-pic .frame.silver::after,
+    .product-pic .frame.natural::before, .product-pic .frame.natural::after {
+      content: ""; position: absolute; inset: calc(var(--band) * -1); pointer-events: none; background-repeat: no-repeat;
+    }
+    .product-pic .frame.silver::before, .product-pic .frame.natural::before {
+      background-image: linear-gradient(to bottom, var(--side)), linear-gradient(to top, var(--side));
+      background-size: 100% var(--band);
+      background-position: top, bottom;
+      clip-path: polygon(0 0, 100% 0, calc(100% - var(--band)) var(--band), var(--band) var(--band), var(--band) calc(100% - var(--band)), calc(100% - var(--band)) calc(100% - var(--band)), 100% 100%, 0 100%, var(--band) calc(100% - var(--band)), var(--band) var(--band));
+    }
+    .product-pic .frame.silver::after, .product-pic .frame.natural::after {
+      background-image: linear-gradient(to right, var(--side)), linear-gradient(to left, var(--side));
+      background-size: var(--band) 100%;
+      background-position: left, right;
+      clip-path: polygon(0 0, var(--band) var(--band), calc(100% - var(--band)) var(--band), 100% 0, 100% 100%, calc(100% - var(--band)) calc(100% - var(--band)), calc(100% - var(--band)) var(--band), var(--band) var(--band), var(--band) calc(100% - var(--band)), 0 100%);
+    }
+    /* Silver: the light line only on the top and left outer edges, full at the top-left corner, faded out by the far end of each edge */
+    /* plus a darker line on the bottom and right outer edges, full at the bottom-right corner, faded out by the far end of each edge */
+    .product-pic .frame.silver { --dark: rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.22) 7%, rgba(0,0,0,0) 13%, rgba(0,0,0,0) 93.5%, rgba(255,255,255,0.7) 96.5%, rgba(255,255,255,0.7) 100%; }
+    /* inner edges the other way round: top and left inner edges dark, bottom and right inner edges light */
+    .product-pic .frame.silver { --side: rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.7) 7%, rgba(255,255,255,0) 13%, rgba(0,0,0,0) 93.5%, rgba(0,0,0,0.22) 96.5%, rgba(0,0,0,0.22) 100%; }
+    .product-pic .frame.silver::before {
+      background-image: linear-gradient(to bottom, var(--side)), linear-gradient(to top, var(--dark));
+      -webkit-mask-image: linear-gradient(to right, #000, transparent), linear-gradient(to left, #000, transparent);
+      mask-image: linear-gradient(to right, #000, transparent), linear-gradient(to left, #000, transparent);
+      -webkit-mask-size: 100% var(--band); mask-size: 100% var(--band);
+      -webkit-mask-position: top, bottom; mask-position: top, bottom;
+      -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    }
+    .product-pic .frame.silver::after {
+      background-image: linear-gradient(to right, var(--side)), linear-gradient(to left, var(--dark));
+      -webkit-mask-image: linear-gradient(to bottom, #000, transparent), linear-gradient(to top, #000, transparent);
+      mask-image: linear-gradient(to bottom, #000, transparent), linear-gradient(to top, #000, transparent);
+      -webkit-mask-size: var(--band) 100%; mask-size: var(--band) 100%;
+      -webkit-mask-position: left, right; mask-position: left, right;
+      -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    }
+    /* Natural: grain at a quarter strength over the flat wood tone */
+    .product-pic .frame.natural::before, .product-pic .frame.natural::after { opacity: 0.25; }
+    .product-pic .frame.natural::before {
+      background-image: url(images/frame-natural-light-h.jpg), url(images/frame-natural-dark-h.jpg);
+      background-size: auto var(--band);
+      background-repeat: repeat-x;
+    }
+    .product-pic .frame.natural::after {
+      background-image: url(images/frame-natural-dark-v.jpg), url(images/frame-natural-light-v.jpg);
+      background-size: var(--band) auto;
+      background-repeat: repeat-y;
+    }
+    .product-pic .frame[hidden] { display: none; }
+    /* Silver: a sweep of light along the face, a reflection. Bottom rail brightest at its left end, fading out about 62% of
+       the way across; right side brightest at the top, fading out the same distance down. Top rail and left side stay flat. */
+    .product-pic .frame .sheen { display: none; }
+    .product-pic .frame.silver .sheen {
+      display: block; position: absolute; inset: calc(var(--band) * -1); pointer-events: none;
+      background:
+        linear-gradient(to right, rgba(255,255,255,0.275), rgba(255,255,255,0) 62%) bottom / 100% var(--band) no-repeat,
+        linear-gradient(to bottom, rgba(255,255,255,0.55), rgba(255,255,255,0) 62%) right / var(--band) 100% no-repeat;
+      clip-path: polygon(100% 0, 100% 100%, 0 100%, var(--band) calc(100% - var(--band)), calc(100% - var(--band)) calc(100% - var(--band)), calc(100% - var(--band)) var(--band));
+    }
+    /* Unframed: the same placing with no frame around it: the bare white sheet, with the soft shadow a picture has when shown alone. */
+    .product-pic .frame.sheet { background: #fff; box-shadow: none; filter: drop-shadow(0 18px 26px rgba(0,0,0,0.24)); }
+    .product.framed .product-pic img, .product.sheeted .product-pic img { inset: auto; filter: none; }
+    .product-info { padding-top: 10px; }
+    .product-title {
+      margin: 0;
+      font-family: 'Urbanist', sans-serif;
+      font-weight: 500;
+      font-size: clamp(26px, 2.6vw, 40px);
+      line-height: 1.12;
+      letter-spacing: 0.04em;
+      text-wrap: balance;
+    }
+    .product-price {
+      margin: 16px 0 0;
+      font-size: 1.35rem;
+      font-weight: 500;
+    }
+    .product-size {
+      margin: 6px 0 0;
+      font-size: 1rem;
+      color: #555;
+    }
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 36px;
+    }
+    .product-info.bare .choices { margin-top: 0; }
+    .choices[hidden] { display: none; }
+    /* sizes: all in one row, however many a picture has */
+    .choices.sizes { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }
+    /* the form row: Unframed and Framed, each half the row */
+    .choices:not(.sizes):not(.colours):not(.papers) { grid-template-columns: repeat(2, 1fr); }
+    /* the paper row: Lustre, Photo Rag, Watercolour, above the form row */
+    .choices.papers { grid-template-columns: repeat(3, 1fr); }
+    .choices.papers + .choices { margin-top: 10px; }
+    .choices.sizes:not([hidden]) + .choices { margin-top: 10px; }
+    .product-info .choices.colours { grid-template-columns: repeat(4, 1fr); margin-top: 10px; }
+    .choices.sizes button { text-transform: none; letter-spacing: 0.04em; white-space: nowrap; }
+    .product-title[hidden] + .product-price { margin-top: 0; }
+    .choices button {
+      height: 50px;
+      padding: 0;
+      background: #fff;
+      border: 1px solid #cfcfca;
+      border-radius: 0;
+      font-family: 'Urbanist', sans-serif;
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .choices button:hover { border-color: #111; }
+    /* greyed out: the lab makes no frame for this paper and size */
+    .choices button:disabled, .choices button:disabled:hover { color: #b5b5b0; border-color: #e2e2de; cursor: default; }
+    .choices button[aria-pressed="true"] {
+      border-color: #111;
+      box-shadow: inset 0 0 0 1px #111;
+    }
+    .add, .checkout {
+      display: block;
+      width: 100%;
+      height: 56px;
+      padding: 0;
+      background: #111;
+      color: #fff;
+      border: 0;
+      border-radius: 0;
+      font-family: 'Urbanist', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .add { margin-top: 14px; }
+    .add:hover, .checkout:hover { background: #333; }
+    .checkout:disabled { background: #c9c9c5; cursor: default; }
+
+    /* cart panel, slides in from the right */
+    .veil {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0,0,0,0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .veil.on { opacity: 1; pointer-events: auto; }
+    .cart {
+      position: fixed;
+      top: 0;
+      right: 0;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      width: min(440px, 92vw);
+      height: 100vh;
+      background: #fff;
+      box-shadow: -12px 0 40px rgba(0,0,0,0.12);
+      transform: translateX(105%);
+      visibility: hidden;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.35s;
+    }
+    .cart.on {
+      transform: translateX(0);
+      visibility: visible;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
+    }
+    .cart-head {
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      padding: 0 28px;
+      border-bottom: 1px solid #e7e7e4;
+    }
+    .cart-mark { display: inline-flex; align-items: center; gap: 8px; }
+    .cart-close {
+      margin-right: -8px;
+      padding: 8px;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      margin: 0;
+      padding: 0 28px;
+      list-style: none;
+    }
+    .line {
+      display: grid;
+      grid-template-columns: 84px 1fr auto 24px;
+      gap: 16px;
+      align-items: center;
+      padding: 18px 0;
+      border-bottom: 1px solid #eeeeea;
+    }
+    .line-pic {
+      position: relative;
+      width: 84px;
+      height: 63px;
+      background: #f3f3f0;
+    }
+    .line-pic img {
+      position: absolute;
+      inset: 10%;
+      width: 80%;
+      height: 80%;
+      object-fit: contain;
+    }
+    .line-title {
+      display: block;
+      font-family: 'Urbanist', sans-serif;
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+    }
+    .line-form { display: block; font-size: 0.82rem; color: #555; }
+    .line-price { font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+    .line-remove {
+      padding: 4px;
+      background: none;
+      border: 0;
+      color: #777;
+      cursor: pointer;
+    }
+    .line-remove:hover { color: #111; }
+    .line-remove svg { width: 16px; height: 16px; }
+    .cart-foot {
+      flex: none;
+      padding: 22px 28px 28px;
+      border-top: 1px solid #e7e7e4;
+    }
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: 'Urbanist', sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+    }
+    .cart-sum { font-variant-numeric: tabular-nums; }
+    .checkout { margin-top: 18px; }
+
+    /* phones (2026-12-12): name + cart on one line, set names on a second line; cards 2 across; picture above the choices;
+       sizes 3 a row; tighter paper names; cart full width and the screen's real height */
+    @media (max-width: 700px) {
+      .bar { grid-template-columns: 1fr auto; height: auto; padding: 12px 5vw 4px; row-gap: 2px; }
+      .bar-sets { grid-column: 1 / -1; grid-row: 2; justify-self: center; gap: 22px; }
+      .bar-sets a { font-size: 0.7rem; letter-spacing: 0.1em; }
+      .shop { padding: 0 5vw 80px; }
+      .set { padding-top: 44px; scroll-margin-top: 96px; }
+      .set-title { margin-bottom: 24px; }
+      .cards { grid-template-columns: repeat(2, 1fr); gap: 32px 4vw; }
+      .card-title { font-size: 0.78rem; }
+      .card-price { font-size: 0.8rem; }
+      .product { grid-template-columns: 1fr; gap: 24px; padding: 16px 5vw 80px; }
+      .product-pic { height: 60vh; height: 60svh; min-height: 0; }
+      .product-info { padding-top: 0; }
+      .choices.sizes { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); }
+      .choices.papers button { letter-spacing: 0.04em; }
+      .cart { width: 100vw; height: 100vh; height: 100dvh; }
+      .cart-head { padding: 0 5vw; }
+      .cart-items { padding: 0 5vw; }
+      .cart-foot { padding: 18px 5vw calc(22px + env(safe-area-inset-bottom)); }
+      .line { grid-template-columns: 64px 1fr auto 24px; gap: 12px; }
+      .line-pic { width: 64px; height: 48px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="bar-name" href="#">Piet Suess</a>
+  <nav class="bar-sets">
+    <a href="#night-colours-toronto">NIGHT COLOURS TORONTO</a>
+    <a href="#east-van-by-night">EAST VAN BY NIGHT</a>
+  </nav>
+  <button class="bar-cart" type="button" aria-label="Cart" aria-controls="cart" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.3 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.76L20 8H6.2"/><circle cx="9.5" cy="19.5" r="1.25"/><circle cx="17" cy="19.5" r="1.25"/></svg>
+    <span class="count">0</span>
+  </button>
+</header>
+
+<main id="shop" class="shop">
+
+    <!-- Set name, titles, sizes, prices: as written in NCT_Big.pdf -->
+    <section class="set" id="night-colours-toronto">
+      <h2 class="set-title">NIGHT COLOURS TORONTO</h2>
+      <div class="cards">
+        <a class="card" href="#tina-coffee-breakfast" data-item="tina-coffee-breakfast" data-shape="3x2" data-title="TINA COFFEE - BREAKFAST" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5">
+          <span class="card-pic"><img src="images/NCT-02_sm.jpg" alt="TINA COFFEE - BREAKFAST" loading="lazy" decoding="async"></span>
+          <span class="card-title">TINA COFFEE - BREAKFAST</span>
+          <span class="card-price"></span>
+        </a>
+        <a class="card" href="#spray-can-corner" data-item="spray-can-corner" data-shape="3x2" data-title="SPRAY CAN CORNER" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5">
+          <span class="card-pic"><img src="images/NCT-03_sm.jpg" alt="SPRAY CAN CORNER" loading="lazy" decoding="async"></span>
+          <span class="card-title">SPRAY CAN CORNER</span>
+          <span class="card-price"></span>
+        </a>
+        <a class="card" href="#coloring-between-the-lines" data-item="coloring-between-the-lines" data-shape="3x2" data-title="COLORING BETWEEN THE LINES" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5">
+          <span class="card-pic"><img src="images/NCT-04_sm.jpg" alt="COLORING BETWEEN THE LINES" loading="lazy" decoding="async"></span>
+          <span class="card-title">COLORING BETWEEN THE LINES</span>
+          <span class="card-price"></span>
+        </a>
+        <a class="card" href="#little-cross-of-the-arch" data-item="little-cross-of-the-arch" data-shape="3x2" data-title="LITTLE CROSS OF THE ARCH" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5">
+          <span class="card-pic"><img src="images/NCT-05_sm.jpg" alt="LITTLE CROSS OF THE ARCH" loading="lazy" decoding="async"></span>
+          <span class="card-title">LITTLE CROSS OF THE ARCH</span>
+          <span class="card-price"></span>
+        </a>
+        <a class="card" href="#future-moca" data-item="future-moca" data-shape="3x2" data-title="FUTURE MOCA" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5">
+          <span class="card-pic"><img src="images/NCT-06_sm.jpg" alt="FUTURE MOCA" loading="lazy" decoding="async"></span>
+          <span class="card-title">FUTURE MOCA</span>
+          <span class="card-price"></span>
+        </a>
+        <a class="card" href="#colt-paper" data-item="colt-paper" data-shape="3x2" data-title="COLT PAPER" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5">
+          <span class="card-pic"><img src="images/NCT-09_sm.jpg" alt="COLT PAPER" loading="lazy" decoding="async"></span>
+          <span class="card-title">COLT PAPER</span>
+          <span class="card-price"></span>
+        </a>
+        <a class="card" href="#adaptation" data-item="adaptation" data-shape="3x2" data-title="ADAPTATION" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5">
+          <span class="card-pic"><img src="images/NCT_Adaptation_sm.jpg" alt="ADAPTATION" loading="lazy" decoding="async"></span>
+          <span class="card-title">ADAPTATION</span>
+          <span class="card-price"></span>
+        </a>
+        <a class="card" href="#46-years-of-trust" data-item="46-years-of-trust" data-shape="3x2" data-title="46 YEARTS OF TRUST" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5">
+          <span class="card-pic"><img src="images/NCT_46YearsOfTrust_sm.jpg" alt="46 YEARTS OF TRUST" loading="lazy" decoding="async"></span>
+          <span class="card-title">46 YEARTS OF TRUST</span>
+          <span class="card-price"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Set name from EVBN.pdf. No titles, sizes or prices yet -->
+    <section class="set" id="east-van-by-night">
+      <h2 class="set-title">EAST VAN BY NIGHT</h2>
+      <div class="cards">
+        <a class="card" href="#east-van" data-item="east-van" data-shape="1x1">
+          <span class="card-pic"><img src="images/EastVan_IMG_5311.jpg" alt="" loading="lazy" decoding="async"></span>
+          <!-- title: waiting on Piet's words -->
+          <span class="card-price"></span>
+        </a>
+        <a class="card" href="#hurst" data-item="hurst" data-shape="4x3">
+          <span class="card-pic"><img src="images/Hurst_IMG_6313.jpg" alt="" loading="lazy" decoding="async"></span>
+          <!-- title: waiting on Piet's words -->
+          <span class="card-price"></span>
+        </a>
+        <a class="card" href="#shipping-receiving" data-item="shipping-receiving" data-shape="4x3">
+          <span class="card-pic"><img src="images/ShippingReceiving_IMG_6331.jpg" alt="" loading="lazy" decoding="async"></span>
+          <!-- title: waiting on Piet's words -->
+          <span class="card-price"></span>
+        </a>
+        <a class="card" href="#digger" data-item="digger" data-shape="4x3">
+          <span class="card-pic"><img src="images/Digger_IMG_6375.jpg" alt="" loading="lazy" decoding="async"></span>
+          <!-- title: waiting on Piet's words -->
+          <span class="card-price"></span>
+        </a>
+        <a class="card" href="#splat" data-item="splat" data-shape="4x3">
+          <span class="card-pic"><img src="images/Splat_IMG_6376.jpg" alt="" loading="lazy" decoding="async"></span>
+          <!-- title: waiting on Piet's words -->
+          <span class="card-price"></span>
+        </a>
+        <a class="card" href="#grace" data-item="grace" data-shape="4x3">
+          <span class="card-pic"><img src="images/Grace_IMG_6406.jpg" alt="" loading="lazy" decoding="async"></span>
+          <!-- title: waiting on Piet's words -->
+          <span class="card-price"></span>
+        </a>
+        <a class="card" href="#guard-rail" data-item="guard-rail" data-shape="4x3">
+          <span class="card-pic"><img src="images/GuardRail_IMG_6411.jpg" alt="" loading="lazy" decoding="async"></span>
+          <!-- title: waiting on Piet's words -->
+          <span class="card-price"></span>
+        </a>
+        <a class="card" href="#flagged" data-item="flagged" data-shape="4x3">
+          <span class="card-pic"><img src="images/flagged_IMG_6404.jpg" alt="" loading="lazy" decoding="async"></span>
+          <!-- title: waiting on Piet's words -->
+          <span class="card-price"></span>
+        </a>
+        <a class="card" href="#kids" data-item="kids" data-shape="4x3">
+          <span class="card-pic"><img src="images/Kids_IMG_6424.jpg" alt="" loading="lazy" decoding="async"></span>
+          <!-- title: waiting on Piet's words -->
+          <span class="card-price"></span>
+        </a>
+      </div>
+    </section>
+
+</main>
+
+<!-- Product screen: filled from the card that was opened -->
+<section id="product" class="product" hidden>
+  <div class="product-pic"><div class="frame" hidden><div class="sheen"></div></div><img alt=""></div>
+  <div class="product-info">
+    <h1 class="product-title"></h1>
+    <p class="product-price"></p>
+    <p class="product-size"></p>
+    <div class="choices sizes" role="group" hidden></div>
+    <div class="choices papers" role="group">
+      <button type="button" aria-pressed="true">Lustre</button>
+      <button type="button" aria-pressed="false">Photo Rag</button>
+      <button type="button" aria-pressed="false">Watercolour</button>
+    </div>
+    <div class="choices" role="group">
+      <button type="button" aria-pressed="true">Unframed</button>
+      <button type="button" aria-pressed="false">Framed</button>
+    </div>
+    <div class="choices colours" role="group" hidden>
+      <button type="button" aria-pressed="true">Black</button>
+      <button type="button" aria-pressed="false">White</button>
+      <button type="button" aria-pressed="false">Natural</button>
+      <button type="button" aria-pressed="false">Silver</button>
+    </div>
+    <button class="add" type="button">Add to cart</button>
+    <div class="product-about"></div>
+  </div>
+</section>
+
+<!-- Cart panel -->
+<div class="veil"></div>
+<aside id="cart" class="cart" aria-hidden="true">
+  <div class="cart-head">
+    <span class="cart-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.3 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.76L20 8H6.2"/><circle cx="9.5" cy="19.5" r="1.25"/><circle cx="17" cy="19.5" r="1.25"/></svg><span class="count">0</span></span>
+    <button class="cart-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <ul class="cart-items"></ul>
+  <div class="cart-foot">
+    <div class="cart-total"><span>Total</span><span class="cart-sum">$0.00</span></div>
+    <button class="checkout" type="button" disabled>Checkout</button>
+  </div>
+</aside>
+
+<script>
+  // Shop sample. A card's address (#name) opens its product screen; the cart lives in this browser only.
+  // Checkout hands the cart to the payment worker (pietsuess-shop-worker), which sends the buyer to Stripe's payment page.
+  (function () {
+    var shop = document.getElementById('shop');
+    var product = document.getElementById('product');
+    var cards = {}, sets = {};
+    document.querySelectorAll('.card').forEach(function (c) { cards[c.getAttribute('data-item')] = c; });
+    document.querySelectorAll('.set').forEach(function (s) { sets[s.id] = s; });
+
+    var pImg = product.querySelector('.product-pic img');
+    var pInfo = product.querySelector('.product-info');
+    var pTitle = product.querySelector('.product-title');
+    var pPrice = product.querySelector('.product-price');
+    var pSize = product.querySelector('.product-size');
+    var sizes = product.querySelector('.choices.sizes');
+    var papers = product.querySelector('.choices.papers');
+    var forms = product.querySelector('.choices:not(.sizes):not(.papers)');
+    var colours = product.querySelector('.choices.colours');
+    var pFrame = product.querySelector('.product-pic .frame');
+    var pAbout = product.querySelector('.product-about');
+    var current = null;
+    var gridScroll = 0;
+
+    // Sizes and prices by picture shape, one table for cards, product screen and cart.
+    // Price in Canadian dollars, as written in the table (2026-12-12): (m x the lab's charge for the item + the lab's shipping charge),
+    // m = 3, 2.5, 2, 1.75 from the smallest size up; x RATE, rounded up; + 30 cents, / 0.963 for Stripe's foreign-card fee, rounded up;
+    // a size at or under the one below = that one + $10. Unframed: raised where needed so at least this is kept after lab + Stripe:
+    // 3x2 $35, 50, 70, 90, 110; 4x3 and 1x1 $35, 50, 80, 110. Prodigi quoted 2026-12-10/11; shipping = the higher of Canada and US. Tax is not in it.
+    // A card without data-shape keeps the size and price written on it.
+    var RATE = 1.4288;   // one US dollar in Canadian dollars, Bank of Canada daily average for 2026-12-09
+    // price[paper][form][size]: null = the lab makes no frame for that paper and size (Framed is greyed out there).
+    // Papers and frames quoted 2026-12-11 (frames: classic, no mount, acrylic). canvas: Canvas is off; its old prices, kept
+    // for the four sizes from the smallest before 12” x 8” came in.
+    var SHAPES = {
+      '3x2': { sizes: ['12” x 8”', '18” x 12”', '24” x 16”', '30” x 20”', '36” x 24”'],
+               price: { 'Photo Rag':   { Unframed: [85, 109, 137, 173, 235], Framed: [335, 470, 491, 617, 688] },
+                        'Lustre':      { Unframed: [79, 97, 121, 151, 207], Framed: [311, 418, 428, 544, 625] },
+                        'Watercolour': { Unframed: [73, 109, 142, 179, 247], Framed: [324, 460, 470, 574, 658] } },
+               canvas: [112, 145, 186, 260] },
+      '4x3': { sizes: ['16” x 12”', '24” x 18”', '32” x 24”', '40” x 30”'],
+               price: { 'Photo Rag':   { Unframed: [103, 135, 197, 255], Framed: [456, 658, 685, null] },
+                        'Lustre':      { Unframed: [87, 103, 143, 182], Framed: [409, 553, 605, null] },
+                        'Watercolour': { Unframed: [104, 137, 209, 256], Framed: [363, 592, 698, null] } },
+               canvas: [101, 157, 192, 404] },
+      // Hidden Entrance (off the page): no frame at its shape on these papers
+      '9x4': { sizes: ['36” x 16”'],
+               price: { 'Photo Rag':   { Unframed: [277], Framed: [null] },
+                        'Lustre':      { Unframed: [106], Framed: [null] },
+                        'Watercolour': { Unframed: [163], Framed: [null] } },
+               canvas: [224] },
+      // the upright East Van picture, on square paper
+      '1x1': { sizes: ['12” x 12”', '18” x 18”', '24” x 24”', '30” x 30”'],
+               price: { 'Photo Rag':   { Unframed: [86, 116, 189, 238], Framed: [409, null, 667, 765] },
+                        'Lustre':      { Unframed: [87, 106, 142, 174], Framed: [357, null, 578, 700] },
+                        'Watercolour': { Unframed: [95, 126, 197, 250], Framed: [369, null, 615, 727] } },
+               canvas: [92, 157, 180, 267] }
+    };
+    function shapeOf(card) { return SHAPES[card.getAttribute('data-shape')] || null; }
+    function priceOf(card, size, paper, form) {
+      var s = shapeOf(card);
+      if (!s) return card.dataset.price || '';
+      var i = s.sizes.indexOf(size), row = s.price[paper] && s.price[paper][form];
+      return (i < 0 || !row || !row[i]) ? '' : '$' + row[i].toFixed(2);
+    }
+    // a sized card shows the price of its smallest size on the first paper, first form
+    document.querySelectorAll('.card').forEach(function (c) {
+      var s = shapeOf(c), slot = c.querySelector('.card-price');
+      if (s && slot) slot.textContent = priceOf(c, s.sizes[0], papers.querySelector('button').textContent, forms.querySelector('button').textContent);
+    });
+
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text) n.textContent = text;
+      return n;
+    }
+    function setText(node, text) {
+      node.textContent = text || '';
+      node.hidden = !text;
+    }
+    function pick(group, button) {
+      group.querySelectorAll('button').forEach(function (b) {
+        b.setAttribute('aria-pressed', b === button ? 'true' : 'false');
+      });
+    }
+    function pressed(group) {
+      var b = group.querySelector('button[aria-pressed="true"]');
+      return b ? b.textContent : '';
+    }
+    function showPrice() {
+      if (current) setText(pPrice, priceOf(current, pressed(sizes), pressed(papers), pressed(forms)));
+      showAbout();
+    }
+    // Under Add to cart: for the picked size, paper and form, a line of what it is and one or two sentences on how it
+    // feels. All words approved by Piet 2026-12-12. The size line reads its numbers from the picked size.
+    var ABOUT = {
+      'Photo Rag': ['Hahnemühle Photo Rag, 308 gsm fine art paper.', 'A soft, smooth cotton paper with a quiet matte face. Colours sit deep in the sheet, and it feels like a fine art book page in the hand.'],
+      'Lustre': ['Lustre photo paper, 170 gsm, with a soft sheen.', 'A photo paper with a gentle sheen and a fine pebbled texture. Night colours stay rich and bright, and it holds up well under glass or bare on the wall.'],
+      'Watercolour': ['Cold press watercolour paper, 315 gsm, with a textured surface.', 'A heavy art-paper with a rough texture surface, that you can feel under your fingertips. The picture takes on a painted, tactile quality.'],
+      'Unframed': ['Printed with a white border on paper. Ships rolled.', 'The print arrives as a loose sheet with white paper around the picture, ready for your own frame or a clip on the wall.'],
+      'Framed': ['Classic wood frame with acrylic glazing, 20 mm wide, 22 mm deep.', 'The print comes ready to hang in a classic wood frame behind acrylic. Black, White, Natural or Silver.']
+    };
+    var SIZE_ABOUT = 'The size is the paper, and the picture fills most of it with a white edge all round.';
+    function showAbout() {
+      pAbout.textContent = '';
+      if (!current) return;
+      var add = function (a, b) { pAbout.appendChild(el('p', 'product-size', a)); if (b) pAbout.appendChild(el('p', 'product-size', b)); };
+      var size = shapeOf(current) ? pressed(sizes) : '';
+      var n = (size.match(/[0-9.]+/g) || []).map(Number);
+      if (n.length === 2) {
+        var pic = function (x) { return String(Math.round(x * PRINT_SHARE * 10) / 10); };
+        add('Paper ' + n[0] + '” x ' + n[1] + '”. Picture ' + pic(n[0]) + '” x ' + pic(n[1]) + '”, with white paper around it.', SIZE_ABOUT);
+      }
+      [pressed(papers), pressed(forms)].forEach(function (k) { if (ABOUT[k]) add(ABOUT[k][0], ABOUT[k][1]); });
+    }
+    // Framed is greyed out where the lab makes no frame for the picked paper and size; a Framed pick there goes to Unframed.
+    function allowFramed() {
+      var fb = forms.querySelectorAll('button')[1], s = current && shapeOf(current);
+      var ok = !s || !!priceOf(current, pressed(sizes), pressed(papers), 'Framed');
+      fb.disabled = !ok;
+      if (!ok && fb.getAttribute('aria-pressed') === 'true') pick(forms, forms.querySelector('button'));
+    }
+    // On paper: Unframed and Framed both show the print on its paper, the picture at 80% of the paper, all to scale.
+    // Framed adds the lab's classic frame, 20 mm wide seen from the front (the lab's own figure, read 2026-12-10), in the
+    // picked frame colour; the whole frame fits the box a picture fills when shown alone. Unframed shows the bare sheet,
+    // fitted in that same box. The paper is the picked size. A picture with no size written on it gets no frame, and its
+    // unframed sheet takes the picture's own shape. The frame colour row shows only while Framed is picked.
+    var FRAME_MM = 20, PRINT_SHARE = 0.8, PIC_BOX = 0.86;
+    function showFrame() {
+      var form = current ? pressed(forms) : '';
+      var framed = form === 'Framed', sheet = form === 'Unframed';
+      var on = false;
+      if ((framed || sheet) && pImg.naturalWidth) {
+        var inches = (String(pressed(sizes) || current.dataset.size || '').match(/[0-9.]+/g) || []).slice(0, 2).map(Number);
+        var sized = inches.length === 2 && inches[0] > 0 && inches[1] > 0;
+        var area = pImg.parentNode, aw = area.clientWidth, ah = area.clientHeight;
+        if ((sized || sheet) && aw > 0 && ah > 0) {
+          var wide = pImg.naturalWidth >= pImg.naturalHeight;
+          var longIn = sized ? Math.max(inches[0], inches[1]) : Math.max(pImg.naturalWidth, pImg.naturalHeight);
+          var shortIn = sized ? Math.min(inches[0], inches[1]) : Math.min(pImg.naturalWidth, pImg.naturalHeight);
+          var paperW = wide ? longIn : shortIn, paperH = wide ? shortIn : longIn, bandIn = framed ? FRAME_MM / 25.4 : 0;
+          var perInch = Math.min(aw * PIC_BOX / (paperW + 2 * bandIn), ah * PIC_BOX / (paperH + 2 * bandIn));
+          var fw = (paperW + 2 * bandIn) * perInch, fh = (paperH + 2 * bandIn) * perInch;
+          var pw = paperW * perInch * PRINT_SHARE, ph = paperH * perInch * PRINT_SHARE;
+          pFrame.style.cssText = 'left:' + (aw - fw) / 2 + 'px;top:' + (ah - fh) / 2 + 'px;width:' + fw + 'px;height:' + fh + 'px;' +
+            '--band:' + bandIn * perInch + 'px;--fl:' + Math.max(fw, fh) + 'px';
+          pImg.style.cssText = 'left:' + (aw - pw) / 2 + 'px;top:' + (ah - ph) / 2 + 'px;width:' + pw + 'px;height:' + ph + 'px';
+          pFrame.classList.toggle('sheet', sheet);
+          ['White', 'Natural', 'Silver'].forEach(function (c) { pFrame.classList.toggle(c.toLowerCase(), framed && pressed(colours) === c); });
+          on = true;
+        }
+      }
+      if (!on) pImg.style.cssText = '';
+      pFrame.hidden = !on;
+      colours.hidden = !framed;
+      product.classList.toggle('framed', on && framed);
+      product.classList.toggle('sheeted', on && sheet);
+    }
+
+    function showProduct(card) {
+      if (product.hidden) gridScroll = window.scrollY;
+      current = card;
+      jumpTo = null;
+      var d = card.dataset, small = card.querySelector('img');
+      pImg.src = small.getAttribute('src');
+      pImg.alt = small.alt;
+      var shape = shapeOf(card);
+      setText(pTitle, d.title);
+      setText(pSize, shape ? '' : d.size);
+      sizes.textContent = '';
+      sizes.hidden = !shape;
+      if (shape) shape.sizes.forEach(function (label, i) {
+        var b = el('button', '', label);
+        b.type = 'button';
+        b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+        sizes.appendChild(b);
+      });
+      pick(papers, papers.querySelector('button'));
+      pick(forms, forms.querySelector('button'));
+      pick(colours, colours.querySelector('button'));
+      allowFramed();
+      showPrice();
+      showFrame();
+      pInfo.classList.toggle('bare', !d.title && !pPrice.textContent);
+      shop.hidden = true;
+      product.hidden = false;
+      showFrame();   // again now that the screen shows: the paper is placed from the picture area, which has no size while hidden
+      window.scrollTo(0, 0);
+    }
+    // A set name clicked in the bar jumps to that set. Coming back from a product returns to the same spot.
+    var jumpTo = null;
+    function showShop(setId) {
+      var wasProduct = !product.hidden;
+      product.hidden = true;
+      shop.hidden = false;
+      current = null;
+      if (jumpTo && jumpTo === setId && sets[setId]) sets[setId].scrollIntoView();
+      else if (wasProduct) window.scrollTo(0, gridScroll);
+      jumpTo = null;
+    }
+    function route() {
+      var name = '';
+      try { name = decodeURIComponent(location.hash.slice(1)); } catch (err) {}
+      if (cards[name]) showProduct(cards[name]);
+      else showShop(name);
+    }
+    document.querySelector('.bar-name').addEventListener('click', function () { gridScroll = 0; });
+    document.querySelectorAll('.bar-sets a').forEach(function (a) {
+      a.addEventListener('click', function () { jumpTo = a.getAttribute('href').slice(1); });
+    });
+    [sizes, papers, forms, colours].forEach(function (group) {
+      group.addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b || b.disabled) return;
+        pick(group, b);
+        allowFramed();
+        showPrice();
+        showFrame();
+      });
+    });
+    pImg.addEventListener('load', showFrame);
+    window.addEventListener('resize', showFrame);
+    window.addEventListener('hashchange', route);
+
+    // cart
+    var KEY = 'print-sample-cart';
+    var cart = [];
+    try { cart = JSON.parse(localStorage.getItem(KEY)) || []; } catch (err) { cart = []; }
+    if (!Array.isArray(cart)) cart = [];
+    cart = cart.filter(function (l) {
+      if (!l || !cards[l.item] || typeof l.form !== 'string') return false;
+      var s = shapeOf(cards[l.item]);
+      return !s || s.sizes.indexOf(l.size) >= 0;   // a sized picture needs one of its sizes
+    });
+    // A framed line carries its frame colour. One saved before the colour row was here has none: it reads as the first colour.
+    var frameColours = [].map.call(colours.querySelectorAll('button'), function (b) { return b.textContent; });
+    cart.forEach(function (l) {
+      if (l.form === 'Framed' && frameColours.indexOf(l.colour) < 0) l.colour = frameColours[0];
+    });
+    // A line carries its paper. One saved before the paper row was here, or one the shop can no longer price, comes out.
+    var paperNames = [].map.call(papers.querySelectorAll('button'), function (b) { return b.textContent; });
+    cart = cart.filter(function (l) {
+      return paperNames.indexOf(l.paper) >= 0 && !!priceOf(cards[l.item], l.size, l.paper, l.form);
+    });
+    // Back from a finished payment (the worker's return address ends in ?paid=1): the cart is done.
+    if (/[?&]paid=1/.test(location.search)) {
+      cart = [];
+      try { history.replaceState(null, '', location.pathname + location.hash); } catch (err) {}
+    }
+
+    var panel = document.getElementById('cart');
+    var veil = document.querySelector('.veil');
+    var list = panel.querySelector('.cart-items');
+    var sum = panel.querySelector('.cart-sum');
+    var checkout = panel.querySelector('.checkout');
+    var cartBtn = document.querySelector('.bar-cart');
+    var closeBtn = panel.querySelector('.cart-close');
+    var xIcon = closeBtn.querySelector('svg');
+
+    function cents(price) {
+      var n = parseFloat(String(price || '').replace(/[^0-9.]/g, ''));
+      return isNaN(n) ? 0 : Math.round(n * 100);
+    }
+    function money(c) { return '$' + (c / 100).toFixed(2); }
+
+    function draw() {
+      var total = 0;
+      list.textContent = '';
+      cart.forEach(function (l, i) {
+        var c = cards[l.item], d = c.dataset, small = c.querySelector('img');
+        var price = priceOf(c, l.size, l.paper, l.form);
+        var li = el('li', 'line');
+        var pic = el('span', 'line-pic');
+        var im = el('img');
+        im.src = small.getAttribute('src');
+        im.alt = small.alt;
+        pic.appendChild(im);
+        var words = el('span', 'line-words');
+        if (d.title) words.appendChild(el('span', 'line-title', d.title));
+        if (l.size) words.appendChild(el('span', 'line-form', l.size));
+        // a framed line names its frame colour: "Framed, Black"
+        words.appendChild(el('span', 'line-form', l.paper + ', ' + (l.form === 'Framed' ? l.form + ', ' + l.colour : l.form)));
+        var rm = el('button', 'line-remove');
+        rm.type = 'button';
+        rm.setAttribute('aria-label', 'Remove');
+        rm.setAttribute('data-line', i);
+        rm.appendChild(xIcon.cloneNode(true));
+        li.appendChild(pic);
+        li.appendChild(words);
+        li.appendChild(el('span', 'line-price', price));
+        li.appendChild(rm);
+        list.appendChild(li);
+        total += cents(price);
+      });
+      sum.textContent = money(total);
+      checkout.disabled = cart.length === 0;
+      document.querySelectorAll('.count').forEach(function (n) { n.textContent = cart.length; });
+      try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (err) {}
+    }
+    function openCart() {
+      panel.classList.add('on');
+      veil.classList.add('on');
+      panel.setAttribute('aria-hidden', 'false');
+      cartBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeCart() {
+      panel.classList.remove('on');
+      veil.classList.remove('on');
+      panel.setAttribute('aria-hidden', 'true');
+      cartBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+    cartBtn.addEventListener('click', openCart);
+    closeBtn.addEventListener('click', closeCart);
+    veil.addEventListener('click', closeCart);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeCart();
+    });
+    list.addEventListener('click', function (e) {
+      var b = e.target.closest('.line-remove');
+      if (!b) return;
+      cart.splice(Number(b.getAttribute('data-line')), 1);
+      draw();
+    });
+    product.querySelector('.add').addEventListener('click', function () {
+      if (!current) return;
+      var line = { item: current.getAttribute('data-item'), paper: pressed(papers), form: pressed(forms) };
+      if (shapeOf(current)) line.size = pressed(sizes);
+      if (line.form === 'Framed') line.colour = pressed(colours);
+      cart.push(line);
+      draw();
+      openCart();
+    });
+
+    // Checkout: the cart goes to the payment worker, which makes Stripe's payment page and sends the buyer there.
+    // The worker works out every price from its own copy of RATE, SHAPES and the cards (pietsuess-shop-worker/src/prices.js):
+    // keep the two in step (node check.mjs in that folder compares them). The total is sent only so a difference
+    // between the two shows up; it is never what gets charged. A framed line goes with its frame colour; the worker
+    // turns away one whose colour is not on its own list.
+    var PAY = 'https://pietsuess-shop.charlotte-gallery.workers.dev/checkout';   // the worker in Piet's Cloudflare
+    checkout.addEventListener('click', function () {
+      if (!cart.length) return;
+      var total = cart.reduce(function (t, l) { return t + cents(priceOf(cards[l.item], l.size, l.paper, l.form)); }, 0);
+      var f = el('form');
+      f.method = 'post';
+      f.action = PAY;
+      f.hidden = true;
+      [['cart', JSON.stringify(cart)], ['total', total]].forEach(function (pair) {
+        var i = el('input');
+        i.type = 'hidden';
+        i.name = pair[0];
+        i.value = pair[1];
+        f.appendChild(i);
+      });
+      document.body.appendChild(f);
+      f.submit();
+    });
+
+    draw();
+    route();
+  })();
+</script>
+</body>
+</html>
