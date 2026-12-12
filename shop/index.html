@@ -24,6 +24,8 @@
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; }
     img { display: block; }
+    /* Pictures: no dragging out, no selecting, no long-press save sheet on phones. The script drops the right-click menu on them too. */
+    img { -webkit-user-drag: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     [hidden] { display: none !important; }
 
     /* top bar: name, sets, cart */
@@ -618,6 +620,14 @@
 <script>
   // Shop sample. A card's address (#name) opens its product screen; the cart lives in this browser only.
   // Checkout hands the cart to the payment worker (pietsuess-shop-worker), which sends the buyer to Stripe's payment page.
+  // Pictures cannot be saved the easy ways: no right-click menu on a picture, no dragging one out (a card holding a picture included).
+  function guard(e) {
+    var t = e.target;
+    if (t && (t.tagName === 'IMG' || (e.type === 'dragstart' && t.querySelector && t.querySelector('img')))) e.preventDefault();
+  }
+  document.addEventListener('contextmenu', guard);
+  document.addEventListener('dragstart', guard);
+
   (function () {
     var shop = document.getElementById('shop');
     var product = document.getElementById('product');
@@ -719,6 +729,14 @@
       'Framed': ['Classic wood frame with acrylic glazing, 20 mm wide, 22 mm deep.', 'The print comes ready to hang in a classic wood frame behind acrylic. Black, White, Natural or Silver.']
     };
     var SIZE_ABOUT = 'The size is the paper, and the picture fills most of it with a white edge all round.';
+    // Under the Framed lines, only while Framed is picked: the finish of the picked frame colour, in the lab's words.
+    // Approved by Piet 2026-12-12.
+    var FRAME_ABOUT = {
+      'Black': 'Wood frame with a deep black finish.',
+      'White': 'Wood frame with a crisp white finish.',
+      'Natural': 'Real wood frame with an oak-effect finish.',
+      'Silver': 'Wood frame with an antique silver foil finish.'
+    };
     function showAbout() {
       pAbout.textContent = '';
       if (!current) return;
@@ -730,6 +748,7 @@
         add('Paper ' + n[0] + '” x ' + n[1] + '”. Picture ' + pic(n[0]) + '” x ' + pic(n[1]) + '”, with white paper around it.', SIZE_ABOUT);
       }
       [pressed(papers), pressed(forms)].forEach(function (k) { if (ABOUT[k]) add(ABOUT[k][0], ABOUT[k][1]); });
+      if (pressed(forms) === 'Framed' && FRAME_ABOUT[pressed(colours)]) add(FRAME_ABOUT[pressed(colours)]);
     }
     // Framed is greyed out where the lab makes no frame for the picked paper and size; a Framed pick there goes to Unframed.
     function allowFramed() {

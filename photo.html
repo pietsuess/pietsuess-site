@@ -65,6 +65,8 @@
   ]
 }
   </script>
+  <!-- Pictures: no dragging out, no selecting, no long-press save sheet on phones. The script at the foot drops the right-click menu on them too. -->
+  <style>img { -webkit-user-drag: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }</style>
 </head>
 <body class="photo-page">
 
@@ -336,6 +338,15 @@
 <a href="https://arcade.pietsuess.com" target="_blank" rel="noopener" class="arcade-link" aria-label="Arcade">
   <img src="images/Arcade_LOOP.gif" alt="Arcade">
 </a>
+<script>
+  // Pictures cannot be saved the easy ways: no right-click menu on a picture, no dragging one out.
+  function guard(e) {
+    var t = e.target;
+    if (t && (t.tagName === 'IMG' || (e.type === 'dragstart' && t.querySelector && t.querySelector('img')))) e.preventDefault();
+  }
+  document.addEventListener('contextmenu', guard);
+  document.addEventListener('dragstart', guard);
+</script>
 <script src="js/main.js"></script>
 </body>
 </html>
