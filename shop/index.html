@@ -28,7 +28,7 @@
     img { -webkit-user-drag: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     [hidden] { display: none !important; }
 
-    /* top bar: name, sets, cart */
+    /* top bar: name, menu mark (the set names drop under it), cart */
     .bar {
       position: sticky;
       top: 0;
@@ -48,7 +48,44 @@
       font-size: 1.3rem;
       letter-spacing: 0.02em;
     }
-    .bar-sets { display: flex; gap: 3.2vw; }
+    /* Set names: a list that drops under the bar from the menu mark (2026-12-13, his words: "dropdown menu at the top,
+       don't need the titles visible in the top bar"). The mark is the site's own menu button (css/style.css .hamburger:
+       three lines 24 x 2, 5 apart, 6 around) in this page's black; it stays three lines, list open or shut. */
+    .bar-menu { position: relative; align-self: stretch; display: flex; align-items: center; }
+    .bar-mark {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+    .bar-mark span { display: block; width: 24px; height: 2px; background: currentColor; }
+    .bar-sets {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: max-content;
+      padding: 16px 32px;
+      background: #fff;
+      border: 1px solid #e7e7e4;
+      border-top: 0;
+      transform: translateX(-50%);
+      clip-path: inset(0 0 100% 0);
+      visibility: hidden;
+      transition: clip-path 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.3s;
+    }
+    .bar-menu.open .bar-sets {
+      clip-path: inset(0 0 0 0);
+      visibility: visible;
+      transition: clip-path 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
+    }
     .bar-sets a {
       padding: 8px 0;
       border-bottom: 1px solid transparent;
@@ -56,6 +93,7 @@
       font-weight: 600;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
+      white-space: nowrap;
       transition: border-color 0.2s ease;
     }
     .bar-sets a:hover { border-bottom-color: #111; }
@@ -240,6 +278,9 @@
     /* Unframed: the same placing with no frame around it: the bare white sheet, with the soft shadow a picture has when shown alone. */
     .product-pic .frame.sheet { background: #fff; box-shadow: none; filter: drop-shadow(0 18px 26px rgba(0,0,0,0.24)); }
     .product.framed .product-pic img, .product.sheeted .product-pic img { inset: auto; filter: none; }
+    /* A card with data-pic-share holds Piet's own print sheet: the whole paper with its white. In a frame that sheet is the
+       paper: the frame's grey paper is left out and the frame sits over the sheet, so its inner shadow falls on the sheet. */
+    .product.framed.whole .product-pic .frame { background: none; z-index: 1; pointer-events: none; }
     .product-info { padding-top: 10px; }
     .product-title {
       margin: 0;
@@ -432,14 +473,13 @@
     .cart-sum { font-variant-numeric: tabular-nums; }
     .checkout { margin-top: 18px; }
 
-    /* phones (2026-12-12): name + cart on one line, set names on a second line; cards 2 across; picture above the choices;
-       sizes 3 a row; tighter paper names; cart full width and the screen's real height */
+    /* phones (2026-12-12): cards 2 across; picture above the choices; sizes 3 a row; tighter paper names; cart full width
+       and the screen's real height. 2026-12-13: bar on one line (name, menu mark, cart), set names in the list under the mark */
     @media (max-width: 700px) {
-      .bar { grid-template-columns: 1fr auto; height: auto; padding: 12px 5vw 4px; row-gap: 2px; }
-      .bar-sets { grid-column: 1 / -1; grid-row: 2; justify-self: center; gap: 22px; }
-      .bar-sets a { font-size: 0.7rem; letter-spacing: 0.1em; }
+      .bar { height: 64px; padding: 0 5vw; }
+      .bar-sets { padding: 16px 24px; }
       .shop { padding: 0 5vw 80px; }
-      .set { padding-top: 44px; scroll-margin-top: 96px; }
+      .set { padding-top: 44px; scroll-margin-top: 72px; }
       .set-title { margin-bottom: 24px; }
       .cards { grid-template-columns: repeat(2, 1fr); gap: 32px 4vw; }
       .card-title { font-size: 0.78rem; }
@@ -462,10 +502,19 @@
 
 <header class="bar">
   <a class="bar-name" href="#">Piet Suess</a>
-  <nav class="bar-sets">
-    <a href="#night-colours-toronto">NIGHT COLOURS TORONTO</a>
-    <a href="#east-van-by-night">EAST VAN BY NIGHT</a>
-  </nav>
+  <div class="bar-menu">
+    <button class="bar-mark" type="button" aria-label="Menu" aria-controls="set-list" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="bar-sets" id="set-list">
+      <a href="#night-colours-toronto">NIGHT COLOURS TORONTO</a>
+      <a href="#night-colours-vancouver">NIGHT COLOURS VANCOUVER</a>
+      <a href="#knaan">KNAAN</a>
+      <a href="#destinations">DESTINATIONS</a>
+    </nav>
+  </div>
   <button class="bar-cart" type="button" aria-label="Cart" aria-controls="cart" aria-expanded="false">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.3 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.76L20 8H6.2"/><circle cx="9.5" cy="19.5" r="1.25"/><circle cx="17" cy="19.5" r="1.25"/></svg>
     <span class="count">0</span>
@@ -478,52 +527,53 @@
     <section class="set" id="night-colours-toronto">
       <h2 class="set-title">NIGHT COLOURS TORONTO</h2>
       <div class="cards">
-        <a class="card" href="#tina-coffee-breakfast" data-item="tina-coffee-breakfast" data-shape="3x2" data-title="TINA COFFEE - BREAKFAST" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5">
-          <span class="card-pic"><img src="images/NCT-02_sm.jpg" alt="TINA COFFEE - BREAKFAST" loading="lazy" decoding="async"></span>
+        <a class="card" href="#tina-coffee-breakfast" data-item="tina-coffee-breakfast" data-shape="3x2" data-title="TINA COFFEE - BREAKFAST" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.8222 0.7932">
+          <span class="card-pic"><img src="images/NCT-TinaCoffee_DSC00050_WEB.jpg" alt="TINA COFFEE - BREAKFAST" loading="lazy" decoding="async"></span>
           <span class="card-title">TINA COFFEE - BREAKFAST</span>
           <span class="card-price"></span>
         </a>
-        <a class="card" href="#spray-can-corner" data-item="spray-can-corner" data-shape="3x2" data-title="SPRAY CAN CORNER" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5">
-          <span class="card-pic"><img src="images/NCT-03_sm.jpg" alt="SPRAY CAN CORNER" loading="lazy" decoding="async"></span>
+        <a class="card" href="#spray-can-corner" data-item="spray-can-corner" data-shape="3x2" data-title="SPRAY CAN CORNER" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.8376 0.8177">
+          <span class="card-pic"><img src="images/NCT-SprayCanCorner_DSC00074_WEB.jpg" alt="SPRAY CAN CORNER" loading="lazy" decoding="async"></span>
           <span class="card-title">SPRAY CAN CORNER</span>
           <span class="card-price"></span>
         </a>
-        <a class="card" href="#coloring-between-the-lines" data-item="coloring-between-the-lines" data-shape="3x2" data-title="COLORING BETWEEN THE LINES" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5">
-          <span class="card-pic"><img src="images/NCT-04_sm.jpg" alt="COLORING BETWEEN THE LINES" loading="lazy" decoding="async"></span>
+        <a class="card" href="#coloring-between-the-lines" data-item="coloring-between-the-lines" data-shape="3x2" data-title="COLORING BETWEEN THE LINES" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.7502 0.8328">
+          <span class="card-pic"><img src="images/NCT-ColouringBetweenTheLines_DSC00073_WEB.jpg" alt="COLORING BETWEEN THE LINES" loading="lazy" decoding="async"></span>
           <span class="card-title">COLORING BETWEEN THE LINES</span>
           <span class="card-price"></span>
         </a>
-        <a class="card" href="#little-cross-of-the-arch" data-item="little-cross-of-the-arch" data-shape="3x2" data-title="LITTLE CROSS OF THE ARCH" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5">
-          <span class="card-pic"><img src="images/NCT-05_sm.jpg" alt="LITTLE CROSS OF THE ARCH" loading="lazy" decoding="async"></span>
+        <a class="card" href="#little-cross-of-the-arch" data-item="little-cross-of-the-arch" data-shape="3x2" data-title="LITTLE CROSS OF THE ARCH" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.7774 0.7424">
+          <span class="card-pic"><img src="images/NCT-LittleCrossOfTheArch_DSC00017-WEB.jpg" alt="LITTLE CROSS OF THE ARCH" loading="lazy" decoding="async"></span>
           <span class="card-title">LITTLE CROSS OF THE ARCH</span>
           <span class="card-price"></span>
         </a>
-        <a class="card" href="#future-moca" data-item="future-moca" data-shape="3x2" data-title="FUTURE MOCA" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5">
-          <span class="card-pic"><img src="images/NCT-06_sm.jpg" alt="FUTURE MOCA" loading="lazy" decoding="async"></span>
+        <a class="card" href="#future-moca" data-item="future-moca" data-shape="3x2" data-title="FUTURE MOCA" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.8576 0.8718">
+          <span class="card-pic"><img src="images/NCT-FutureMOCA_DSC00037_WEB.jpg" alt="FUTURE MOCA" loading="lazy" decoding="async"></span>
           <span class="card-title">FUTURE MOCA</span>
           <span class="card-price"></span>
         </a>
-        <a class="card" href="#colt-paper" data-item="colt-paper" data-shape="3x2" data-title="COLT PAPER" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5">
-          <span class="card-pic"><img src="images/NCT-09_sm.jpg" alt="COLT PAPER" loading="lazy" decoding="async"></span>
+        <a class="card" href="#colt-paper" data-item="colt-paper" data-shape="3x2" data-title="COLT PAPER" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.7502 0.7278">
+          <span class="card-pic"><img src="images/NCT-ColtPaper_DSC00042_WEB.jpg" alt="COLT PAPER" loading="lazy" decoding="async"></span>
           <span class="card-title">COLT PAPER</span>
           <span class="card-price"></span>
         </a>
-        <a class="card" href="#adaptation" data-item="adaptation" data-shape="3x2" data-title="ADAPTATION" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5">
-          <span class="card-pic"><img src="images/NCT_Adaptation_sm.jpg" alt="ADAPTATION" loading="lazy" decoding="async"></span>
+        <a class="card" href="#adaptation" data-item="adaptation" data-shape="3x2" data-title="ADAPTATION" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.7859 0.7551">
+          <span class="card-pic"><img src="images/NCT-Adaptation_DSC00071_WEB.jpg" alt="ADAPTATION" loading="lazy" decoding="async"></span>
           <span class="card-title">ADAPTATION</span>
           <span class="card-price"></span>
         </a>
-        <a class="card" href="#46-years-of-trust" data-item="46-years-of-trust" data-shape="3x2" data-title="46 YEARTS OF TRUST" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5">
-          <span class="card-pic"><img src="images/NCT_46YearsOfTrust_sm.jpg" alt="46 YEARTS OF TRUST" loading="lazy" decoding="async"></span>
+        <a class="card" href="#46-years-of-trust" data-item="46-years-of-trust" data-shape="3x2" data-title="46 YEARTS OF TRUST" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.7559 0.7382">
+          <span class="card-pic"><img src="images/NCT-46Years_DSC00076_WEB.jpg" alt="46 YEARTS OF TRUST" loading="lazy" decoding="async"></span>
           <span class="card-title">46 YEARTS OF TRUST</span>
           <span class="card-price"></span>
         </a>
       </div>
     </section>
 
-    <!-- Set name from EVBN.pdf. No titles, sizes or prices yet -->
-    <section class="set" id="east-van-by-night">
-      <h2 class="set-title">EAST VAN BY NIGHT</h2>
+    <!-- Set name: his words 2026-12-13, "east van by night should be night colours vancouver" (before: EAST VAN BY NIGHT,
+         from EVBN.pdf). No titles, sizes or prices yet -->
+    <section class="set" id="night-colours-vancouver">
+      <h2 class="set-title">NIGHT COLOURS VANCOUVER</h2>
       <div class="cards">
         <a class="card" href="#east-van" data-item="east-van" data-shape="1x1">
           <span class="card-pic"><img src="images/EastVan_IMG_5311.jpg" alt="" loading="lazy" decoding="async"></span>
@@ -567,6 +617,46 @@
         </a>
         <a class="card" href="#kids" data-item="kids" data-shape="4x3">
           <span class="card-pic"><img src="images/Kids_IMG_6424.jpg" alt="" loading="lazy" decoding="async"></span>
+          <!-- title: waiting on Piet's words -->
+          <span class="card-price"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- New pictures, added 2026-12-12 on Piet's "add them": two Knaan, two LA, Victoria Horse Bridge. Each card shows his
+         own print sheet. Set names = his folder names, Knaan and Destinations (his words 2026-12-12: "use the folder
+         names"). Titles: waiting on Piet's words -->
+    <section class="set" id="knaan">
+      <h2 class="set-title">KNAAN</h2>
+      <div class="cards">
+        <a class="card" href="#knaan-5481" data-item="knaan-5481" data-shape="3x2" data-max="24” x 16”" data-pic-share="0.75 0.75">
+          <span class="card-pic"><img src="images/Knaan_IMG_5481_WEB.jpg" alt="" loading="lazy" decoding="async"></span>
+          <!-- title: waiting on Piet's words -->
+          <span class="card-price"></span>
+        </a>
+        <a class="card" href="#knaan-5965" data-item="knaan-5965" data-shape="3x2" data-max="24” x 16”" data-pic-share="0.9253 0.9048">
+          <span class="card-pic"><img src="images/Knaan_IMG_5965_WEB.jpg" alt="" loading="lazy" decoding="async"></span>
+          <!-- title: waiting on Piet's words -->
+          <span class="card-price"></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="set" id="destinations">
+      <h2 class="set-title">DESTINATIONS</h2>
+      <div class="cards">
+        <a class="card" href="#la-0214" data-item="la-0214" data-shape="3x2" data-pic-share="0.8333 0.8333">
+          <span class="card-pic"><img src="images/LA-IMG_0214_WEB.jpg" alt="" loading="lazy" decoding="async"></span>
+          <!-- title: waiting on Piet's words -->
+          <span class="card-price"></span>
+        </a>
+        <a class="card" href="#la-0453" data-item="la-0453" data-shape="3x2" data-pic-share="0.793 0.7072">
+          <span class="card-pic"><img src="images/LA-IMG_0453-WEB.jpg" alt="" loading="lazy" decoding="async"></span>
+          <!-- title: waiting on Piet's words -->
+          <span class="card-price"></span>
+        </a>
+        <a class="card" href="#victoria-horse-bridge" data-item="victoria-horse-bridge" data-shape="3x2" data-pic-share="0.855 0.8403">
+          <span class="card-pic"><img src="images/Victoria-HorseBridge_WEB.jpg" alt="" loading="lazy" decoding="async"></span>
           <!-- title: waiting on Piet's words -->
           <span class="card-price"></span>
         </a>
@@ -684,10 +774,23 @@
                canvas: [92, 157, 180, 267] }
     };
     function shapeOf(card) { return SHAPES[card.getAttribute('data-shape')] || null; }
+    // A card with data-max stops at that size: the larger sizes of its shape are not offered for it (its print sheet
+    // is made for that size). Without one, or with one that is no size of its shape: every size of the shape.
+    function sizesOf(card) {
+      var s = shapeOf(card), n = s ? s.sizes.indexOf(card.getAttribute('data-max')) : -1;
+      return !s ? [] : n < 0 ? s.sizes : s.sizes.slice(0, n + 1);
+    }
+    // A card with data-pic-share shows Piet's own print sheet: the whole paper with the white he gave it, in place of
+    // the page's own paper around a bare picture. Its two numbers are the picture's share of the sheet's long side and
+    // of its short side, measured on the sheet itself (2026-12-12); the size line under Add to cart reads them.
+    function sheetOf(card) {
+      var m = card && (card.getAttribute('data-pic-share') || '').match(/[0-9.]+/g);
+      return m && m.length === 2 ? m.map(Number) : null;
+    }
     function priceOf(card, size, paper, form) {
       var s = shapeOf(card);
       if (!s) return card.dataset.price || '';
-      var i = s.sizes.indexOf(size), row = s.price[paper] && s.price[paper][form];
+      var i = sizesOf(card).indexOf(size), row = s.price[paper] && s.price[paper][form];
       return (i < 0 || !row || !row[i]) ? '' : '$' + row[i].toFixed(2);
     }
     // a sized card shows the price of its smallest size on the first paper, first form
@@ -744,8 +847,9 @@
       var size = shapeOf(current) ? pressed(sizes) : '';
       var n = (size.match(/[0-9.]+/g) || []).map(Number);
       if (n.length === 2) {
-        var pic = function (x) { return String(Math.round(x * PRINT_SHARE * 10) / 10); };
-        add('Paper ' + n[0] + '” x ' + n[1] + '”. Picture ' + pic(n[0]) + '” x ' + pic(n[1]) + '”, with white paper around it.', SIZE_ABOUT);
+        var own = sheetOf(current);   // his own sheet: the picture's real share of the paper, long side then short side
+        var pic = function (x, i) { return String(Math.round(x * (own ? own[i] : PRINT_SHARE) * 10) / 10); };
+        add('Paper ' + n[0] + '” x ' + n[1] + '”. Picture ' + pic(n[0], 0) + '” x ' + pic(n[1], 1) + '”, with white paper around it.', SIZE_ABOUT);
       }
       [pressed(papers), pressed(forms)].forEach(function (k) { if (ABOUT[k]) add(ABOUT[k][0], ABOUT[k][1]); });
       if (pressed(forms) === 'Framed' && FRAME_ABOUT[pressed(colours)]) add(FRAME_ABOUT[pressed(colours)]);
@@ -762,6 +866,7 @@
     // picked frame colour; the whole frame fits the box a picture fills when shown alone. Unframed shows the bare sheet,
     // fitted in that same box. The paper is the picked size. A picture with no size written on it gets no frame, and its
     // unframed sheet takes the picture's own shape. The frame colour row shows only while Framed is picked.
+    // A card with data-pic-share is Piet's own sheet: it is the paper, so it fills the paper drawn here, white and all.
     var FRAME_MM = 20, PRINT_SHARE = 0.8, PIC_BOX = 0.86;
     function showFrame() {
       var form = current ? pressed(forms) : '';
@@ -778,7 +883,8 @@
           var paperW = wide ? longIn : shortIn, paperH = wide ? shortIn : longIn, bandIn = framed ? FRAME_MM / 25.4 : 0;
           var perInch = Math.min(aw * PIC_BOX / (paperW + 2 * bandIn), ah * PIC_BOX / (paperH + 2 * bandIn));
           var fw = (paperW + 2 * bandIn) * perInch, fh = (paperH + 2 * bandIn) * perInch;
-          var pw = paperW * perInch * PRINT_SHARE, ph = paperH * perInch * PRINT_SHARE;
+          var share = sheetOf(current) ? 1 : PRINT_SHARE;
+          var pw = paperW * perInch * share, ph = paperH * perInch * share;
           pFrame.style.cssText = 'left:' + (aw - fw) / 2 + 'px;top:' + (ah - fh) / 2 + 'px;width:' + fw + 'px;height:' + fh + 'px;' +
             '--band:' + bandIn * perInch + 'px;--fl:' + Math.max(fw, fh) + 'px';
           pImg.style.cssText = 'left:' + (aw - pw) / 2 + 'px;top:' + (ah - ph) / 2 + 'px;width:' + pw + 'px;height:' + ph + 'px';
@@ -792,6 +898,7 @@
       colours.hidden = !framed;
       product.classList.toggle('framed', on && framed);
       product.classList.toggle('sheeted', on && sheet);
+      product.classList.toggle('whole', on && !!sheetOf(current));
     }
 
     function showProduct(card) {
@@ -806,7 +913,7 @@
       setText(pSize, shape ? '' : d.size);
       sizes.textContent = '';
       sizes.hidden = !shape;
-      if (shape) shape.sizes.forEach(function (label, i) {
+      if (shape) sizesOf(card).forEach(function (label, i) {
         var b = el('button', '', label);
         b.type = 'button';
         b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
@@ -824,7 +931,7 @@
       showFrame();   // again now that the screen shows: the paper is placed from the picture area, which has no size while hidden
       window.scrollTo(0, 0);
     }
-    // A set name clicked in the bar jumps to that set. Coming back from a product returns to the same spot.
+    // A set name clicked in the list under the bar jumps to that set. Coming back from a product returns to the same spot.
     var jumpTo = null;
     function showShop(setId) {
       var wasProduct = !product.hidden;
@@ -842,8 +949,21 @@
       else showShop(name);
     }
     document.querySelector('.bar-name').addEventListener('click', function () { gridScroll = 0; });
+    // Set names: the list under the bar opens and shuts from the menu mark; a pick, a press anywhere else or Escape shuts it.
+    var setsMenu = document.querySelector('.bar-menu'), menuMark = setsMenu.querySelector('.bar-mark');
+    function setMenu(on) {
+      setsMenu.classList.toggle('open', on);
+      menuMark.setAttribute('aria-expanded', on ? 'true' : 'false');
+    }
+    menuMark.addEventListener('click', function () { setMenu(!setsMenu.classList.contains('open')); });
+    document.addEventListener('pointerdown', function (e) { if (!setsMenu.contains(e.target)) setMenu(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !setsMenu.classList.contains('open')) return;
+      if (setsMenu.contains(document.activeElement)) menuMark.focus();
+      setMenu(false);
+    });
     document.querySelectorAll('.bar-sets a').forEach(function (a) {
-      a.addEventListener('click', function () { jumpTo = a.getAttribute('href').slice(1); });
+      a.addEventListener('click', function () { jumpTo = a.getAttribute('href').slice(1); setMenu(false); });
     });
     [sizes, papers, forms, colours].forEach(function (group) {
       group.addEventListener('click', function (e) {
