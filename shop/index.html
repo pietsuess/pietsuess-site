@@ -938,7 +938,7 @@
     // Price in Canadian dollars, as written in the table (2026-12-12): (m x the lab's charge for the item + the lab's shipping charge),
     // m = 3, 2.5, 2, 1.75 from the smallest size up; x RATE, rounded up; + 30 cents, / 0.963 for Stripe's foreign-card fee, rounded up;
     // a size at or under the one below = that one + $10. Unframed: raised where needed so at least this is kept after lab + Stripe:
-    // 3x2 $35, 50, 70, 90, 110; 4x3 and 1x1 $35, 50, 80, 110. Prodigi quoted 2026-12-10/11; shipping = the higher of Canada and US. Tax is not in it.
+    // 3x2 $35, 50, 70, 90, 110; 4x3 and 1x1 $35, 50, 80, 110. Framed 3x2 and 2x3 (2026-12-14), the same way: $150, 190, 230, 270, 310. Prodigi quoted 2026-12-10/11; shipping = the higher of Canada and US. Tax is not in it.
     // A card without data-shape keeps the size and price written on it.
     var RATE = 1.4288;   // one US dollar in Canadian dollars, Bank of Canada daily average for 2026-12-09
     // price[paper][form][size]: null = the lab makes no frame for that paper and size (Framed is greyed out there).
@@ -946,16 +946,16 @@
     // for the four sizes from the smallest before 12” x 8” came in.
     var SHAPES = {
       '3x2': { sizes: ['12” x 8”', '18” x 12”', '24” x 16”', '30” x 20”', '36” x 24”'],
-               price: { 'Photo Rag':   { Unframed: [85, 109, 137, 173, 235], Framed: [335, 470, 491, 617, 688] },
-                        'Lustre':      { Unframed: [79, 97, 121, 151, 207], Framed: [311, 418, 428, 544, 625] },
-                        'Watercolour': { Unframed: [73, 109, 142, 179, 247], Framed: [324, 460, 470, 574, 658] } },
+               price: { 'Photo Rag':   { Unframed: [85, 109, 137, 173, 235], Framed: [335, 470, 546, 714, 796] },
+                        'Lustre':      { Unframed: [79, 97, 121, 151, 207], Framed: [311, 418, 514, 672, 759] },
+                        'Watercolour': { Unframed: [73, 109, 142, 179, 247], Framed: [324, 460, 519, 689, 779] } },
                canvas: [112, 145, 186, 260] },
       // upright sheets (2026-12-13, Piet's yes): the five 3x2 sizes turned upright, at the same prices. Keep every
       // number here equal to 3x2 (node check.mjs compares them).
       '2x3': { sizes: ['8” x 12”', '12” x 18”', '16” x 24”', '20” x 30”', '24” x 36”'],
-               price: { 'Photo Rag':   { Unframed: [85, 109, 137, 173, 235], Framed: [335, 470, 491, 617, 688] },
-                        'Lustre':      { Unframed: [79, 97, 121, 151, 207], Framed: [311, 418, 428, 544, 625] },
-                        'Watercolour': { Unframed: [73, 109, 142, 179, 247], Framed: [324, 460, 470, 574, 658] } },
+               price: { 'Photo Rag':   { Unframed: [85, 109, 137, 173, 235], Framed: [335, 470, 546, 714, 796] },
+                        'Lustre':      { Unframed: [79, 97, 121, 151, 207], Framed: [311, 418, 514, 672, 759] },
+                        'Watercolour': { Unframed: [73, 109, 142, 179, 247], Framed: [324, 460, 519, 689, 779] } },
                canvas: [112, 145, 186, 260] },
       '4x3': { sizes: ['16” x 12”', '24” x 18”', '32” x 24”', '40” x 30”'],
                price: { 'Photo Rag':   { Unframed: [103, 135, 197, 255], Framed: [456, 658, 685, null] },
