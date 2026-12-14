@@ -141,6 +141,9 @@
       background: #f3f3f0;
       overflow: hidden;
     }
+    /* A tall picture (2026-12-14, Piet's yes): its grey box stands upright, 3 wide by 4 high (the wide box on its end),
+       as wide as the other cards, so it stands taller than a wide card beside it. */
+    .card[data-shape="2x3"] .card-pic { aspect-ratio: 3 / 4; }
     .card-pic img {
       position: absolute;
       inset: 9%;
@@ -179,6 +182,13 @@
       height: calc(100vh - 76px - 80px);
       min-height: 420px;
       background: #f3f3f0;
+    }
+    /* A tall picture (2026-12-14, Piet's yes): on its own screen the grey box keeps its height and narrows to the upright
+       shape of its card, 3 wide by 4 high, centred in the picture's column. The paper is fitted by height in both boxes,
+       so it keeps its size. Never wider than the column. 315px = the box's least height (420px) at that shape; a set least
+       width also keeps the box from widening its column in a narrow, tall window. Phones keep their own box. */
+    @media (min-width: 701px) {
+      .product.tall .product-pic { aspect-ratio: 3 / 4; justify-self: center; min-width: 315px; max-width: 100%; }
     }
     .product-pic img {
       position: absolute;
@@ -281,6 +291,28 @@
     /* A card with data-pic-share holds Piet's own print sheet: the whole paper with its white. In a frame that sheet is the
        paper: the frame's grey paper is left out and the frame sits over the sheet, so its inner shadow falls on the sheet. */
     .product.framed.whole .product-pic .frame { background: none; z-index: 1; pointer-events: none; }
+    /* Marks on the picture's grey box (2026-12-13, Piet's yes to each), in the cart mark's line weight.
+       Stepping: one at the left edge and one at the right edge, half-way up; a press goes to the picture before or after,
+       and the arrow keys do the same. Back: the cart's X in the top right corner; a press leads back to the cards at the
+       place they were left, and Esc does the same. */
+    .product-pic .step, .product-close {
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+    .product-pic .step { top: 50%; margin-top: -22px; }
+    .product-pic .step.prev { left: 0; }
+    .product-pic .step.next, .product-close { right: 0; }
+    .product-close { top: 0; }
+    .product-pic .step svg, .product-close svg { width: 24px; height: 24px; }
     .product-info { padding-top: 10px; }
     .product-title {
       margin: 0;
@@ -486,6 +518,9 @@
       .card-price { font-size: 0.8rem; }
       .product { grid-template-columns: 1fr; gap: 24px; padding: 16px 5vw 80px; }
       .product-pic { height: 60vh; height: 60svh; min-height: 0; }
+      .product-pic .step.prev { justify-content: flex-start; }   /* the grey band beside the paper is narrow here: the marks sit right at the edge */
+      .product-pic .step.next { justify-content: flex-end; }
+      .product-close { align-items: flex-start; justify-content: flex-end; }
       .product-info { padding-top: 0; }
       .choices.sizes { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); }
       .choices.papers button { letter-spacing: 0.04em; }
@@ -744,7 +779,11 @@
 
 <!-- Product screen: filled from the card that was opened -->
 <section id="product" class="product" hidden>
-  <div class="product-pic"><div class="frame" hidden><div class="sheen"></div></div><img alt=""></div>
+  <div class="product-pic"><div class="frame" hidden><div class="sheen"></div></div><img alt="">
+    <button class="product-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="step prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button class="step next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
   <div class="product-info">
     <h1 class="product-title"></h1>
     <p class="product-price"></p>
@@ -990,6 +1029,7 @@
       if (product.hidden) gridScroll = window.scrollY;
       current = card;
       jumpTo = null;
+      product.classList.toggle('tall', card.getAttribute('data-shape') === '2x3');   // a tall picture's grey box stands upright (see the style rule); set here, before showFrame reads the box
       var d = card.dataset, small = card.querySelector('img');
       pImg.src = small.getAttribute('src');
       pImg.alt = small.alt;
@@ -1023,6 +1063,7 @@
       product.hidden = true;
       shop.hidden = false;
       current = null;
+      viaCard = false;   // the cards show: no picture is open by a card's press any more (see "Back to the cards" below)
       if (jumpTo && jumpTo === setId && sets[setId]) sets[setId].scrollIntoView();
       else if (wasProduct) window.scrollTo(0, gridScroll);
       jumpTo = null;
@@ -1063,6 +1104,50 @@
     pImg.addEventListener('load', showFrame);
     window.addEventListener('resize', showFrame);
     window.addEventListener('hashchange', route);
+
+    // Stepping through the pictures from inside one (2026-12-13, Piet's yes): the right mark and the right arrow key go to
+    // the next picture, the left mark and the left arrow key to the one before, in the order of the cards, one set running
+    // into the next; after the last picture comes the first. One press = one picture (a held key does not run on).
+    // The address is swapped, not added, so the browser's Back still leads from any picture straight to the cards, at the
+    // place they were left. Tab is untouched: it steps through the buttons on the screen.
+    var order = [].slice.call(document.querySelectorAll('.card'));
+    function step(by) {
+      var i = order.indexOf(current);
+      if (i < 0) return;
+      location.replace(order[(i + by + order.length) % order.length].getAttribute('href'));
+    }
+    product.querySelector('.step.prev').addEventListener('click', function () { step(-1); });
+    product.querySelector('.step.next').addEventListener('click', function () { step(1); });
+
+    // Back to the cards from inside a picture (2026-12-13, Piet's yes): Esc and the X in the corner of the picture's grey
+    // box lead back to the cards at the place they were left, also after stepping through several pictures (showShop puts
+    // the height back). A picture opened by a press on its card has the cards one step back in the browser's history, and
+    // stepping only swaps the address, so there the way back is the browser's own Back. A picture reached any other way
+    // (its own address opened, a reload, the browser's Forward) has no such step: its address is swapped for the cards'.
+    var viaCard = false;
+    shop.addEventListener('click', function (e) {
+      if (e.button || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;   // those open the card somewhere else
+      if (e.target.closest('.card')) viaCard = true;
+    });
+    function backToCards() {
+      if (product.hidden) return;
+      if (viaCard) { viaCard = false; history.back(); return; }
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (err) { location.replace('#'); return; }
+      route();
+    }
+    product.querySelector('.product-close').addEventListener('click', backToCards);
+
+    // Keys on a picture's screen. This listens first (capture), so it reads the cart and the set list as they were when
+    // the key went down: with one of them open, Esc shuts that and the picture stays, and the arrows do nothing.
+    document.addEventListener('keydown', function (e) {
+      var k = e.key;
+      if (k !== 'ArrowRight' && k !== 'ArrowLeft' && k !== 'Escape') return;
+      if (e.defaultPrevented || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;   // with Alt, Ctrl or Cmd the keys stay the browser's own
+      if (product.hidden || panel.classList.contains('on') || setsMenu.classList.contains('open')) return;
+      e.preventDefault();
+      if (k === 'Escape') backToCards();
+      else step(k === 'ArrowRight' ? 1 : -1);
+    }, true);
 
     // cart
     var KEY = 'print-sample-cart';
