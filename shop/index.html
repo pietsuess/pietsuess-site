@@ -128,6 +128,17 @@
       line-height: 1.1;
       letter-spacing: 0.04em;
     }
+    /* A set in two parts (2026-12-14, his yes): NIGHT COLOURS = TORONTO and VANCOUVER. A part's name in the letters of
+       the set names in the menu (.bar-sets a); the space between sets before the second part. */
+    .set-part { scroll-margin-top: 76px; }
+    .set-part + .set-part { padding-top: 72px; }
+    .set-part-title {
+      margin: 0 0 24px;
+      font-family: 'Urbanist', sans-serif;
+      font-weight: 600;
+      font-size: 1.6rem;
+      letter-spacing: 0.14em;
+    }
     .cards {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -516,6 +527,8 @@
       .shop { padding: 0 5vw 80px; }
       .set { padding-top: 44px; scroll-margin-top: 72px; }
       .set-title { margin-bottom: 24px; }
+      .set-part { scroll-margin-top: 72px; }
+      .set-part + .set-part { padding-top: 44px; }
       .cards { grid-template-columns: repeat(2, 1fr); gap: 32px 4vw; }
       .card-title { font-size: 0.78rem; }
       .card-price { font-size: 0.8rem; }
@@ -547,8 +560,7 @@
       <span></span>
     </button>
     <nav class="bar-sets" id="set-list">
-      <a href="#night-colours-toronto">NIGHT COLOURS TORONTO</a>
-      <a href="#night-colours-vancouver">NIGHT COLOURS VANCOUVER</a>
+      <a href="#night-colours">NIGHT COLOURS</a>
       <a href="#knaan">CELEBRITIES</a>
       <a href="#destinations">DESTINATIONS</a>
       <a href="#abstract">ABSTRACT</a>
@@ -563,9 +575,14 @@
 
 <main id="shop" class="shop">
 
-    <!-- Set name, titles, sizes, prices: as written in NCT_Big.pdf -->
-    <section class="set" id="night-colours-toronto">
-      <h2 class="set-title">NIGHT COLOURS TORONTO</h2>
+    <!-- One set in two parts (2026-12-14, his words: "Night Colours should be one Section with it broken into two,
+         Toronto and Vancouver"). Before: two sets, NIGHT COLOURS TORONTO and NIGHT COLOURS VANCOUVER; their ids stay
+         on the parts. -->
+    <section class="set" id="night-colours">
+      <h2 class="set-title">NIGHT COLOURS</h2>
+      <!-- Set name, titles, sizes, prices: as written in NCT_Big.pdf -->
+      <div class="set-part" id="night-colours-toronto">
+      <h3 class="set-part-title">TORONTO</h3>
       <div class="cards">
         <a class="card" href="#tina-coffee-breakfast" data-item="tina-coffee-breakfast" data-shape="3x2" data-title="TINA COFFEE - BREAKFAST" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.8222 0.7932">
           <span class="card-pic"><img src="images/NCT-TinaCoffee_DSC00050_WEB.jpg" alt="TINA COFFEE - BREAKFAST" loading="lazy" decoding="async"></span>
@@ -608,12 +625,12 @@
           <span class="card-price"></span>
         </a>
       </div>
-    </section>
+      </div>
 
-    <!-- Set name: his words 2026-12-13, "east van by night should be night colours vancouver" (before: EAST VAN BY NIGHT,
-         from EVBN.pdf). No titles, sizes or prices yet -->
-    <section class="set" id="night-colours-vancouver">
-      <h2 class="set-title">NIGHT COLOURS VANCOUVER</h2>
+      <!-- Set name: his words 2026-12-13, "east van by night should be night colours vancouver" (before: EAST VAN BY NIGHT,
+           from EVBN.pdf). No titles, sizes or prices yet -->
+      <div class="set-part" id="night-colours-vancouver">
+      <h3 class="set-part-title">VANCOUVER</h3>
       <div class="cards">
         <a class="card" href="#east-van" data-item="east-van" data-shape="1x1">
           <span class="card-pic"><img src="images/EastVan_IMG_5311.jpg" alt="" loading="lazy" decoding="async"></span>
@@ -667,6 +684,7 @@
           <!-- title: waiting on Piet's words -->
           <span class="card-price"></span>
         </a>
+      </div>
       </div>
     </section>
 
