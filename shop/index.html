@@ -347,6 +347,16 @@
       font-size: 1rem;
       color: #555;
     }
+    /* His words under the picture (2026-12-14, his "do it"): only on a VANCOUVER picture's own screen. Under the grey
+       box, across the picture's column, in the size line's grey, justified with the last line left. There the buying
+       column runs down beside both rows, so the words sit right under the box whatever its height. Phones: one column,
+       the words after Add to cart. */
+    .product-text { grid-column: 1; font-size: 1rem; color: #555; text-align: justify; text-align-last: left; }
+    .product-text p { margin: 0; }
+    .product-text p + p { margin-top: 1em; }
+    @media (min-width: 701px) {
+      .product.with-text .product-info { grid-row: span 2; }
+    }
     .choices {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -857,6 +867,13 @@
     <button class="add" type="button">Add to cart</button>
     <div class="product-about"></div>
   </div>
+  <!-- His words for NIGHT COLOURS VANCOUVER (2026-12-14, "add this below the image, not the choice descriptions for
+       NCV"), his two paragraphs word for word, "lens" spelled on his "fix spelling". Shown by showProduct only for a
+       picture in the VANCOUVER part. -->
+  <div class="product-text" hidden>
+    <p>Vancouver's east side is home to some unique alleys, industrial scenes and colourful streets. The city is a set that is always lit by street lamps, car headlights, shop signs and the moon. This ever-illuminated reality is the focus of this photo series by Piet Suess.</p>
+    <p>Armed with a tiny magnetic tripod, and some good music in his headphones, Piet sets out near midnight to hunt for the rich colour and urban architecture best captured when no one is around and through long exposure. With this small tripod that has magnets on its feet, the perfect shot is constrained by what metal object can provide the base. The frames are comprised of intersecting geometry, colour verging on the grotesque and almost alien urban landscapes. While the settings seem all too familiar, they also provoke the other worldly terrain of a dream and embody the changing face of the city as the rugged and industrial heart moves further and further out to the fringes in place of new development. Piet aims his lens to capture the stillness and set like quality of the artifice that sleeps quietly under orange lights and the purple sky. While the camera sits attached to a chain-link fence, the hood of a car, metal siding, a handrail or any other bit of available metal, Piet can be found dancing alone, music blaring in his earbuds, waiting for the 80 to 120 second exposure to finish.</p>
+  </div>
 </section>
 
 <!-- Cart panel -->
@@ -902,6 +919,7 @@
     var colours = product.querySelector('.choices.colours');
     var pFrame = product.querySelector('.product-pic .frame');
     var pAbout = product.querySelector('.product-about');
+    var pText = product.querySelector('.product-text');
     var current = null;
     var gridScroll = 0;
 
@@ -1080,6 +1098,9 @@
       current = card;
       jumpTo = null;
       product.classList.toggle('tall', card.getAttribute('data-shape') === '2x3');   // a tall picture's grey box stands upright (see the style rule); set here, before showFrame reads the box
+      var words = !!card.closest('#night-colours-vancouver');   // his Vancouver words under the picture (see .product-text)
+      pText.hidden = !words;
+      product.classList.toggle('with-text', words);
       var d = card.dataset, small = card.querySelector('img');
       pImg.src = small.getAttribute('src');
       pImg.alt = small.alt;
