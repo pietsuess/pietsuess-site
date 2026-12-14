@@ -183,12 +183,15 @@
       min-height: 420px;
       background: #f3f3f0;
     }
-    /* A tall picture (2026-12-14, Piet's yes): on its own screen the grey box keeps its height and narrows to the upright
-       shape of its card, 3 wide by 4 high, centred in the picture's column. The paper is fitted by height in both boxes,
-       so it keeps its size. Never wider than the column. 315px = the box's least height (420px) at that shape; a set least
-       width also keeps the box from widening its column in a narrow, tall window. Phones keep their own box. */
+    /* A tall picture (2026-12-14, Piet's yes; made bigger the same day, then a fifth smaller, each on his yes): on its own
+       screen the grey box is 4/5 of the width of the picture's column, centred, upright, 3 wide by 4 high, so it runs past
+       the bottom of the window and the page scrolls. Never smaller than the box it had before (the wide box's height,
+       3 wide by 4 high, never wider than the column), so a squarish or narrow, tall window keeps that box. min-width 0
+       keeps the box from widening its column. The two arrows stay at the height they have on a wide picture (half the
+       wide box). Phones keep their own box. */
     @media (min-width: 701px) {
-      .product.tall .product-pic { aspect-ratio: 3 / 4; justify-self: center; min-width: 315px; max-width: 100%; }
+      .product.tall .product-pic { width: max(80%, min(100%, 0.75 * max(420px, 100vh - 156px))); min-width: 0; justify-self: center; height: auto; aspect-ratio: 3 / 4; min-height: max(420px, 100vh - 156px); }
+      .product.tall .product-pic .step { top: max(210px, 50vh - 78px); }
     }
     .product-pic img {
       position: absolute;
