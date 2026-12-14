@@ -356,7 +356,14 @@
     .product-text p + p { margin-top: 1em; }
     @media (min-width: 701px) {
       .product.with-text .product-info { grid-row: span 2; }
+      .product-pic, .product-info { margin-top: -4vw; }   /* the row gap under the group's name taken back (see .product-set) */
     }
+    /* The group's name above a picture on its own screen (2026-12-14, his yes): the set's name and, in NIGHT COLOURS,
+       the part's name under it, in the letters and spacing of the cards page (.set-title, .set-part-title, filled by
+       showProduct). A row across both columns: the picture and the buying column start under it, each its own size,
+       so the page scrolls further by the names' height. The grid's row gap under the names is taken back (the picture
+       and the buying column move up by it), so only the names' own space stays, as on the cards page. */
+    .product-set { grid-column: 1 / -1; }
     .choices {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -548,6 +555,7 @@
       .product-pic .step.next { justify-content: flex-end; }
       .product-close { align-items: flex-start; justify-content: flex-end; }
       .product-info { padding-top: 0; }
+      .product-pic { margin-top: -24px; }   /* the row gap under the group's name taken back (see .product-set) */
       .choices.sizes { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); }
       .choices.papers button { letter-spacing: 0.04em; }
       .cart { width: 100vw; height: 100vh; height: 100dvh; }
@@ -839,6 +847,7 @@
 
 <!-- Product screen: filled from the card that was opened -->
 <section id="product" class="product" hidden>
+  <div class="product-set"><p class="set-title"></p><p class="set-part-title" hidden></p></div>
   <div class="product-pic"><div class="frame" hidden><div class="sheen"></div></div><img alt="">
     <button class="product-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <button class="step prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -920,6 +929,8 @@
     var pFrame = product.querySelector('.product-pic .frame');
     var pAbout = product.querySelector('.product-about');
     var pText = product.querySelector('.product-text');
+    var pSetName = product.querySelector('.product-set .set-title');
+    var pPartName = product.querySelector('.product-set .set-part-title');
     var current = null;
     var gridScroll = 0;
 
@@ -1101,6 +1112,9 @@
       var words = !!card.closest('#night-colours-vancouver');   // his Vancouver words under the picture (see .product-text)
       pText.hidden = !words;
       product.classList.toggle('with-text', words);
+      var inSet = card.closest('.set'), inPart = card.closest('.set-part');   // the group's name above the picture (see .product-set)
+      pSetName.textContent = inSet ? inSet.querySelector('.set-title').textContent : '';
+      setText(pPartName, inPart ? inPart.querySelector('.set-part-title').textContent : '');
       var d = card.dataset, small = card.querySelector('img');
       pImg.src = small.getAttribute('src');
       pImg.alt = small.alt;
