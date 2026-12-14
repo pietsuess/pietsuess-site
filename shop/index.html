@@ -1286,7 +1286,7 @@
     // keep the two in step (node check.mjs in that folder compares them). The total is sent only so a difference
     // between the two shows up; it is never what gets charged. A framed line goes with its frame colour; the worker
     // turns away one whose colour is not on its own list.
-    var PAY = 'https://pietsuess-shop.charlotte-gallery.workers.dev/checkout';   // the worker in Piet's Cloudflare
+    var PAY = 'https://pay.pietsuess.com/checkout';   // the worker in Piet's Cloudflare
     checkout.addEventListener('click', function () {
       if (!cart.length) return;
       var total = cart.reduce(function (t, l) { return t + cents(priceOf(cards[l.item], l.size, l.paper, l.form)); }, 0);
