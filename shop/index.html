@@ -155,6 +155,9 @@
     /* A tall picture (2026-12-14, Piet's yes): its grey box stands upright, 3 wide by 4 high (the wide box on its end),
        as wide as the other cards, so it stands taller than a wide card beside it. */
     .card[data-shape="2x3"] .card-pic { aspect-ratio: 3 / 4; }
+    /* A tall card that follows a wide one starts a new row (2026-12-14, Piet's yes), so a row never mixes wide and tall
+       cards: every row lines up, the prices on one line. */
+    .card:not([data-shape="2x3"]) + .card[data-shape="2x3"] { grid-column-start: 1; }
     .card-pic img {
       position: absolute;
       inset: 9%;
