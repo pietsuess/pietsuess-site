@@ -1155,7 +1155,8 @@
     }
 
     function showProduct(card) {
-      if (product.hidden) gridScroll = window.scrollY;
+      var opening = product.hidden;   // opened from the cards (not a step from one picture to the next)
+      if (opening) gridScroll = window.scrollY;
       current = card;
       jumpTo = null;
       product.classList.toggle('tall', card.getAttribute('data-shape') === '2x3');   // a tall picture's grey box stands upright (see the style rule); set here, before showFrame reads the box
@@ -1189,7 +1190,7 @@
       shop.hidden = true;
       product.hidden = false;
       showFrame();   // again now that the screen shows: the paper is placed from the picture area, which has no size while hidden
-      window.scrollTo(0, 0);
+      if (opening) window.scrollTo(0, 0);   // stepping keeps the screen where it is (2026-12-14, Piet's yes)
     }
     // A set name clicked in the list under the bar jumps to that set. Coming back from a product returns to the same spot.
     var jumpTo = null;
