@@ -357,8 +357,14 @@
     .product-text { grid-column: 1; font-size: 1rem; color: #555; text-align: justify; text-align-last: left; }
     .product-text p { margin: 0; }
     .product-text p + p { margin-top: 1em; }
+    /* The book's pages (2026-12-15, his words, see the book's card): under the grey box in the picture's column, one under
+       the other at the column's width, the back cover last, the grid's own gap between them. Placed like his Vancouver
+       words: the buying column runs down beside them. */
+    .product-pages { grid-column: 1; }
+    .product-pages img { display: block; width: 100%; height: auto; }
+    .product-pages img + img { margin-top: 4vw; }
     @media (min-width: 701px) {
-      .product.with-text .product-info { grid-row: span 2; }
+      .product.with-text .product-info, .product.with-pages .product-info { grid-row: span 2; }
       .product-pic, .product-info { margin-top: -4vw; }   /* the row gap under the group's name taken back (see .product-set) */
     }
     /* The group's name above a picture on its own screen (2026-12-14, his yes): the set's name and, in NIGHT COLOURS,
@@ -644,6 +650,21 @@
           <span class="card-pic"><img src="images/NCT-46Years_DSC00076_WEB.jpg" alt="46 YEARTS OF TRUST" loading="lazy" decoding="async"></span>
           <span class="card-title">46 YEARTS OF TRUST</span>
           <span class="card-price"></span>
+        </a>
+        <!-- The book (2026-12-15, his words: "can we build the place for the book in the site though just use the image you
+             have for now as a placeholder I also want the inner pages shown below so that you can scroll through and then
+             the back cover as well"). Title: the one on its cover and spine (his "you already know the title"). Price (his
+             "you can work out from the Prodigy site based on our other formulas"): the prints' formula on his Prodigi cart of
+             2026-12-10 for the A4 layflat, item 23.77 + shipping 39.18 USD: (3 x 23.77 + 39.18) x RATE = 157.87, so 158;
+             + 0.30, / 0.963 = 164.38, so 165. A different page count in his A4 file changes it. Picture: the front mockup
+             (his "front and back images are good"; on the page by his "put them all up on the page anyway"). No data-shape:
+             no size to pick, and the price shows as written here. data-book: no paper or frame to pick, and its pages show
+             under the picture (see .product-pages). The payment worker has no line for it yet, so checkout can't take it
+             (his "we can wait on linking the book up to real payments"). -->
+        <a class="card" href="#night-colours-toronto-book" data-item="night-colours-toronto-book" data-title="NIGHT COLOURS TORONTO" data-price="$165.00" data-book>
+          <span class="card-pic"><img src="images/NCT-Book_Front_WEB.jpg" alt="NIGHT COLOURS TORONTO" loading="lazy" decoding="async"></span>
+          <span class="card-title">NIGHT COLOURS TORONTO</span>
+          <span class="card-price">$165.00</span>
         </a>
       </div>
       </div>
@@ -945,6 +966,18 @@
     <p>Vancouver's east side is home to some unique alleys, industrial scenes and colourful streets. The city is a set that is always lit by street lamps, car headlights, shop signs and the moon. This ever-illuminated reality is the focus of this photo series by Piet Suess.</p>
     <p>Armed with a tiny magnetic tripod, and some good music in his headphones, Piet sets out near midnight to hunt for the rich colour and urban architecture best captured when no one is around and through long exposure. With this small tripod that has magnets on its feet, the perfect shot is constrained by what metal object can provide the base. The frames are comprised of intersecting geometry, colour verging on the grotesque and almost alien urban landscapes. While the settings seem all too familiar, they also provoke the other worldly terrain of a dream and embody the changing face of the city as the rugged and industrial heart moves further and further out to the fringes in place of new development. Piet aims his lens to capture the stillness and set like quality of the artifice that sleeps quietly under orange lights and the purple sky. While the camera sits attached to a chain-link fence, the hood of a car, metal siding, a handrail or any other bit of available metal, Piet can be found dancing alone, music blaring in his earbuds, waiting for the 80 to 120 second exposure to finish.</p>
   </div>
+  <!-- The book's pages under its picture (2026-12-15, his words, see the book's card): the open-book mockups of the
+       picture spreads 5+6 to 13+14 of his A4 NIGHTCOLOURS-BOOKFull.pdf (Dec 15 15:59), then the back mockup (his "put
+       them all up on the page anyway"; the flat page renders came off, their files kept in dev/images). Shown by
+       showProduct only for the book. -->
+  <div class="product-pages" hidden>
+    <img src="images/NCT-Book_Spread05-06_WEB.jpg" alt="" loading="lazy" decoding="async">
+    <img src="images/NCT-Book_Spread07-08_WEB.jpg" alt="" loading="lazy" decoding="async">
+    <img src="images/NCT-Book_Spread09-10_WEB.jpg" alt="" loading="lazy" decoding="async">
+    <img src="images/NCT-Book_Spread11-12_WEB.jpg" alt="" loading="lazy" decoding="async">
+    <img src="images/NCT-Book_Spread13-14_WEB.jpg" alt="" loading="lazy" decoding="async">
+    <img src="images/NCT-Book_Back_WEB.jpg" alt="" loading="lazy" decoding="async">
+  </div>
 </section>
 
 <!-- Cart panel -->
@@ -991,6 +1024,7 @@
     var pFrame = product.querySelector('.product-pic .frame');
     var pAbout = product.querySelector('.product-about');
     var pText = product.querySelector('.product-text');
+    var pPages = product.querySelector('.product-pages');
     var pSetName = product.querySelector('.product-set .set-title');
     var pPartName = product.querySelector('.product-set .set-part-title');
     var current = null;
@@ -1175,6 +1209,10 @@
       var words = !!card.closest('#night-colours-vancouver');   // his Vancouver words under the picture (see .product-text)
       pText.hidden = !words;
       product.classList.toggle('with-text', words);
+      var book = card.hasAttribute('data-book');   // the book: its pages under the picture (see .product-pages); no paper or frame to pick
+      pPages.hidden = !book;
+      product.classList.toggle('with-pages', book);
+      papers.hidden = forms.hidden = book;
       var inSet = card.closest('.set'), inPart = card.closest('.set-part');   // the group's name above the picture (see .product-set)
       pSetName.textContent = inSet ? inSet.querySelector('.set-title').textContent : '';
       setText(pPartName, inPart ? inPart.querySelector('.set-part-title').textContent : '');
@@ -1192,8 +1230,8 @@
         b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
         sizes.appendChild(b);
       });
-      pick(papers, papers.querySelector('button'));
-      pick(forms, forms.querySelector('button'));
+      pick(papers, book ? null : papers.querySelector('button'));   // the book: nothing picked, so no paper sheet, no paper words, no paper in its cart line
+      pick(forms, book ? null : forms.querySelector('button'));
       pick(colours, colours.querySelector('button'));
       allowFramed();
       showPrice();
@@ -1354,7 +1392,7 @@
         if (d.title) words.appendChild(el('span', 'line-title', d.title));
         if (l.size) words.appendChild(el('span', 'line-form', l.size));
         // a framed line names its frame colour: "Framed, Black"
-        words.appendChild(el('span', 'line-form', l.paper + ', ' + (l.form === 'Framed' ? l.form + ', ' + l.colour : l.form)));
+        if (l.paper) words.appendChild(el('span', 'line-form', l.paper + ', ' + (l.form === 'Framed' ? l.form + ', ' + l.colour : l.form)));   // the book has no paper
         var rm = el('button', 'line-remove');
         rm.type = 'button';
         rm.setAttribute('aria-label', 'Remove');
