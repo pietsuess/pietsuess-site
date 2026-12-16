@@ -158,6 +158,8 @@
     /* A tall card that follows a wide one starts a new row (2026-12-14, Piet's yes), so a row never mixes wide and tall
        cards: every row lines up, the prices on one line. */
     .card:not([data-shape="2x3"]) + .card[data-shape="2x3"] { grid-column-start: 1; }
+    /* BOOKS (2026-12-16, his yes): its two cards centred in the row of four, in the middle two columns. */
+    #books .card:first-child { grid-column-start: 2; }
     .card-pic img {
       position: absolute;
       inset: 9%;
@@ -579,6 +581,7 @@
       .set-part { scroll-margin-top: 72px; }
       .set-part + .set-part { padding-top: 44px; }
       .cards { grid-template-columns: 1fr; gap: 32px 4vw; }   /* one card per row on a phone (2026-12-14, Piet's yes) */
+      #books .card:first-child { grid-column-start: auto; }
       .card-title { font-size: 0.78rem; }
       .card-price { font-size: 0.8rem; }
       .product { grid-template-columns: 1fr; gap: 24px; padding: 16px 5vw 80px; }
@@ -611,6 +614,7 @@
     </button>
     <nav class="bar-sets" id="set-list">
       <a href="#night-colours">NIGHT COLOURS</a>
+      <a href="#books">BOOKS</a>
       <a href="#knaan">CELEBRITIES</a>
       <a href="#destinations">DESTINATIONS</a>
       <a href="#abstract">ABSTRACT</a>
@@ -673,21 +677,6 @@
           <span class="card-pic"><img src="images/NCT-46Years_DSC00076_WEB.jpg" alt="46 YEARTS OF TRUST" loading="lazy" decoding="async"></span>
           <span class="card-title">46 YEARTS OF TRUST</span>
           <span class="card-price"></span>
-        </a>
-        <!-- The book (2026-12-15, his words: "can we build the place for the book in the site though just use the image you
-             have for now as a placeholder I also want the inner pages shown below so that you can scroll through and then
-             the back cover as well"). Title: the one on its cover and spine (his "you already know the title"). Price (his
-             "you can work out from the Prodigy site based on our other formulas"): the prints' formula on his Prodigi cart of
-             2026-12-10 for the A4 layflat, item 23.77 + shipping 39.18 USD: (3 x 23.77 + 39.18) x RATE = 157.87, so 158;
-             + 0.30, / 0.963 = 164.38, so 165. A different page count in his A4 file changes it. Picture: the front mockup
-             (his "front and back images are good"; on the page by his "put them all up on the page anyway"). No data-shape:
-             no size to pick, and the price shows as written here. data-book: no paper or frame to pick, and its pages show
-             under the picture (see .product-pages). The payment worker has no line for it yet, so checkout can't take it
-             (his "we can wait on linking the book up to real payments"). -->
-        <a class="card" href="#night-colours-toronto-book" data-item="night-colours-toronto-book" data-title="NIGHT COLOURS TORONTO LAY FLAT BOOK" data-price="$165.00" data-book>
-          <span class="card-pic"><img src="images/NCT-Book_Front_WEB.jpg" alt="NIGHT COLOURS TORONTO" loading="lazy" decoding="async"></span>
-          <span class="card-title">NIGHT COLOURS TORONTO LAY FLAT BOOK</span>
-          <span class="card-price">$165.00</span>
         </a>
       </div>
       </div>
@@ -759,20 +748,6 @@
           <span class="card-title">PARKED IN YELLOW</span>
           <span class="card-price"></span>
         </a>
-        <!-- The Vancouver book (2026-12-16, his "yes" to: the card in VANCOUVER before the tall pictures, built like
-             Toronto's: the same open-book photos with his Vancouver pages put in (front, the 7 picture spreads, back);
-             Toronto's three description lines with Vancouver and 24 pages; the price worked out like Toronto's, for 26
-             pages; checkout waiting like Toronto's). His file: Drive Photos/SHOP/NCV/NIGHTCOLOURS-Van-BOOKFull.pdf, 26 pages.
-             Title: his cover's title + his "lay flat book", as Toronto's. Price (his "get it", 2026-12-16): the prints' formula
-             on the lab's own quotes of 2026-12-16 for the A4 layflat at 26 pages (USD, Vancouver City Hall / 233 South Wacker
-             Drive, Chicago): item 26.22 to Canada, 32.74 to the US; Budget shipping 29.06 / 8.00; the higher item and the higher
-             shipping: (3 x 32.74 + 29.06) x RATE = 181.86, so 182; + 0.30, / 0.963 = 189.30, so 190.
-             No data-shape, data-book: as Toronto's (see its card). Its pages: the .product-pages block for this item. -->
-        <a class="card" href="#night-colours-vancouver-book" data-item="night-colours-vancouver-book" data-title="NIGHT COLOURS VANCOUVER LAY FLAT BOOK" data-price="$190.00" data-book>
-          <span class="card-pic"><img src="images/NCV-Book_Front_WEB.jpg" alt="NIGHT COLOURS VANCOUVER" loading="lazy" decoding="async"></span>
-          <span class="card-title">NIGHT COLOURS VANCOUVER LAY FLAT BOOK</span>
-          <span class="card-price">$190.00</span>
-        </a>
         <a class="card" href="#ncv-6320" data-item="ncv-6320" data-shape="2x3" data-title="PLATFORM ON HIGH" data-pic-share="0.6667 0.7511">
           <span class="card-pic"><img src="images/NCV-IMG_6320_WEB.jpg" alt="PLATFORM ON HIGH" loading="lazy" decoding="async"></span>
           <span class="card-title">PLATFORM ON HIGH</span>
@@ -789,6 +764,44 @@
           <span class="card-price"></span>
         </a>
       </div>
+      </div>
+    </section>
+
+    <!-- BOOKS (2026-12-16, his words: "it should be with the other book under a different category called books",
+         and his "yes" to: its own category right after NIGHT COLOURS and in the menu, Toronto's book then Vancouver's,
+         same card size, the two centred in the row; both out of NIGHT COLOURS). Cards and notes moved here unchanged. -->
+    <section class="set" id="books">
+      <h2 class="set-title">BOOKS</h2>
+      <div class="cards">
+        <!-- The book (2026-12-15, his words: "can we build the place for the book in the site though just use the image you
+             have for now as a placeholder I also want the inner pages shown below so that you can scroll through and then
+             the back cover as well"). Title: the one on its cover and spine (his "you already know the title"). Price (his
+             "you can work out from the Prodigy site based on our other formulas"): the prints' formula on his Prodigi cart of
+             2026-12-10 for the A4 layflat, item 23.77 + shipping 39.18 USD: (3 x 23.77 + 39.18) x RATE = 157.87, so 158;
+             + 0.30, / 0.963 = 164.38, so 165. A different page count in his A4 file changes it. Picture: the front mockup
+             (his "front and back images are good"; on the page by his "put them all up on the page anyway"). No data-shape:
+             no size to pick, and the price shows as written here. data-book: no paper or frame to pick, and its pages show
+             under the picture (see .product-pages). The payment worker has no line for it yet, so checkout can't take it
+             (his "we can wait on linking the book up to real payments"). -->
+        <a class="card" href="#night-colours-toronto-book" data-item="night-colours-toronto-book" data-title="NIGHT COLOURS TORONTO LAY FLAT BOOK" data-price="$165.00" data-book>
+          <span class="card-pic"><img src="images/NCT-Book_Front_WEB.jpg" alt="NIGHT COLOURS TORONTO" loading="lazy" decoding="async"></span>
+          <span class="card-title">NIGHT COLOURS TORONTO LAY FLAT BOOK</span>
+          <span class="card-price">$165.00</span>
+        </a>
+        <!-- The Vancouver book (2026-12-16, his "yes" to: the card in VANCOUVER before the tall pictures, built like
+             Toronto's: the same open-book photos with his Vancouver pages put in (front, the 7 picture spreads, back);
+             Toronto's three description lines with Vancouver and 24 pages; the price worked out like Toronto's, for 26
+             pages; checkout waiting like Toronto's). His file: Drive Photos/SHOP/NCV/NIGHTCOLOURS-Van-BOOKFull.pdf, 26 pages.
+             Title: his cover's title + his "lay flat book", as Toronto's. Price (his "get it", 2026-12-16): the prints' formula
+             on the lab's own quotes of 2026-12-16 for the A4 layflat at 26 pages (USD, Vancouver City Hall / 233 South Wacker
+             Drive, Chicago): item 26.22 to Canada, 32.74 to the US; Budget shipping 29.06 / 8.00; the higher item and the higher
+             shipping: (3 x 32.74 + 29.06) x RATE = 181.86, so 182; + 0.30, / 0.963 = 189.30, so 190.
+             No data-shape, data-book: as Toronto's (see its card). Its pages: the .product-pages block for this item. -->
+        <a class="card" href="#night-colours-vancouver-book" data-item="night-colours-vancouver-book" data-title="NIGHT COLOURS VANCOUVER LAY FLAT BOOK" data-price="$190.00" data-book>
+          <span class="card-pic"><img src="images/NCV-Book_Front_WEB.jpg" alt="NIGHT COLOURS VANCOUVER" loading="lazy" decoding="async"></span>
+          <span class="card-title">NIGHT COLOURS VANCOUVER LAY FLAT BOOK</span>
+          <span class="card-price">$190.00</span>
+        </a>
       </div>
     </section>
 
