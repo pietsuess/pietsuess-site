@@ -742,6 +742,17 @@
           <span class="card-title">PARKED IN YELLOW</span>
           <span class="card-price"></span>
         </a>
+        <!-- The Vancouver book (2026-12-16, his "yes" to: the card in VANCOUVER before the tall pictures, built like
+             Toronto's: the same open-book photos with his Vancouver pages put in (front, the 7 picture spreads, back);
+             Toronto's three description lines with Vancouver and 24 pages; the price worked out like Toronto's, for 26
+             pages; checkout waiting like Toronto's). His file: Drive Photos/SHOP/NCV/NIGHTCOLOURS-Van-BOOKFull.pdf, 26 pages.
+             Title: his cover's title + his "lay flat book", as Toronto's. Price: EMPTY until the lab's price for 26 pages.
+             No data-shape, data-book: as Toronto's (see its card). Its pages: the .product-pages block for this item. -->
+        <a class="card" href="#night-colours-vancouver-book" data-item="night-colours-vancouver-book" data-title="NIGHT COLOURS VANCOUVER LAY FLAT BOOK" data-book>
+          <span class="card-pic"><img src="images/NCV-Book_Front_WEB.jpg" alt="NIGHT COLOURS VANCOUVER" loading="lazy" decoding="async"></span>
+          <span class="card-title">NIGHT COLOURS VANCOUVER LAY FLAT BOOK</span>
+          <span class="card-price"></span>
+        </a>
         <a class="card" href="#ncv-6320" data-item="ncv-6320" data-shape="2x3" data-title="PLATFORM ON HIGH" data-pic-share="0.6667 0.7511">
           <span class="card-pic"><img src="images/NCV-IMG_6320_WEB.jpg" alt="PLATFORM ON HIGH" loading="lazy" decoding="async"></span>
           <span class="card-title">PLATFORM ON HIGH</span>
@@ -987,7 +998,7 @@
        picture spreads 5+6 to 15+16 of his A4 NIGHTCOLOURS-BOOKFull.pdf (Dec 15 15:59), then the back mockup (his "put
        them all up on the page anyway"; the flat page renders came off, their files kept in dev/images). Shown by
        showProduct only for the book. -->
-  <div class="product-pages" hidden>
+  <div class="product-pages" data-for="night-colours-toronto-book" hidden>
     <img src="images/NCT-Book_Spread05-06_WEB.jpg" alt="" loading="lazy" decoding="async">
     <img src="images/NCT-Book_Spread07-08_WEB.jpg" alt="" loading="lazy" decoding="async">
     <img src="images/NCT-Book_Spread09-10_WEB.jpg" alt="" loading="lazy" decoding="async">
@@ -995,6 +1006,18 @@
     <img src="images/NCT-Book_Spread13-14_WEB.jpg" alt="" loading="lazy" decoding="async">
     <img src="images/NCT-Book_Spread15-16_WEB.jpg" alt="" loading="lazy" decoding="async">
     <img src="images/NCT-Book_Back_WEB.jpg" alt="" loading="lazy" decoding="async">
+  </div>
+  <!-- The Vancouver book's pages under its picture (2026-12-16, his "yes", see its card): the open-book photos with his
+       picture spreads 7+8 to 19+20 of NIGHTCOLOURS-Van-BOOKFull.pdf put in, then the back. Each book shows its own block. -->
+  <div class="product-pages" data-for="night-colours-vancouver-book" hidden>
+    <img src="images/NCV-Book_Spread07-08_WEB.jpg" alt="" loading="lazy" decoding="async">
+    <img src="images/NCV-Book_Spread09-10_WEB.jpg" alt="" loading="lazy" decoding="async">
+    <img src="images/NCV-Book_Spread11-12_WEB.jpg" alt="" loading="lazy" decoding="async">
+    <img src="images/NCV-Book_Spread13-14_WEB.jpg" alt="" loading="lazy" decoding="async">
+    <img src="images/NCV-Book_Spread15-16_WEB.jpg" alt="" loading="lazy" decoding="async">
+    <img src="images/NCV-Book_Spread17-18_WEB.jpg" alt="" loading="lazy" decoding="async">
+    <img src="images/NCV-Book_Spread19-20_WEB.jpg" alt="" loading="lazy" decoding="async">
+    <img src="images/NCV-Book_Back_WEB.jpg" alt="" loading="lazy" decoding="async">
   </div>
 </section>
 
@@ -1043,7 +1066,7 @@
     var pFrame = product.querySelector('.product-pic .frame');
     var pAbout = product.querySelector('.product-about');
     var pText = product.querySelector('.product-text');
-    var pPages = product.querySelector('.product-pages');
+    var pPages = product.querySelectorAll('.product-pages');   // one block per book (data-for = its data-item)
     var pSetName = product.querySelector('.product-set .set-title');
     var pPartName = product.querySelector('.product-set .set-part-title');
     var current = null;
@@ -1155,10 +1178,17 @@
     // it is", then his "yes" to these six lines. Facts from Prodigi's layflat page (saved 2026-12-15) and
     // his book file (20 pages: 2 covers + 18 inside; page 2 "first edition"); spine, corners and thick pages from
     // Prodigi's photos. Paper brand left out: their page names two (E-Photo Lustre, Mohawk proPhoto).
-    var BOOK_ABOUT = [
+    var BOOK_ABOUT = { 'night-colours-toronto-book': [
       ['Lay flat photo book, A4 landscape, 297 x 210 mm (11.7” x 8.3”). 18 pages, first edition.', 'Toronto at night, bound to lie fully flat. Open it on a table and every spread stays open on its own, edge to edge.'],
       ['Matte-laminate hardcover.', 'Hard boards with a smooth matte finish, a square spine and sharp corners.'],
       ['Gloss-coated photo paper, 190 gsm.', 'Thick, stiff pages with a glossy face that keeps the dark deep and the city lights bright.']
+    ] };
+    // The Vancouver book (2026-12-16, his "yes"): Toronto's three pairs with "Vancouver at night" and "24 pages" (his file
+    // NIGHTCOLOURS-Van-BOOKFull.pdf: 26 pages = 2 covers + 24 inside). The other two pairs are Toronto's own.
+    BOOK_ABOUT['night-colours-vancouver-book'] = [
+      ['Lay flat photo book, A4 landscape, 297 x 210 mm (11.7” x 8.3”). 24 pages, first edition.', 'Vancouver at night, bound to lie fully flat. Open it on a table and every spread stays open on its own, edge to edge.'],
+      BOOK_ABOUT['night-colours-toronto-book'][1],
+      BOOK_ABOUT['night-colours-toronto-book'][2]
     ];
     // Under the Framed lines, only while Framed is picked: the finish of the picked frame colour, in the lab's words.
     // Approved by Piet 2026-12-12.
@@ -1176,7 +1206,7 @@
       pAbout.textContent = '';
       if (!current) return;
       var add = function (a, b) { pAbout.appendChild(el('p', 'product-size', a)); if (b) pAbout.appendChild(el('p', 'product-size', b)); };
-      if (current.hasAttribute('data-book')) { BOOK_ABOUT.forEach(function (p) { add(p[0], p[1]); }); return; }   // the book: its own three pairs (see BOOK_ABOUT)
+      if (current.hasAttribute('data-book')) { (BOOK_ABOUT[current.getAttribute('data-item')] || []).forEach(function (p) { add(p[0], p[1]); }); return; }   // a book: its own three pairs (see BOOK_ABOUT)
       var size = shapeOf(current) ? pressed(sizes) : '';
       var n = (size.match(/[0-9.]+/g) || []).map(Number);
       if (n.length === 2) {
@@ -1247,7 +1277,7 @@
       pText.hidden = !words;
       product.classList.toggle('with-text', words);
       var book = card.hasAttribute('data-book');   // the book: its pages under the picture (see .product-pages); no paper or frame to pick
-      pPages.hidden = !book;
+      [].forEach.call(pPages, function (p) { p.hidden = !book || p.getAttribute('data-for') !== card.getAttribute('data-item'); });   // each book its own pages
       product.classList.toggle('with-pages', book);
       papers.hidden = forms.hidden = book;
       var inSet = card.closest('.set'), inPart = card.closest('.set-part');   // the group's name above the picture (see .product-set)
