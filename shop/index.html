@@ -236,6 +236,9 @@
     /* Natural and Silver: tones measured on the lab's own pictures of those two frames (the corner pieces, 2026-12-11) */
     .product-pic .frame.natural { border-color: #d7bd98 #d5ba94 #c9a980 #c8a77e; }
     .product-pic .frame.silver { border-color: #b4b5b7 #b6b7b9 #a3a4a6 #a1a2a4; }
+    /* Dark Brown (2026-12-16, his "add the dark brown"): tones measured on his corner picture of the frame
+       (images/classic-brown.png, the middle of each arm); the lighter one on top and right, like the others */
+    .product-pic .frame.dark-brown { border-color: #6c4d2f #6d4e30 #6b492b #6a482a; }
     /* Silver: a flat grey face with a thin bright line along the outer edge, as in the lab's photo of that frame.
        Natural: each side filled with a strip cut from the lab's own photo of the natural frame (2026-12-11): the lighter arm
        on top and right, the darker arm on bottom and left; each strip is mirrored end to end so it repeats without a seam.
@@ -389,7 +392,10 @@
     .choices.papers { grid-template-columns: repeat(3, 1fr); }
     .choices.papers + .choices { margin-top: 10px; }
     .choices.sizes:not([hidden]) + .choices { margin-top: 10px; }
-    .product-info .choices.colours { grid-template-columns: repeat(4, 1fr); margin-top: 10px; }
+    .product-info .choices.colours { grid-template-columns: repeat(5, 1fr); margin-top: 10px; }
+    /* the picked frame colour's corner picture (his pictures, 2026-12-16), under the colour row, half its pixel size */
+    .frame-corner { display: block; width: 150px; height: 250px; margin: 24px auto 0; }
+    .frame-corner[hidden] { display: none; }
     .choices.sizes button { text-transform: none; letter-spacing: 0.04em; white-space: nowrap; }
     .product-title[hidden] + .product-price { margin-top: 0; }
     .choices button {
@@ -910,24 +916,26 @@
     <section class="set" id="figure">
       <h2 class="set-title">FIGURE</h2>
       <div class="cards">
-        <a class="card" href="#hair-n-grass" data-item="hair-n-grass" data-shape="2x3" data-pic-share="0.7631 0.8333">
-          <span class="card-pic"><img src="images/HairNGrass_IMG_1556_WEB.jpg" alt="" loading="lazy" decoding="async"></span>
-          <!-- title: waiting on Piet's words -->
+        <!-- 2026-12-16, on Piet's "For the figure images I want names for them too. Hair and grass. A whisper. Woman in
+             red. Peach." and "yes": his names, in capitals like the rest, in the page's order. -->
+        <a class="card" href="#hair-n-grass" data-item="hair-n-grass" data-shape="2x3" data-title="HAIR AND GRASS" data-pic-share="0.7631 0.8333">
+          <span class="card-pic"><img src="images/HairNGrass_IMG_1556_WEB.jpg" alt="HAIR AND GRASS" loading="lazy" decoding="async"></span>
+          <span class="card-title">HAIR AND GRASS</span>
           <span class="card-price"></span>
         </a>
-        <a class="card" href="#adina-3798" data-item="adina-3798" data-shape="2x3" data-max="16” x 24”" data-pic-share="0.75 0.7515">
-          <span class="card-pic"><img src="images/Adina_DSC03798_WEB.jpg" alt="" loading="lazy" decoding="async"></span>
-          <!-- title: waiting on Piet's words -->
+        <a class="card" href="#adina-3798" data-item="adina-3798" data-shape="2x3" data-title="A WHISPER" data-max="16” x 24”" data-pic-share="0.75 0.7515">
+          <span class="card-pic"><img src="images/Adina_DSC03798_WEB.jpg" alt="A WHISPER" loading="lazy" decoding="async"></span>
+          <span class="card-title">A WHISPER</span>
           <span class="card-price"></span>
         </a>
-        <a class="card" href="#figure-0061" data-item="figure-0061" data-shape="2x3" data-pic-share="0.7407 0.8333">
-          <span class="card-pic"><img src="images/Figure_IMG_0061_WEB.jpg" alt="" loading="lazy" decoding="async"></span>
-          <!-- title: waiting on Piet's words -->
+        <a class="card" href="#figure-0061" data-item="figure-0061" data-shape="2x3" data-title="WOMAN IN RED" data-pic-share="0.7407 0.8333">
+          <span class="card-pic"><img src="images/Figure_IMG_0061_WEB.jpg" alt="WOMAN IN RED" loading="lazy" decoding="async"></span>
+          <span class="card-title">WOMAN IN RED</span>
           <span class="card-price"></span>
         </a>
-        <a class="card" href="#figure-0314" data-item="figure-0314" data-shape="2x3" data-max="20” x 30”" data-pic-share="0.6761 0.7505">
-          <span class="card-pic"><img src="images/Figure_IMG_0314_WEB.jpg" alt="" loading="lazy" decoding="async"></span>
-          <!-- title: waiting on Piet's words -->
+        <a class="card" href="#figure-0314" data-item="figure-0314" data-shape="2x3" data-title="PEACH" data-max="20” x 30”" data-pic-share="0.6761 0.7505">
+          <span class="card-pic"><img src="images/Figure_IMG_0314_WEB.jpg" alt="PEACH" loading="lazy" decoding="async"></span>
+          <span class="card-title">PEACH</span>
           <span class="card-price"></span>
         </a>
       </div>
@@ -962,7 +970,9 @@
       <button type="button" aria-pressed="false">White</button>
       <button type="button" aria-pressed="false">Natural</button>
       <button type="button" aria-pressed="false">Silver</button>
+      <button type="button" aria-pressed="false">Dark Brown</button>
     </div>
+    <img class="frame-corner" alt="" hidden>
     <button class="add" type="button">Add to cart</button>
     <div class="product-about"></div>
   </div>
@@ -1029,6 +1039,7 @@
     var papers = product.querySelector('.choices.papers');
     var forms = product.querySelector('.choices:not(.sizes):not(.papers)');
     var colours = product.querySelector('.choices.colours');
+    var pCorner = product.querySelector('.frame-corner');
     var pFrame = product.querySelector('.product-pic .frame');
     var pAbout = product.querySelector('.product-about');
     var pText = product.querySelector('.product-text');
@@ -1157,6 +1168,10 @@
       'Natural': 'Real wood frame with an oak-effect finish.',
       'Silver': 'Wood frame with an antique silver foil finish.'
     };
+    // His corner pictures of the lab's classic frame (2026-12-16, "I'd like to have the correct one show up when it is
+    // chosen as an option"): the picked colour's one shows under the colour row while Framed is picked.
+    var FRAME_CORNER = { 'Black': 'classic-black.png', 'White': 'classic-white.png', 'Natural': 'classic-natural.png',
+                         'Silver': 'classic-antique-silver.png', 'Dark Brown': 'classic-brown.png' };
     function showAbout() {
       pAbout.textContent = '';
       if (!current) return;
@@ -1208,13 +1223,15 @@
             '--band:' + bandIn * perInch + 'px;--fl:' + Math.max(fw, fh) + 'px';
           pImg.style.cssText = 'left:' + (aw - pw) / 2 + 'px;top:' + (ah - ph) / 2 + 'px;width:' + pw + 'px;height:' + ph + 'px';
           pFrame.classList.toggle('sheet', sheet);
-          ['White', 'Natural', 'Silver'].forEach(function (c) { pFrame.classList.toggle(c.toLowerCase(), framed && pressed(colours) === c); });
+          ['White', 'Natural', 'Silver', 'Dark Brown'].forEach(function (c) { pFrame.classList.toggle(c.toLowerCase().replace(' ', '-'), framed && pressed(colours) === c); });
           on = true;
         }
       }
       if (!on) pImg.style.cssText = '';
       pFrame.hidden = !on;
       colours.hidden = !framed;
+      pCorner.hidden = !framed;
+      if (framed) pCorner.src = 'images/' + FRAME_CORNER[pressed(colours)];
       product.classList.toggle('framed', on && framed);
       product.classList.toggle('sheeted', on && sheet);
       product.classList.toggle('whole', on && !!sheetOf(current));
