@@ -1131,6 +1131,11 @@
       'Framed': ['Classic wood frame with acrylic glazing, 20 mm wide, 22 mm deep.', 'The print comes ready to hang in a classic wood frame behind acrylic. Black, White, Natural or Silver.']
     };
     var SIZE_ABOUT = 'The size is the paper, and the picture fills most of it with a white edge all round.';
+    // The book's two lines under Add to cart (2026-12-15, his "we should also add the word lay flat book and some details
+    // to and the sizes the paper type the size the hardcover to the description", then his "Yes" to these two lines).
+    // Facts from Prodigi's layflat page (saved 2026-12-15). Paper brand left out: their page names two (E-Photo Lustre,
+    // Mohawk proPhoto).
+    var BOOK_ABOUT = ['Lay flat book, A4 landscape, 297 x 210 mm (11.7” x 8.3”).', 'Matte-laminate hardcover, gloss-coated photo paper, 190 gsm.'];
     // Under the Framed lines, only while Framed is picked: the finish of the picked frame colour, in the lab's words.
     // Approved by Piet 2026-12-12.
     var FRAME_ABOUT = {
@@ -1143,6 +1148,7 @@
       pAbout.textContent = '';
       if (!current) return;
       var add = function (a, b) { pAbout.appendChild(el('p', 'product-size', a)); if (b) pAbout.appendChild(el('p', 'product-size', b)); };
+      if (current.hasAttribute('data-book')) { add(BOOK_ABOUT[0], BOOK_ABOUT[1]); return; }   // the book: its own two lines (see BOOK_ABOUT)
       var size = shapeOf(current) ? pressed(sizes) : '';
       var n = (size.match(/[0-9.]+/g) || []).map(Number);
       if (n.length === 2) {
