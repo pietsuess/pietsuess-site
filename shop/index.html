@@ -661,9 +661,9 @@
              no size to pick, and the price shows as written here. data-book: no paper or frame to pick, and its pages show
              under the picture (see .product-pages). The payment worker has no line for it yet, so checkout can't take it
              (his "we can wait on linking the book up to real payments"). -->
-        <a class="card" href="#night-colours-toronto-book" data-item="night-colours-toronto-book" data-title="NIGHT COLOURS TORONTO" data-price="$165.00" data-book>
+        <a class="card" href="#night-colours-toronto-book" data-item="night-colours-toronto-book" data-title="NIGHT COLOURS TORONTO LAY FLAT BOOK" data-price="$165.00" data-book>
           <span class="card-pic"><img src="images/NCT-Book_Front_WEB.jpg" alt="NIGHT COLOURS TORONTO" loading="lazy" decoding="async"></span>
-          <span class="card-title">NIGHT COLOURS TORONTO</span>
+          <span class="card-title">NIGHT COLOURS TORONTO LAY FLAT BOOK</span>
           <span class="card-price">$165.00</span>
         </a>
       </div>
@@ -1131,11 +1131,17 @@
       'Framed': ['Classic wood frame with acrylic glazing, 20 mm wide, 22 mm deep.', 'The print comes ready to hang in a classic wood frame behind acrylic. Black, White, Natural or Silver.']
     };
     var SIZE_ABOUT = 'The size is the paper, and the picture fills most of it with a white edge all round.';
-    // The book's two lines under Add to cart (2026-12-15, his "we should also add the word lay flat book and some details
-    // to and the sizes the paper type the size the hardcover to the description", then his "Yes" to these two lines).
-    // Facts from Prodigi's layflat page (saved 2026-12-15). Paper brand left out: their page names two (E-Photo Lustre,
-    // Mohawk proPhoto).
-    var BOOK_ABOUT = ['Lay flat book, A4 landscape, 297 x 210 mm (11.7” x 8.3”).', 'Matte-laminate hardcover, gloss-coated photo paper, 190 gsm.'];
+    // The book's lines under Add to cart: three pairs like the prints' (a fact line, then a line that describes it).
+    // 2026-12-15, his "we should also add the word lay flat book and some details to and the sizes the paper type the size
+    // the hardcover to the description", then "feels like you're a bit light on the description people want to know what
+    // it is", then his "yes" to these six lines. Facts from Prodigi's layflat page (saved 2026-12-15) and
+    // his book file (20 pages: 2 covers + 18 inside; page 2 "first edition"); spine, corners and thick pages from
+    // Prodigi's photos. Paper brand left out: their page names two (E-Photo Lustre, Mohawk proPhoto).
+    var BOOK_ABOUT = [
+      ['Lay flat photo book, A4 landscape, 297 x 210 mm (11.7” x 8.3”). 18 pages, first edition.', 'Toronto at night, bound to lie fully flat. Open it on a table and every spread stays open on its own, edge to edge.'],
+      ['Matte-laminate hardcover.', 'Hard boards with a smooth matte finish, a square spine and sharp corners.'],
+      ['Gloss-coated photo paper, 190 gsm.', 'Thick, stiff pages with a glossy face that keeps the dark deep and the city lights bright.']
+    ];
     // Under the Framed lines, only while Framed is picked: the finish of the picked frame colour, in the lab's words.
     // Approved by Piet 2026-12-12.
     var FRAME_ABOUT = {
@@ -1148,7 +1154,7 @@
       pAbout.textContent = '';
       if (!current) return;
       var add = function (a, b) { pAbout.appendChild(el('p', 'product-size', a)); if (b) pAbout.appendChild(el('p', 'product-size', b)); };
-      if (current.hasAttribute('data-book')) { add(BOOK_ABOUT[0], BOOK_ABOUT[1]); return; }   // the book: its own two lines (see BOOK_ABOUT)
+      if (current.hasAttribute('data-book')) { BOOK_ABOUT.forEach(function (p) { add(p[0], p[1]); }); return; }   // the book: its own three pairs (see BOOK_ABOUT)
       var size = shapeOf(current) ? pressed(sizes) : '';
       var n = (size.match(/[0-9.]+/g) || []).map(Number);
       if (n.length === 2) {
