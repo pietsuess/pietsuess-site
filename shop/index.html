@@ -246,16 +246,17 @@
        --side runs from the outer edge of a side to its inner edge. */
     .product-pic .frame.silver { --side: rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.7) 7%, rgba(255,255,255,0) 13%, rgba(255,255,255,0) 100%; }
     .product-pic .frame.silver::before, .product-pic .frame.silver::after,
-    .product-pic .frame.natural::before, .product-pic .frame.natural::after {
+    .product-pic .frame.natural::before, .product-pic .frame.natural::after,
+    .product-pic .frame.dark-brown::before, .product-pic .frame.dark-brown::after {
       content: ""; position: absolute; inset: calc(var(--band) * -1); pointer-events: none; background-repeat: no-repeat;
     }
-    .product-pic .frame.silver::before, .product-pic .frame.natural::before {
+    .product-pic .frame.silver::before, .product-pic .frame.natural::before, .product-pic .frame.dark-brown::before {
       background-image: linear-gradient(to bottom, var(--side)), linear-gradient(to top, var(--side));
       background-size: 100% var(--band);
       background-position: top, bottom;
       clip-path: polygon(0 0, 100% 0, calc(100% - var(--band)) var(--band), var(--band) var(--band), var(--band) calc(100% - var(--band)), calc(100% - var(--band)) calc(100% - var(--band)), 100% 100%, 0 100%, var(--band) calc(100% - var(--band)), var(--band) var(--band));
     }
-    .product-pic .frame.silver::after, .product-pic .frame.natural::after {
+    .product-pic .frame.silver::after, .product-pic .frame.natural::after, .product-pic .frame.dark-brown::after {
       background-image: linear-gradient(to right, var(--side)), linear-gradient(to left, var(--side));
       background-size: var(--band) 100%;
       background-position: left, right;
@@ -282,8 +283,10 @@
       -webkit-mask-position: left, right; mask-position: left, right;
       -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
     }
-    /* Natural: grain at a quarter strength over the flat wood tone */
-    .product-pic .frame.natural::before, .product-pic .frame.natural::after { opacity: 0.25; }
+    /* Natural: grain at a third of its strength over the flat wood tone (a quarter until 2026-12-16, his "darken slightly
+       the grain in the natural preview"). Dark Brown the same (2026-12-16, his "the same wood grain"): see its strips below. */
+    .product-pic .frame.natural::before, .product-pic .frame.natural::after,
+    .product-pic .frame.dark-brown::before, .product-pic .frame.dark-brown::after { opacity: 0.33; }
     .product-pic .frame.natural::before {
       background-image: url(images/frame-natural-light-h.jpg), url(images/frame-natural-dark-h.jpg);
       background-size: auto var(--band);
@@ -291,6 +294,18 @@
     }
     .product-pic .frame.natural::after {
       background-image: url(images/frame-natural-dark-v.jpg), url(images/frame-natural-light-v.jpg);
+      background-size: var(--band) auto;
+      background-repeat: repeat-y;
+    }
+    /* Dark Brown's grain (2026-12-16): Natural's four strips moved to the brown's tones above, the grain itself unchanged
+       (images/frame-dark-brown-*.jpg: light strip = the top and right arms, dark strip = the bottom and left), laid on the same way */
+    .product-pic .frame.dark-brown::before {
+      background-image: url(images/frame-dark-brown-light-h.jpg), url(images/frame-dark-brown-dark-h.jpg);
+      background-size: auto var(--band);
+      background-repeat: repeat-x;
+    }
+    .product-pic .frame.dark-brown::after {
+      background-image: url(images/frame-dark-brown-dark-v.jpg), url(images/frame-dark-brown-light-v.jpg);
       background-size: var(--band) auto;
       background-repeat: repeat-y;
     }
@@ -1019,6 +1034,14 @@
     <img src="images/NCV-Book_Spread19-20_WEB.jpg" alt="" loading="lazy" decoding="async">
     <img src="images/NCV-Book_Back_WEB.jpg" alt="" loading="lazy" decoding="async">
   </div>
+  <!-- Hair N Grass's three pictures under its picture (2026-12-16, his "yes"): Detail 01, Detail 02, Live, one under the
+       other at the column's width like the book's pages; paper and frame stay. His files: Drive Photos/SHOP/Figure/
+       HairNGrass_Detail_01.png, HairNGrass_Detail_02.png (JPEG copies, same pixels), HairNGrass_Live.jpg (as is). -->
+  <div class="product-pages" data-for="hair-n-grass" hidden>
+    <img src="images/HairNGrass_Detail_01_WEB.jpg" alt="" loading="lazy" decoding="async">
+    <img src="images/HairNGrass_Detail_02_WEB.jpg" alt="" loading="lazy" decoding="async">
+    <img src="images/HairNGrass_Live_WEB.jpg" alt="" loading="lazy" decoding="async">
+  </div>
 </section>
 
 <!-- Cart panel -->
@@ -1066,7 +1089,7 @@
     var pFrame = product.querySelector('.product-pic .frame');
     var pAbout = product.querySelector('.product-about');
     var pText = product.querySelector('.product-text');
-    var pPages = product.querySelectorAll('.product-pages');   // one block per book (data-for = its data-item)
+    var pPages = product.querySelectorAll('.product-pages');   // one block per item that has pages (data-for = its data-item)
     var pSetName = product.querySelector('.product-set .set-title');
     var pPartName = product.querySelector('.product-set .set-part-title');
     var current = null;
@@ -1277,8 +1300,9 @@
       pText.hidden = !words;
       product.classList.toggle('with-text', words);
       var book = card.hasAttribute('data-book');   // the book: its pages under the picture (see .product-pages); no paper or frame to pick
-      [].forEach.call(pPages, function (p) { p.hidden = !book || p.getAttribute('data-for') !== card.getAttribute('data-item'); });   // each book its own pages
-      product.classList.toggle('with-pages', book);
+      var pages = false;   // an item's own pages: each book's, and Hair N Grass's three pictures (2026-12-16, his "yes")
+      [].forEach.call(pPages, function (p) { p.hidden = p.getAttribute('data-for') !== card.getAttribute('data-item'); if (!p.hidden) pages = true; });
+      product.classList.toggle('with-pages', pages);
       papers.hidden = forms.hidden = book;
       var inSet = card.closest('.set'), inPart = card.closest('.set-part');   // the group's name above the picture (see .product-set)
       pSetName.textContent = inSet ? inSet.querySelector('.set-title').textContent : '';
