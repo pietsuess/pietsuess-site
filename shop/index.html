@@ -381,6 +381,8 @@
     .product-pages { grid-column: 1; }
     .product-pages img { display: block; width: 100%; height: auto; }
     .product-pages img + img { margin-top: 4vw; }
+    /* Hair N Grass's three pictures at half the column's width, centred (2026-12-16, his "half the size you have") */
+    .product-pages[data-for="hair-n-grass"] img { width: 50%; margin-left: auto; margin-right: auto; }
     @media (min-width: 701px) {
       .product.with-text .product-info, .product.with-pages .product-info { grid-row: span 2; }
       .product-pic, .product-info { margin-top: -4vw; }   /* the row gap under the group's name taken back (see .product-set) */
@@ -761,12 +763,15 @@
              Toronto's: the same open-book photos with his Vancouver pages put in (front, the 7 picture spreads, back);
              Toronto's three description lines with Vancouver and 24 pages; the price worked out like Toronto's, for 26
              pages; checkout waiting like Toronto's). His file: Drive Photos/SHOP/NCV/NIGHTCOLOURS-Van-BOOKFull.pdf, 26 pages.
-             Title: his cover's title + his "lay flat book", as Toronto's. Price: EMPTY until the lab's price for 26 pages.
+             Title: his cover's title + his "lay flat book", as Toronto's. Price (his "get it", 2026-12-16): the prints' formula
+             on the lab's own quotes of 2026-12-16 for the A4 layflat at 26 pages (USD, Vancouver City Hall / 233 South Wacker
+             Drive, Chicago): item 26.22 to Canada, 32.74 to the US; Budget shipping 29.06 / 8.00; the higher item and the higher
+             shipping: (3 x 32.74 + 29.06) x RATE = 181.86, so 182; + 0.30, / 0.963 = 189.30, so 190.
              No data-shape, data-book: as Toronto's (see its card). Its pages: the .product-pages block for this item. -->
-        <a class="card" href="#night-colours-vancouver-book" data-item="night-colours-vancouver-book" data-title="NIGHT COLOURS VANCOUVER LAY FLAT BOOK" data-book>
+        <a class="card" href="#night-colours-vancouver-book" data-item="night-colours-vancouver-book" data-title="NIGHT COLOURS VANCOUVER LAY FLAT BOOK" data-price="$190.00" data-book>
           <span class="card-pic"><img src="images/NCV-Book_Front_WEB.jpg" alt="NIGHT COLOURS VANCOUVER" loading="lazy" decoding="async"></span>
           <span class="card-title">NIGHT COLOURS VANCOUVER LAY FLAT BOOK</span>
-          <span class="card-price"></span>
+          <span class="card-price">$190.00</span>
         </a>
         <a class="card" href="#ncv-6320" data-item="ncv-6320" data-shape="2x3" data-title="PLATFORM ON HIGH" data-pic-share="0.6667 0.7511">
           <span class="card-pic"><img src="images/NCV-IMG_6320_WEB.jpg" alt="PLATFORM ON HIGH" loading="lazy" decoding="async"></span>
