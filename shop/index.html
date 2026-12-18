@@ -154,10 +154,10 @@
     }
     /* A tall picture (2026-12-14, Piet's yes): its grey box stands upright, 3 wide by 4 high (the wide box on its end),
        as wide as the other cards, so it stands taller than a wide card beside it. */
-    .card[data-shape="2x3"] .card-pic, .card[data-shape="3x4"] .card-pic, .card[data-shape="4x5"] .card-pic { aspect-ratio: 3 / 4; }   /* 3x4, 4x5: upright, even white (2026-12-18) */
+    .card[data-shape="2x3"] .card-pic, .card[data-shape="3x4"] .card-pic, .card[data-shape="4x5"] .card-pic, .card[data-shape="1x1"] .card-pic { aspect-ratio: 3 / 4; }   /* 3x4, 4x5: upright, even white (2026-12-18); 1x1: East Van, upright on square paper (2026-12-18 evening) */
     /* A tall card that follows a wide one starts a new row (2026-12-14, Piet's yes), so a row never mixes wide and tall
        cards: every row lines up, the prices on one line. */
-    .card:not([data-shape="2x3"]):not([data-shape="3x4"]):not([data-shape="4x5"]) + .card:is([data-shape="2x3"], [data-shape="3x4"], [data-shape="4x5"]) { grid-column-start: 1; }
+    .card:not([data-shape="2x3"]):not([data-shape="3x4"]):not([data-shape="4x5"]):not([data-shape="1x1"]) + .card:is([data-shape="2x3"], [data-shape="3x4"], [data-shape="4x5"], [data-shape="1x1"]) { grid-column-start: 1; }
     /* BOOKS (2026-12-16, his yes): its two cards centred in the row of four, in the middle two columns. */
     #books .card:first-child { grid-column-start: 2; }
     .card-pic img {
@@ -758,8 +758,8 @@
           <span class="card-title">CRUCIFIX OVERHEAD</span>
           <span class="card-price"></span>
         </a>
-        <a class="card" href="#east-van" data-item="east-van" data-shape="2x3" data-title="CROSSING IN PURPLE" data-max="20” x 30”" data-pic-share="0.6068 0.8643">
-          <span class="card-pic"><img src="images/NCV-IMG_5311_WEB.jpg" alt="CROSSING IN PURPLE" loading="lazy" decoding="async"></span>
+        <a class="card" href="#east-van" data-item="east-van" data-shape="1x1" data-title="CROSSING IN PURPLE" data-max="28” x 28”" data-pic-share="0.7593 0.7213" data-even="1.0530">
+          <span class="card-pic"><img src="images/NCV-IMG_5311_EVEN.jpg" alt="CROSSING IN PURPLE" loading="lazy" decoding="async"></span>
           <span class="card-title">CROSSING IN PURPLE</span>
           <span class="card-price"></span>
         </a>
@@ -1142,27 +1142,32 @@
       // print files: make-prints.py). Prices by the rule above from the lab's quotes of 2026-12-18, m = 3, 2.5, 2; floors
       // kept: unframed 3:2 group $35, 50, 70 and 4:3 group $35, 50, 80; framed 3:2 group $150, 190, 230.
       // The 3:2 group (the 3:2 pictures and those near 3:2) on 3:4 paper; frames 30X40, 45X60, 60X80 cm.
-      '4x3': { sizes: ['16” x 12”', '24” x 18”', '32” x 24”'],
-               price: { 'Photo Rag':   { Unframed: [99, 132, 187], Framed: [448, 651, 677] },
-                        'Lustre':      { Unframed: [87, 103, 133], Framed: [404, 547, 632] },
-                        'Watercolour': { Unframed: [103, 136, 199], Framed: [358, 584, 688] } } },
+      // 2026-12-18 evening, his yes to more sizes ("the most sizes we can get", "allow for uneven borders if it means it can
+      // be framed") and his "yes" to their prices: A4 (297 x 210 mm, the A4 frame), 20” x 16” (40X50 cm), 28” x 20” (50X70
+      // cm) added. Same rule, two sizes per step from the smallest up: m = 3, 3, 2.5, 2.5, 2, 2; floors the same way,
+      // unframed $35, 35, 50, 50, 70, 70, framed $150, 150, 190, 190, 230, 230. Today's prices unchanged.
+      '4x3': { sizes: ['11.7” x 8.3”', '16” x 12”', '20” x 16”', '24” x 18”', '28” x 20”', '32” x 24”'],
+               price: { 'Photo Rag':   { Unframed: [87, 99, 114, 132, 148, 187], Framed: [358, 448, 551, 651, 652, 677] },
+                        'Lustre':      { Unframed: [82, 87, 100, 103, 126, 133], Framed: [329, 404, 475, 547, 611, 632] },
+                        'Watercolour': { Unframed: [87, 103, 116, 136, 154, 199], Framed: [352, 358, 523, 584, 629, 688] } } },
       // the same turned upright, at the same prices (node check.mjs compares them)
-      '3x4': { sizes: ['12” x 16”', '18” x 24”', '24” x 32”'],
-               price: { 'Photo Rag':   { Unframed: [99, 132, 187], Framed: [448, 651, 677] },
-                        'Lustre':      { Unframed: [87, 103, 133], Framed: [404, 547, 632] },
-                        'Watercolour': { Unframed: [103, 136, 199], Framed: [358, 584, 688] } } },
-      // The 4:3 group (the 4:3 pictures and those near 4:3) on 11x14 and 4:5 paper; frames 28X35 and 40X50 cm. At 30” x 24”
-      // only Watercolour has a frame that keeps the white even (60X75 cm): framed Lustre and Photo Rag there stay greyed out
-      // until Piet picks their frame.
-      '5x4': { sizes: ['14” x 11”', '20” x 16”', '30” x 24”'],
-               price: { 'Photo Rag':   { Unframed: [89, 114, 194], Framed: [427, 551, null] },
-                        'Lustre':      { Unframed: [87, 100, 173], Framed: [375, 475, null] },
-                        'Watercolour': { Unframed: [94, 116, 210], Framed: [386, 523, 654] } } },
+      '3x4': { sizes: ['8.3” x 11.7”', '12” x 16”', '16” x 20”', '18” x 24”', '20” x 28”', '24” x 32”'],
+               price: { 'Photo Rag':   { Unframed: [87, 99, 114, 132, 148, 187], Framed: [358, 448, 551, 651, 652, 677] },
+                        'Lustre':      { Unframed: [82, 87, 100, 103, 126, 133], Framed: [329, 404, 475, 547, 611, 632] },
+                        'Watercolour': { Unframed: [87, 103, 116, 136, 154, 199], Framed: [352, 358, 523, 584, 629, 688] } } },
+      // The 4:3 group (the 4:3 pictures and those near 4:3) on 11x14 and 4:5 paper; frames 28X35 and 40X50 cm.
+      // 2026-12-18 evening, the same yes as the 3:2 group: 10” x 8” (framed: Watercolour 20X25 cm, Lustre and Photo Rag the
+      // A4 frame) and 24” x 18” (3:4 paper, 45X60 cm) added; 30” x 24” framed on Lustre and Photo Rag now in the 60X80 cm
+      // frame, the picture as on its loose 30” x 24”. m = 3, 3, 2.5, 2.5, 2; floors unframed $35, 35, 50, 50, 80.
+      '5x4': { sizes: ['10” x 8”', '14” x 11”', '20” x 16”', '24” x 18”', '30” x 24”'],
+               price: { 'Photo Rag':   { Unframed: [86, 89, 114, 132, 194], Framed: [358, 427, 551, 651, 677] },
+                        'Lustre':      { Unframed: [79, 87, 100, 103, 173], Framed: [329, 375, 475, 547, 597] },
+                        'Watercolour': { Unframed: [87, 94, 116, 136, 210], Framed: [289, 386, 523, 584, 654] } } },
       // the same turned upright, at the same prices
-      '4x5': { sizes: ['11” x 14”', '16” x 20”', '24” x 30”'],
-               price: { 'Photo Rag':   { Unframed: [89, 114, 194], Framed: [427, 551, null] },
-                        'Lustre':      { Unframed: [87, 100, 173], Framed: [375, 475, null] },
-                        'Watercolour': { Unframed: [94, 116, 210], Framed: [386, 523, 654] } } },
+      '4x5': { sizes: ['8” x 10”', '11” x 14”', '16” x 20”', '18” x 24”', '24” x 30”'],
+               price: { 'Photo Rag':   { Unframed: [86, 89, 114, 132, 194], Framed: [358, 427, 551, 651, 677] },
+                        'Lustre':      { Unframed: [79, 87, 100, 103, 173], Framed: [329, 375, 475, 547, 597] },
+                        'Watercolour': { Unframed: [87, 94, 116, 136, 210], Framed: [289, 386, 523, 584, 654] } } },
       // la-0453 alone (its picture is 1.68 long to short): the three largest 3x2 sizes at the 3x2 prices, on 2:3 paper with
       // even white.
       '3x2-large': { sizes: ['24” x 16”', '30” x 20”', '36” x 24”'],
@@ -1175,12 +1180,13 @@
                         'Lustre':      { Unframed: [106], Framed: [null] },
                         'Watercolour': { Unframed: [163], Framed: [null] } },
                canvas: [224] },
-      // the upright East Van picture, on square paper
-      '1x1': { sizes: ['12” x 12”', '18” x 18”', '24” x 24”', '30” x 30”'],
-               price: { 'Photo Rag':   { Unframed: [86, 116, 189, 238], Framed: [409, null, 667, 765] },
-                        'Lustre':      { Unframed: [87, 106, 142, 174], Framed: [357, null, 578, 700] },
-                        'Watercolour': { Unframed: [95, 126, 197, 250], Framed: [369, null, 615, 727] } },
-               canvas: [92, 157, 180, 267] }
+      // East Van on square paper (2026-12-18 evening, his yes to the squares and to their prices): the whole picture, top
+      // and bottom white = its short side / 6; frames 20X20 to 70X70 cm. m = 3, 3, 2.5, 2.5, 2, 2; floors unframed $35, 35,
+      // 50, 50, 80, 80. The old 1x1 sizes and their canvas prices are gone.
+      '1x1': { sizes: ['8” x 8”', '12” x 12”', '16” x 16”', '20” x 20”', '24” x 24”', '28” x 28”'],
+               price: { 'Photo Rag':   { Unframed: [84, 86, 110, 126, 189, 200], Framed: [307, 404, 473, 623, 657, 714] },
+                        'Lustre':      { Unframed: [77, 87, 97, 103, 142, 143], Framed: [289, 352, 427, 527, 570, 634] },
+                        'Watercolour': { Unframed: [86, 94, 112, 129, 196, 210], Framed: [296, 363, 469, 509, 604, 673] } } }
     };
     function shapeOf(card) { return SHAPES[card.getAttribute('data-shape')] || null; }
     // A card with data-max stops at that size: the larger sizes of its shape are not offered for it (its print sheet
@@ -1199,12 +1205,48 @@
     // Even white (2026-12-18, Piet's yes): a card with data-even shows its picture with the same white on all four sides
     // at every size, as its print file has it. data-even = the picture's long side over its short side; data-pic-share =
     // the picture's share of its web copy's long and short side (that copy is the sheet of the card's first paper shape).
-    // The 11x14 frame (28 x 35 cm) holds 4:5 paper, so a framed 11x14 gets the white of that paper.
-    var FRAME_PAPER = { '14” x 11”': [350 / 25.4, 280 / 25.4], '11” x 14”': [280 / 25.4, 350 / 25.4] };
     function evenOf(card) { var r = card ? Number(card.getAttribute('data-even')) : 0; return r > 1 ? r : 0; }
     // the picture's long and short side in inches, on paper long x short with even white
     function evenPic(r, long, short) { var w = (r * short - long) / (2 * (r - 1)); return [long - 2 * w, short - 2 * w]; }
-    function isTall(card) { return /^(2x3|3x4|4x5)$/.test(card.getAttribute('data-shape') || ''); }
+    // 1x1 = East Van, its upright picture on square paper (2026-12-18 evening): it keeps a tall picture's upright box
+    function isTall(card) { return /^(2x3|3x4|4x5|1x1)$/.test(card.getAttribute('data-shape') || ''); }
+    // Each size's own paper and picture, as its print file has them (make-prints.py). 2026-12-18 evening, his yes to more
+    // sizes and "allow for uneven borders if it means it can be framed, make sure that the image adjusts on the site to
+    // reflect that". By shape, one rule per size: 'even' = the same white all round; a number = the picture's short side
+    // as that share of the paper's short side, centred; 'a4' = A4 paper (297 x 210 mm), even white where it comes to 0.5"
+    // or more, else a 174 mm short side; 'square' = top and bottom white the picture's short side / 6.
+    var MM = 1 / 25.4;
+    var PLACE = { '4x3': ['a4', 'even', 0.625, 'even', 0.7, 'even'], '5x4': ['even', 'even', 'even', 0.75, 'even'],
+                  '3x2-large': ['even', 'even', 'even'], '1x1': ['square', 'square', 'square', 'square', 'square', 'square'] };
+    PLACE['3x4'] = PLACE['4x3']; PLACE['4x5'] = PLACE['5x4'];
+    // A framed size that holds other paper than its name, by size and paper: [long, short] in mm. The 11x14 frame (28 x
+    // 35 cm) holds 4:5 paper with its own even white; with true, the frame holds the picture of the loose size, centred
+    // (Lustre and Photo Rag: 8x10 in the A4 frame, 24x30 in 60 x 80 cm), and the size line names that paper.
+    var FRAME_PAPER = { '5x4': { 0: { 'Lustre': [297, 210, true], 'Photo Rag': [297, 210, true] },
+                                 1: { 'Lustre': [350, 280], 'Photo Rag': [350, 280], 'Watercolour': [350, 280] },
+                                 4: { 'Lustre': [800, 600, true], 'Photo Rag': [800, 600, true] } } };
+    FRAME_PAPER['4x5'] = FRAME_PAPER['5x4'];
+    // { paper: [width, height], pic: [width, height] in inches, name: the paper's two numbers for the size line };
+    // null for a card without data-even
+    function placeOf(card, size, paper, form) {
+      var r = evenOf(card), shape = card.getAttribute('data-shape') || '', rule = PLACE[shape], s = SHAPES[shape];
+      var n = (String(size || '').match(/[0-9.]+/g) || []).map(Number), i = s ? s.sizes.indexOf(size) : -1;
+      if (!r || !rule || i < 0 || n.length !== 2) return null;
+      var pic = function (how, L, S) {   // the picture's long and short side on paper L x S
+        if (how === 'a4') how = (r * S - L) / (2 * (r - 1)) >= 0.5 ? 'even' : 174 * MM / S;
+        if (how === 'square') how = 1 / (r + 1 / 3);
+        return how === 'even' ? evenPic(r, L, S) : [how * S * r, how * S];
+      };
+      var L = rule[i] === 'a4' ? 297 * MM : Math.max(n[0], n[1]), S = rule[i] === 'a4' ? 210 * MM : Math.min(n[0], n[1]);
+      var p = pic(rule[i], L, S), name = n, up = isTall(card);
+      var fp = form === 'Framed' && FRAME_PAPER[shape] && FRAME_PAPER[shape][i] && FRAME_PAPER[shape][i][paper];
+      if (fp) {
+        L = fp[0] * MM; S = fp[1] * MM;
+        if (fp[2]) { var one = function (x) { return Math.round(x * 10) / 10; }; name = up ? [one(S), one(L)] : [one(L), one(S)]; }
+        else p = pic('even', L, S);
+      }
+      return { paper: up ? [S, L] : [L, S], pic: up ? [p[1], p[0]] : [p[0], p[1]], name: name };
+    }
     function priceOf(card, size, paper, form) {
       var s = shapeOf(card);
       if (!s) return card.dataset.price || '';
@@ -1291,11 +1333,10 @@
         var own = sheetOf(current);   // his own sheet: the picture's real share of the paper, long side then short side
         var up = n[0] < n[1];         // an upright size names its short side first, so the two shares swap places
         var pic = function (x, i) { return String(Math.round(x * (own ? own[i] : PRINT_SHARE) * 10) / 10); };
-        var even = evenOf(current), fp = even && pressed(forms) === 'Framed' && FRAME_PAPER[size];
-        if (even) {   // even white (2026-12-18): the picture's own size on that paper; a framed 11x14 on the frame's 4:5 paper
-          var p = evenPic(even, fp ? Math.max(fp[0], fp[1]) : Math.max(n[0], n[1]), fp ? Math.min(fp[0], fp[1]) : Math.min(n[0], n[1]));
+        var pl = placeOf(current, size, pressed(papers), pressed(forms));
+        if (pl) {   // even white and each size's own white (2026-12-18): the paper and the picture as the print file has them
           var one = function (x) { return String(Math.round(x * 10) / 10); };
-          add('Paper ' + n[0] + '” x ' + n[1] + '”. Picture ' + one(up ? p[1] : p[0]) + '” x ' + one(up ? p[0] : p[1]) + '”, with white paper around it.', SIZE_ABOUT);
+          add('Paper ' + pl.name[0] + '” x ' + pl.name[1] + '”. Picture ' + one(pl.pic[0]) + '” x ' + one(pl.pic[1]) + '”, with white paper around it.', SIZE_ABOUT);
         } else add('Paper ' + n[0] + '” x ' + n[1] + '”. Picture ' + pic(n[0], up ? 1 : 0) + '” x ' + pic(n[1], up ? 0 : 1) + '”, with white paper around it.', SIZE_ABOUT);
       }
       [pressed(papers), pressed(forms)].forEach(function (k) { if (ABOUT[k]) add(ABOUT[k][0], ABOUT[k][1]); });
@@ -1322,28 +1363,30 @@
       if ((framed || sheet) && pImg.naturalWidth) {
         var inches = (String(pressed(sizes) || current.dataset.size || '').match(/[0-9.]+/g) || []).slice(0, 2).map(Number);
         var sized = inches.length === 2 && inches[0] > 0 && inches[1] > 0;
-        var even = evenOf(current), fp = framed && even && FRAME_PAPER[pressed(sizes)];
-        if (fp) inches = fp.slice();   // even white (2026-12-18): a framed 11x14 holds the frame's own 4:5 paper (28 x 35 cm)
+        var own = sheetOf(current), pl = sized && own ? placeOf(current, pressed(sizes), pressed(papers), form) : null;
         var area = pImg.parentNode, aw = area.clientWidth, ah = area.clientHeight;
         if ((sized || sheet) && aw > 0 && ah > 0) {
           var wide = pImg.naturalWidth >= pImg.naturalHeight;
           var longIn = sized ? Math.max(inches[0], inches[1]) : Math.max(pImg.naturalWidth, pImg.naturalHeight);
           var shortIn = sized ? Math.min(inches[0], inches[1]) : Math.min(pImg.naturalWidth, pImg.naturalHeight);
           var paperW = wide ? longIn : shortIn, paperH = wide ? shortIn : longIn, bandIn = framed ? FRAME_MM / 25.4 : 0;
+          if (pl) { paperW = pl.paper[0]; paperH = pl.paper[1]; }   // each size's own paper (a framed 8x10, 11x14 or 24x30 can hold the frame's own)
           var perInch = Math.min(aw * PIC_BOX / (paperW + 2 * bandIn), ah * PIC_BOX / (paperH + 2 * bandIn));
           var fw = (paperW + 2 * bandIn) * perInch, fh = (paperH + 2 * bandIn) * perInch;
           var share = sheetOf(current) ? 1 : PRINT_SHARE;
-          var pw = paperW * perInch * share, ph = paperH * perInch * share, clip = '', own = sheetOf(current);
-          if (even && own && sized) {   // even white: the web copy sits so its picture gets this paper's white; any more white it carries is cut at the paper's edge
-            var p = evenPic(even, longIn, shortIn);
-            pw = (wide ? p[0] / own[0] : p[1] / own[1]) * perInch;
-            ph = (wide ? p[1] / own[1] : p[0] / own[0]) * perInch;
+          var pw = paperW * perInch * share, ph = paperH * perInch * share, clip = '', pad = '', gx = 0, gy = 0;
+          if (pl) {   // each size's own white (2026-12-18): the web copy sits so its picture has the size and place the print file gives it; white it carries past the paper is cut at the paper's edge, white it lacks is filled in
+            var tall = pl.pic[1] > pl.pic[0];
+            pw = pl.pic[0] / (tall ? own[1] : own[0]) * perInch;
+            ph = pl.pic[1] / (tall ? own[0] : own[1]) * perInch;
             var cx = Math.max(0, (pw - paperW * perInch) / 2), cy = Math.max(0, (ph - paperH * perInch) / 2);
+            gx = Math.max(0, (paperW * perInch - pw) / 2); gy = Math.max(0, (paperH * perInch - ph) / 2);
             if (cx > 0.5 || cy > 0.5) clip = ';clip-path:inset(' + cy + 'px ' + cx + 'px)';
+            if (gx > 0.5 || gy > 0.5) pad = ';box-sizing:content-box;background:#fff;padding:' + gy + 'px ' + gx + 'px'; else gx = gy = 0;
           }
           pFrame.style.cssText = 'left:' + (aw - fw) / 2 + 'px;top:' + (ah - fh) / 2 + 'px;width:' + fw + 'px;height:' + fh + 'px;' +
             '--band:' + bandIn * perInch + 'px;--fl:' + Math.max(fw, fh) + 'px';
-          pImg.style.cssText = 'left:' + (aw - pw) / 2 + 'px;top:' + (ah - ph) / 2 + 'px;width:' + pw + 'px;height:' + ph + 'px' + clip;
+          pImg.style.cssText = 'left:' + ((aw - pw) / 2 - gx) + 'px;top:' + ((ah - ph) / 2 - gy) + 'px;width:' + pw + 'px;height:' + ph + 'px' + clip + pad;
           pFrame.classList.toggle('sheet', sheet);
           ['White', 'Natural', 'Silver', 'Dark Brown'].forEach(function (c) { pFrame.classList.toggle(c.toLowerCase().replace(' ', '-'), framed && pressed(colours) === c); });
           on = true;
