@@ -199,14 +199,13 @@
       min-height: 420px;
       background: #f3f3f0;
     }
-    /* A tall picture (2026-12-14, Piet's yes; made bigger the same day, then a fifth smaller, each on his yes): on its own
-       screen the grey box is 4/5 of the width of the picture's column, centred, upright, 3 wide by 4 high, so it runs past
-       the bottom of the window and the page scrolls. Never smaller than the box it had before (the wide box's height,
-       3 wide by 4 high, never wider than the column), so a squarish or narrow, tall window keeps that box. min-width 0
-       keeps the box from widening its column. The two arrows stay at the height they have on a wide picture (half the
-       wide box). Phones keep their own box. */
+    /* A tall picture (2026-12-14, Piet's yes; 2026-12-18, his "yes": never bigger than the window): on its own screen
+       the grey box is as high as a wide picture's box, upright, 3 wide by 4 high, centred, so the whole picture shows
+       without scrolling. Never wider than the column: a squarish or narrow, tall window keeps the wide box's height
+       with the column's width. min-width 0 keeps the box from widening its column. The two arrows stay at the height
+       they have on a wide picture (half the wide box). Phones keep their own box. */
     @media (min-width: 701px) {
-      .product.tall .product-pic { width: max(80%, min(100%, 0.75 * max(420px, 100vh - 156px))); min-width: 0; justify-self: center; height: auto; aspect-ratio: 3 / 4; min-height: max(420px, 100vh - 156px); }
+      .product.tall .product-pic { width: min(100%, 0.75 * max(420px, 100vh - 156px)); min-width: 0; justify-self: center; height: auto; aspect-ratio: 3 / 4; min-height: max(420px, 100vh - 156px); }
       .product.tall .product-pic .step { top: max(210px, 50vh - 78px); }
     }
     .product-pic img {
