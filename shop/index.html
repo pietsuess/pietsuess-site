@@ -206,13 +206,18 @@
        buying column (his words 2026-12-18: "move the name over the buying column"), so nothing sits above the box.
        Never wider than the column: a squarish or narrow, tall window keeps the box's height with the column's width.
        min-width 0 keeps the box from widening its column. The second row is the stretching one, so the box grows that
-       row and the name's row keeps its own height. The two arrows sit at the box's middle. Phones keep their own box. */
+       row and the name's row keeps its own height. The two arrows sit at the box's middle, just outside its left and
+       right edges, and the X just right of its top corner (2026-12-18, his yes), so the picture fills 92% of the box
+       (was 86%, with the marks inside; PIC_BOX_TALL in the script). Phones keep their own box. */
     @media (min-width: 701px) {
       .product.tall { grid-template-rows: auto 1fr; }
       .product.tall .product-set { grid-column: 2; grid-row: 1; }
       .product.tall .product-pic { grid-column: 1; grid-row: 1 / span 2; margin-top: -24px; width: min(100%, 0.75 * max(420px, 100vh - 88px)); min-width: 0; justify-self: center; height: auto; aspect-ratio: 3 / 4; min-height: max(420px, 100vh - 88px); }
       .product.tall .product-info { grid-column: 2; grid-row: 2; }
       .product.tall.with-text .product-info, .product.tall.with-pages .product-info { grid-row: 2 / span 2; }
+      .product.tall .product-pic .step.prev { left: -44px; }
+      .product.tall .product-pic .step.next, .product.tall .product-close { right: -44px; }
+      .product.tall .product-pic img { inset: 4%; width: 92%; height: 92%; }
     }
     .product-pic img {
       position: absolute;
@@ -1379,7 +1384,8 @@
     // fitted in that same box. The paper is the picked size. A picture with no size written on it gets no frame, and its
     // unframed sheet takes the picture's own shape. The frame colour row shows only while Framed is picked.
     // A card with data-pic-share is Piet's own sheet: it is the paper, so it fills the paper drawn here, white and all.
-    var FRAME_MM = 20, PRINT_SHARE = 0.8, PIC_BOX = 0.86;
+    var FRAME_MM = 20, PRINT_SHARE = 0.8, PIC_BOX = 0.86, PIC_BOX_TALL = 0.92;   // a tall picture's box on a wider screen: its marks sit outside it (2026-12-18, his yes)
+    var WIDE_SCREEN = window.matchMedia('(min-width: 701px)');
     function showFrame() {
       var form = current ? pressed(forms) : '';
       var framed = form === 'Framed', sheet = form === 'Unframed';
@@ -1395,7 +1401,8 @@
           var shortIn = sized ? Math.min(inches[0], inches[1]) : Math.min(pImg.naturalWidth, pImg.naturalHeight);
           var paperW = wide ? longIn : shortIn, paperH = wide ? shortIn : longIn, bandIn = framed ? FRAME_MM / 25.4 : 0;
           if (pl) { paperW = pl.paper[0]; paperH = pl.paper[1]; }   // each size's own paper (a framed 8x10, 11x14 or 24x30 can hold the frame's own)
-          var perInch = Math.min(aw * PIC_BOX / (paperW + 2 * bandIn), ah * PIC_BOX / (paperH + 2 * bandIn));
+          var fill = product.classList.contains('tall') && WIDE_SCREEN.matches ? PIC_BOX_TALL : PIC_BOX;
+          var perInch = Math.min(aw * fill / (paperW + 2 * bandIn), ah * fill / (paperH + 2 * bandIn));
           var fw = (paperW + 2 * bandIn) * perInch, fh = (paperH + 2 * bandIn) * perInch;
           var share = sheetOf(current) ? 1 : PRINT_SHARE;
           var pw = paperW * perInch * share, ph = paperH * perInch * share, clip = '', pad = '', gx = 0, gy = 0;
