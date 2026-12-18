@@ -978,12 +978,8 @@
         </a>
         <!-- Added 2026-12-18 afternoon on Piet's "also added a couple new images" and his "yes" to the end of DESTINATIONS
              in every size their files allow: Quarters_IMG_0233 and HollyWoodDam_IMG_7942 (Photos/SHOP/Destinations, both
-             upright, 7200 px on the short side), the 4:3 group, last as tall cards. Titles: waiting on Piet's words. -->
-        <a class="card" href="#quarters-0233" data-item="quarters-0233" data-shape="4x5" data-title="QUARTERS" data-pic-share="0.7953 0.7442" data-even="1.3357">
-          <span class="card-pic"><img src="images/Quarters_IMG_0233_EVEN.jpg" alt="QUARTERS" loading="lazy" decoding="async"></span>
-          <span class="card-title">QUARTERS</span>
-          <span class="card-price"></span>
-        </a>
+             upright, 7200 px on the short side), the 4:3 group, last as tall cards. Titles: waiting on Piet's words.
+             Quarters moved to the very end 2026-12-18 evening (see there). -->
         <a class="card" href="#hollywood-dam-7942" data-item="hollywood-dam-7942" data-shape="4x5" data-title="HOLLYWOOD" data-pic-share="0.7186 0.6482" data-even="1.3853">
           <span class="card-pic"><img src="images/HollyWoodDam_IMG_7942_EVEN.jpg" alt="HOLLYWOOD" loading="lazy" decoding="async"></span>
           <span class="card-title">HOLLYWOOD</span>
@@ -1001,6 +997,19 @@
         <a class="card" href="#hollywood-7973" data-item="hollywood-7973" data-shape="3x4" data-title="HOLLYWOOD" data-pic-share="0.7500 0.6667" data-even="1.5000">
           <span class="card-pic"><img src="images/Hollywood_IMG_7973_EVEN.jpg" alt="HOLLYWOOD" loading="lazy" decoding="async"></span>
           <span class="card-title">HOLLYWOOD</span>
+          <span class="card-price"></span>
+        </a>
+        <!-- Piet's "and I've added one more Hollywood", then "build the rest" to the spec (2026-12-18 evening):
+             Hollywood_IMG_7932, upright, 6213 x 8760 (1.410), the 3:2 group, A4 to 24x32 (no A1), after Hollywood 7973. -->
+        <a class="card" href="#hollywood-7932" data-item="hollywood-7932" data-shape="3x4" data-title="HOLLYWOOD" data-max="24” x 32”" data-pic-share="0.8600 0.8133" data-even="1.4099">
+          <span class="card-pic"><img src="images/Hollywood_IMG_7932_EVEN.jpg" alt="HOLLYWOOD" loading="lazy" decoding="async"></span>
+          <span class="card-title">HOLLYWOOD</span>
+          <span class="card-price"></span>
+        </a>
+        <!-- Piet's "and put Quarters last, it's NY" (2026-12-18 evening): the very last card; its title stays QUARTERS. -->
+        <a class="card" href="#quarters-0233" data-item="quarters-0233" data-shape="4x5" data-title="QUARTERS" data-pic-share="0.7953 0.7442" data-even="1.3357">
+          <span class="card-pic"><img src="images/Quarters_IMG_0233_EVEN.jpg" alt="QUARTERS" loading="lazy" decoding="async"></span>
+          <span class="card-title">QUARTERS</span>
           <span class="card-price"></span>
         </a>
       </div>
@@ -1206,6 +1215,37 @@
   (function () {
     var shop = document.getElementById('shop');
     var product = document.getElementById('product');
+    // The sections in a new order on every visit (2026-12-18, Piet's words: "I want to add a randomizer, so everytime you
+    // come to the site, it randomizes what sections are where, and so you'll see a different selection first", then his
+    // "Yes." to: a new random order each time the shop opens, so a different section shows first; the cards inside each
+    // section keep their order; BOOKS always right after NIGHT COLOURS; the list under the bar follows the page).
+    // The section that came first last time never comes first again (remembered in this browser only). This runs before
+    // anything reads the cards' order, so stepping from picture to picture follows the new order too.
+    (function () {
+      var all = [].slice.call(shop.querySelectorAll('.set'));
+      if (all.length < 2) return;
+      var FOLLOWS = { books: 'night-colours' };   // a section that always comes right after another
+      var groups = [];
+      all.forEach(function (s) {
+        var lead = groups.filter(function (g) { return g[0].id === FOLLOWS[s.id]; })[0];
+        if (lead) lead.push(s); else groups.push([s]);
+      });
+      for (var i = groups.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = groups[i]; groups[i] = groups[j]; groups[j] = t; }
+      var FIRST_KEY = 'shop-first-set', last = null;
+      try { last = localStorage.getItem(FIRST_KEY); } catch (err) { last = null; }
+      if (groups.length > 1 && groups[0][0].id === last) {
+        var k = 1 + Math.floor(Math.random() * (groups.length - 1)), g0 = groups[0]; groups[0] = groups[k]; groups[k] = g0;
+      }
+      try { localStorage.setItem(FIRST_KEY, groups[0][0].id); } catch (err) { /* private window: no memory, still random */ }
+      var list = document.getElementById('set-list');
+      groups.forEach(function (g) {
+        g.forEach(function (s) {
+          s.parentNode.appendChild(s);
+          var a = list && list.querySelector('a[href="#' + s.id + '"]');
+          if (a) list.appendChild(a);
+        });
+      });
+    })();
     var cards = {}, sets = {};
     document.querySelectorAll('.card').forEach(function (c) { cards[c.getAttribute('data-item')] = c; });
     document.querySelectorAll('.set').forEach(function (s) { sets[s.id] = s; });
