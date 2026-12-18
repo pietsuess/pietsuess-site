@@ -227,6 +227,23 @@
       object-fit: contain;
       filter: drop-shadow(0 18px 26px rgba(0,0,0,0.24));
     }
+    /* The magnifying glass (2026-12-18, Piet's "yes"): a round glass, 200px, follows the pointer over the picture and
+       shows that spot 3x, from the picture's zoom copy (<name>_ZOOM.jpg, 4000 px on the picture's long side, his "yes"),
+       fetched only once the glass is used; the web copy stands in under it until it has come. The pointer is hidden
+       while the glass shows. Phones: a finger held on the picture brings it up, just above the finger so the finger
+       leaves it clear; lifting the finger puts it away. The glass takes no presses: they go to what lies under it. */
+    .product-pic .glass {
+      position: absolute;
+      z-index: 3;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background-color: #fff;
+      background-repeat: no-repeat;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.12), 0 10px 28px rgba(0,0,0,0.28);
+      pointer-events: none;
+    }
+    .product-pic.zooming { cursor: none; }
     /* Framed: while Framed is picked, the picture sits in the lab's classic frame (20 mm wide from the front, no mount),
        black or white, built to the numbers of the two pictures approved 2026-12-10: paper = the picked size, the picture
        at 80% of its paper, a shadow inside under the top and right sides, the wall shadow to the lower left.
@@ -1643,6 +1660,67 @@
       if (k === 'Escape') backToCards();
       else step(k === 'ArrowRight' ? 1 : -1);
     }, true);
+
+    // The magnifying glass (2026-12-18, Piet's "yes"; see .glass in the style rules). The spot under the pointer is read
+    // off the picture as it shows: the web copy drawn whole in its box (object-fit: contain), the white showFrame adds
+    // around it (padding) counted in, the white it cuts at the paper's edge (clip-path) left out. The zoom copy is the
+    // same sheet as the web copy, so the spot's place on the one is its place on the other. Books have none.
+    var GLASS = 200, ZOOM = 3, HOLD_MS = 300, LIFT = GLASS / 2 + 40;   // LIFT: on a phone the glass's middle sits this far above the finger
+    var pArea = pImg.parentNode, glass = el('div', 'glass'), glassBg = '';
+    glass.hidden = true;
+    pArea.appendChild(glass);
+    function zoomSrc() {
+      var src = pImg.getAttribute('src') || '';
+      return current && !current.hasAttribute('data-book') && /_(EVEN|WEB)\.jpg$/.test(src) ? src.replace(/_(EVEN|WEB)\.jpg$/, '_ZOOM.jpg') : '';
+    }
+    function hideGlass() { glass.hidden = true; pArea.classList.remove('zooming'); }
+    function showGlass(x, y, above, mouse) {   // x, y: the spot, in the window's own px
+      var big = zoomSrc(), nw = pImg.naturalWidth, nh = pImg.naturalHeight;
+      if (product.hidden || !big || !nw || !nh) { hideGlass(); return; }
+      var r = pImg.getBoundingClientRect(), cs = getComputedStyle(pImg);
+      var pl = parseFloat(cs.paddingLeft) || 0, pt = parseFloat(cs.paddingTop) || 0;
+      var pr = parseFloat(cs.paddingRight) || 0, pb = parseFloat(cs.paddingBottom) || 0;
+      var cw = r.width - pl - pr, ch = r.height - pt - pb, k = Math.min(cw / nw, ch / nh);
+      var dw = nw * k, dh = nh * k, dx = r.left + pl + (cw - dw) / 2, dy = r.top + pt + (ch - dh) / 2;   // the sheet as drawn
+      var cut = (cs.clipPath || '').match(/inset\(\s*([0-9.]+)px(?:\s+([0-9.]+)px)?/);
+      var cy = cut ? Number(cut[1]) : 0, cx = cut ? Number(cut[2] || cut[1]) : 0;
+      if (x < Math.max(dx - pl, r.left + cx) || x > Math.min(dx + dw + pr, r.right - cx) ||
+          y < Math.max(dy - pt, r.top + cy) || y > Math.min(dy + dh + pb, r.bottom - cy)) { hideGlass(); return; }
+      var a = pArea.getBoundingClientRect();
+      var bg = 'url("' + big + '"), url("' + pImg.getAttribute('src') + '")';   // the zoom copy, the web copy under it until it comes
+      if (bg !== glassBg) { glass.style.backgroundImage = glassBg = bg; }
+      glass.style.left = (x - a.left - GLASS / 2) + 'px';
+      glass.style.top = (y - a.top - GLASS / 2 - above) + 'px';
+      glass.style.backgroundSize = dw * ZOOM + 'px ' + dh * ZOOM + 'px';
+      glass.style.backgroundPosition = (GLASS / 2 - (x - dx) * ZOOM) + 'px ' + (GLASS / 2 - (y - dy) * ZOOM) + 'px';
+      glass.hidden = false;
+      pArea.classList.toggle('zooming', !!mouse);
+    }
+    pArea.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      if (e.target.closest('button')) { hideGlass(); return; }   // the arrows and the X stay plain to press
+      showGlass(e.clientX, e.clientY, 0, true);
+    });
+    pArea.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') hideGlass(); });
+    var hold = 0, held = false, holdX = 0, holdY = 0;
+    pArea.addEventListener('touchstart', function (e) {
+      clearTimeout(hold);
+      held = false;
+      if (e.touches.length !== 1 || e.target.closest('button')) return;
+      holdX = e.touches[0].clientX; holdY = e.touches[0].clientY;
+      hold = setTimeout(function () { held = true; showGlass(holdX, holdY, LIFT); }, HOLD_MS);
+    }, { passive: true });
+    pArea.addEventListener('touchmove', function (e) {
+      var t = e.touches[0];
+      if (held) { e.preventDefault(); showGlass(t.clientX, t.clientY, LIFT); return; }   // held: the finger moves the glass, the page stays put
+      if (Math.abs(t.clientX - holdX) > 10 || Math.abs(t.clientY - holdY) > 10) clearTimeout(hold);   // moving at once: a scroll, no glass
+    }, { passive: false });
+    function letGo() { clearTimeout(hold); held = false; hideGlass(); }
+    pArea.addEventListener('touchend', letGo);
+    pArea.addEventListener('touchcancel', letGo);
+    window.addEventListener('hashchange', hideGlass);   // another picture, or back to the cards
+    window.addEventListener('resize', hideGlass);
+    window.addEventListener('scroll', function () { if (!held) hideGlass(); }, { passive: true });
 
     // cart
     var KEY = 'print-sample-cart';
