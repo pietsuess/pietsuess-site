@@ -1618,6 +1618,8 @@
       viaCard = false;   // the cards show: no picture is open by a card's press any more (see "Back to the cards" below)
       if (jumpTo && jumpTo === setId && sets[setId]) sets[setId].scrollIntoView();
       else if (wasProduct) window.scrollTo(0, gridScroll);
+      else if (history.state && history.state.y >= 0) window.scrollTo(0, history.state.y);   // Back to a spot keepSpot kept
+      else if (sets[setId]) sets[setId].scrollIntoView();   // Back or Forward to a set's address
       jumpTo = null;
     }
     function route() {
@@ -1626,7 +1628,16 @@
       if (cards[name]) showProduct(cards[name]);
       else showShop(name);
     }
-    document.querySelector('.bar-name').addEventListener('click', function () { gridScroll = 0; });
+    // The browser no longer puts the height back by itself (see the end of this script), so a jump from the cards to a set
+    // or to the top keeps the spot it leaves with its address, and Back comes back to it as before (2026-12-18).
+    function keepSpot() {
+      if (!product.hidden) return;
+      try { history.replaceState({ y: window.scrollY }, ''); } catch (err) {}
+    }
+    window.addEventListener('popstate', function () {
+      if (product.hidden && history.state && history.state.y >= 0) window.scrollTo(0, history.state.y);
+    });
+    document.querySelector('.bar-name').addEventListener('click', function () { keepSpot(); gridScroll = 0; });
     // Set names: the list under the bar opens and shuts from the menu mark; a pick, a press anywhere else or Escape shuts it.
     var setsMenu = document.querySelector('.bar-menu'), menuMark = setsMenu.querySelector('.bar-mark');
     function setMenu(on) {
@@ -1641,7 +1652,7 @@
       setMenu(false);
     });
     document.querySelectorAll('.bar-sets a').forEach(function (a) {
-      a.addEventListener('click', function () { jumpTo = a.getAttribute('href').slice(1); setMenu(false); });
+      a.addEventListener('click', function () { keepSpot(); jumpTo = a.getAttribute('href').slice(1); setMenu(false); });
     });
     [sizes, papers, forms, colours].forEach(function (group) {
       group.addEventListener('click', function (e) {
@@ -1898,6 +1909,17 @@
     });
 
     draw();
+    // The cards always open at the top, so each new order shows its own first section (2026-12-18, Piet's words: "because
+    // it's saving my position if I shift reload, I am coming back to the section I was on now randomized the saved position
+    // should only be in, image, pages or image view not in, full Gallery store View", then his "yep" to: on the cards every
+    // reload starts at the top; on a picture's screen a reload keeps that picture; Back, Esc and the set list as before).
+    // The browser no longer puts the old height back, and a set's name in the address is dropped on arrival; a picture's
+    // own address still opens that picture.
+    history.scrollRestoration = 'manual';
+    var arrived = '';
+    try { arrived = decodeURIComponent(location.hash.slice(1)); } catch (err) {}
+    if (!cards[arrived]) { try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {} }
+    window.scrollTo(0, 0);
     route();
   })();
 </script>
