@@ -194,7 +194,7 @@
       align-items: start;
       padding: 40px 4vw 120px;
     }
-    .product-pic {
+    .product-pic, .product-back {
       position: relative;
       height: calc(100vh - 76px - 80px);
       min-height: 420px;
@@ -217,9 +217,10 @@
       .product.tall.with-text .product-info, .product.tall.with-pages .product-info { grid-row: 2 / span 2; }
       .product.tall .product-pic .step.prev { left: -44px; }
       .product.tall .product-pic .step.next, .product.tall .product-close { right: -44px; }
-      .product.tall .product-pic img { inset: 4%; width: 92%; height: 92%; }
+      .product.tall .product-pic img, .product.tall .product-back img { inset: 4%; width: 92%; height: 92%; }
+      .product.tall .product-back { width: min(100%, 0.75 * max(420px, 100vh - 88px)); min-width: 0; justify-self: center; height: auto; aspect-ratio: 3 / 4; min-height: max(420px, 100vh - 88px); }
     }
-    .product-pic img {
+    .product-pic img, .product-back img {
       position: absolute;
       inset: 7%;
       width: 86%;
@@ -410,7 +411,9 @@
     /* The book's pages (2026-12-15, his words, see the book's card): under the grey box in the picture's column, one under
        the other at the column's width, the back cover last, the grid's own gap between them. Placed like his Vancouver
        words: the buying column runs down beside them. */
-    .product-pages { grid-column: 1; }
+    /* The postcard's back (2026-12-19, his "Yes"): while Postcard is picked, the real card's front shows in the grey box
+       and its back in a second grey box under it, the same size and look, where the book's pages sit (see showFrame). */
+    .product-pages, .product-back { grid-column: 1; }
     .product-pages img { display: block; width: 100%; height: auto; }
     .product-pages img + img { margin-top: 4vw; }
     /* Hair N Grass's three pictures at half the column's width, centred (2026-12-16, his "half the size you have") */
@@ -618,7 +621,7 @@
       .card-title { font-size: 0.78rem; }
       .card-price { font-size: 0.8rem; }
       .product { grid-template-columns: 1fr; gap: 24px; padding: 16px 5vw 80px; }
-      .product-pic { height: 60vh; height: 60svh; min-height: 0; }
+      .product-pic, .product-back { height: 60vh; height: 60svh; min-height: 0; }
       .product-pic .step.prev { justify-content: flex-start; }   /* the grey band beside the paper is narrow here: the marks sit right at the edge */
       .product-pic .step.next { justify-content: flex-end; }
       .product-close { align-items: flex-start; justify-content: flex-end; }
@@ -1152,6 +1155,7 @@
     <button class="add" type="button">Add to cart</button>
     <div class="product-about"></div>
   </div>
+  <div class="product-back" hidden><img alt="" decoding="async"></div>
   <!-- His words for NIGHT COLOURS VANCOUVER (2026-12-14, "add this below the image, not the choice descriptions for
        NCV"), his two paragraphs word for word, "lens" spelled on his "fix spelling". Shown by showProduct only for a
        picture in the VANCOUVER part. -->
@@ -1274,6 +1278,8 @@
     var pFrame = product.querySelector('.product-pic .frame');
     var pAbout = product.querySelector('.product-about');
     var pText = product.querySelector('.product-text');
+    var pBack = product.querySelector('.product-back'), pBackImg = pBack.querySelector('img');   // the postcard's back (see showFrame)
+    var ownPages = false;   // the item has its own pages under the picture (set by showProduct)
     var pPages = product.querySelectorAll('.product-pages');   // one block per item that has pages (data-for = its data-item)
     var pSetName = product.querySelector('.product-set .set-title');
     var pPartName = product.querySelector('.product-set .set-part-title');
@@ -1540,9 +1546,19 @@
     var WIDE_SCREEN = window.matchMedia('(min-width: 701px)');
     function showFrame() {
       var form = current ? pressed(forms) : '';
+      // Postcard picked (2026-12-19, his "Yes"): the real card in the grey box and its back in a second box under it,
+      // both read from the card's lab file by make-postcards.swift (<name>_POSTCARD_FRONT.jpg / _BACK.jpg beside the
+      // card's web copy). The glass has no zoom copy for them, so it stays away while Postcard is picked.
+      var cardSrc = current ? current.querySelector('img').getAttribute('src') : '';
+      var postcard = form === 'Postcard' && !current.hasAttribute('data-book') && /_(EVEN|WEB)\.jpg$/.test(cardSrc);
+      var shown = postcard ? cardSrc.replace(/_(EVEN|WEB)\.jpg$/, '_POSTCARD_FRONT.jpg') : cardSrc;
+      if (current && pImg.getAttribute('src') !== shown) pImg.src = shown;
+      if (postcard) pBackImg.src = cardSrc.replace(/_(EVEN|WEB)\.jpg$/, '_POSTCARD_BACK.jpg');
+      pBack.hidden = !postcard;
+      product.classList.toggle('with-pages', ownPages || postcard);
       var framed = form === 'Framed', sheet = form === 'Unframed';
       var on = false;
-      if ((framed || sheet) && pImg.naturalWidth) {
+      if ((framed || sheet) && pImg.naturalWidth && pImg.complete) {   // complete: never the postcard's sizes while the web copy comes back
         var inches = (String(pressed(sizes) || current.dataset.size || '').match(/[0-9.]+/g) || []).slice(0, 2).map(Number);
         var sized = inches.length === 2 && inches[0] > 0 && inches[1] > 0;
         var own = sheetOf(current), pl = sized && own ? placeOf(current, pressed(sizes), pressed(papers), form) : null;
@@ -1601,6 +1617,7 @@
       var book = card.hasAttribute('data-book');   // the book: its pages under the picture (see .product-pages); no paper or frame to pick
       var pages = false;   // an item's own pages: each book's, and Hair N Grass's three pictures (2026-12-16, his "yes")
       [].forEach.call(pPages, function (p) { p.hidden = p.getAttribute('data-for') !== card.getAttribute('data-item'); if (!p.hidden) pages = true; });
+      ownPages = pages;
       product.classList.toggle('with-pages', pages);
       papers.hidden = forms.hidden = book;
       var inSet = card.closest('.set'), inPart = card.closest('.set-part');   // the group's name above the picture (see .product-set)
