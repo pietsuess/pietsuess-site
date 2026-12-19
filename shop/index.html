@@ -146,12 +146,12 @@
       gap: 52px 2vw;
     }
     .card { display: block; }
+    /* No grey box (2026-12-19, his "yes"): the print sits on the white page with a small soft shadow and fills the
+       card's width; the box keeps its shape, unseen, so titles and prices still line up across each row. */
     .card-pic {
       position: relative;
       display: block;
       aspect-ratio: 4 / 3;
-      background: #f3f3f0;
-      overflow: hidden;
     }
     /* A tall picture (2026-12-14, Piet's yes): its grey box stands upright, 3 wide by 4 high (the wide box on its end),
        as wide as the other cards, so it stands taller than a wide card beside it. */
@@ -163,11 +163,11 @@
     #books .card:first-child { grid-column-start: 2; }
     .card-pic img {
       position: absolute;
-      inset: 9%;
-      width: 82%;
-      height: 82%;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       object-fit: contain;
-      filter: drop-shadow(0 10px 14px rgba(0,0,0,0.22));
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.2));
       transition: transform 0.35s ease;
     }
     .card:hover .card-pic img { transform: scale(1.035); }
@@ -198,7 +198,6 @@
       position: relative;
       height: calc(100vh - 76px - 80px);
       min-height: 420px;
-      background: #f3f3f0;
     }
     /* A tall picture (2026-12-14, Piet's yes; 2026-12-18, his "yes": as much of the window as it can take): on its own
        screen the grey box runs from 16px under the bar to 16px above the window's bottom, upright, 3 wide by 4 high,
@@ -226,7 +225,7 @@
       width: 86%;
       height: 86%;
       object-fit: contain;
-      filter: drop-shadow(0 18px 26px rgba(0,0,0,0.24));
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.2));
     }
     /* The magnifying glass (2026-12-18, Piet's "yes"): a round glass, 200px, follows the pointer over the picture and
        shows that spot 3x, from the picture's zoom copy (<name>_ZOOM.jpg, 4000 px on the picture's long side, his "yes"),
@@ -351,7 +350,7 @@
       clip-path: polygon(100% 0, 100% 100%, 0 100%, var(--band) calc(100% - var(--band)), calc(100% - var(--band)) calc(100% - var(--band)), calc(100% - var(--band)) var(--band));
     }
     /* Unframed: the same placing with no frame around it: the bare white sheet, with the soft shadow a picture has when shown alone. */
-    .product-pic .frame.sheet { background: #fff; box-shadow: none; filter: drop-shadow(0 18px 26px rgba(0,0,0,0.24)); }
+    .product-pic .frame.sheet { background: #fff; box-shadow: none; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.2)); }
     .product.framed .product-pic img, .product.sheeted .product-pic img { inset: auto; filter: none; }
     /* A card with data-pic-share holds Piet's own print sheet: the whole paper with its white. In a frame that sheet is the
        paper: the frame's grey paper is left out and the frame sits over the sheet, so its inner shadow falls on the sheet. */
@@ -606,6 +605,64 @@
     .cart-sum { font-variant-numeric: tabular-nums; }
     .checkout { margin-top: 18px; }
 
+    /* Contact (2026-12-19, his "yes"): CONTACT at the end of the menu opens a white panel in the middle of the page, with
+       the cart's X to shut it; on phones it fills the screen, as the cart does. Fields and words from his contact page. */
+    .bar-contact {
+      padding: 8px 0;
+      background: none;
+      border: 0;
+      border-bottom: 1px solid transparent;
+      border-radius: 0;
+      color: inherit;
+      font-family: 'Urbanist', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+    .bar-contact:hover { border-bottom-color: #111; }
+    .contact {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      z-index: 70;
+      width: min(480px, 92vw);
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 56px 28px 28px;
+      background: #fff;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+    }
+    .contact.on { opacity: 1; visibility: visible; transition: opacity 0.3s ease, visibility 0s; }
+    .contact-close { position: absolute; top: 8px; right: 8px; display: flex; padding: 8px; background: none; border: 0; cursor: pointer; }
+    .contact-close svg { width: 24px; height: 24px; }
+    .contact-form label { display: block; margin-top: 18px; font-family: 'Urbanist', sans-serif; font-weight: 600; font-size: 0.8rem; letter-spacing: 0.06em; }
+    .contact-form label:first-child { margin-top: 0; }
+    .contact-form .required { font-weight: 400; color: #555; }
+    .contact-form input, .contact-form textarea {
+      display: block;
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px 14px;
+      background: #fff;
+      border: 1px solid #c9c9c5;
+      border-radius: 0;
+      color: #111;
+      font: inherit;
+      font-size: 16px;
+    }
+    .contact-form textarea { min-height: 140px; resize: vertical; }
+    .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: #111; }
+    .contact-send { margin-top: 24px; }
+    .contact-send:disabled { background: #c9c9c5; cursor: default; }
+    .contact-thanks { margin: 0; font-family: 'Urbanist', sans-serif; font-weight: 500; font-size: 1.25rem; line-height: 1.3; }
+
     /* phones (2026-12-12): cards 2 across; picture above the choices; sizes 3 a row; tighter paper names; cart full width
        and the screen's real height. 2026-12-13: bar on one line (name, menu mark, cart), set names in the list under the mark */
     @media (max-width: 700px) {
@@ -621,10 +678,16 @@
       .card-title { font-size: 0.78rem; }
       .card-price { font-size: 0.8rem; }
       .product { grid-template-columns: 1fr; gap: 24px; padding: 16px 5vw 80px; }
-      .product-pic, .product-back { height: 60vh; height: 60svh; min-height: 0; }
-      .product-pic .step.prev { justify-content: flex-start; }   /* the grey band beside the paper is narrow here: the marks sit right at the edge */
+      /* No grey box on a phone (2026-12-19, his "yes"): the print fills the width and the box takes the picture's shape
+         (wide 4:3, tall 3:4); the two arrows sit under it, one at each side, the X just above its top right corner. */
+      .product-pic, .product-back { height: auto; min-height: 0; aspect-ratio: 4 / 3; }
+      .product.tall .product-pic, .product.tall .product-back { aspect-ratio: 3 / 4; }
+      .product-pic img, .product-back img { inset: 0; width: 100%; height: 100%; }
+      .product-pic { margin-bottom: 44px; }
+      .product-pic .step { top: 100%; margin-top: 0; }
+      .product-pic .step.prev { justify-content: flex-start; }
       .product-pic .step.next { justify-content: flex-end; }
-      .product-close { align-items: flex-start; justify-content: flex-end; }
+      .product-close { top: -44px; align-items: flex-end; justify-content: flex-end; }
       .product-info { padding-top: 0; }
       .product-pic { margin-top: -24px; }   /* the row gap under the group's name taken back (see .product-set) */
       .choices.sizes { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); }
@@ -635,6 +698,8 @@
       .cart-foot { padding: 18px 5vw calc(22px + env(safe-area-inset-bottom)); }
       .line { grid-template-columns: 64px 1fr auto 24px; gap: 12px; }
       .line-pic { width: 64px; height: 48px; }
+      .contact { top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; max-height: none; padding: 76px 5vw calc(28px + env(safe-area-inset-bottom)); box-shadow: none; transform: none; }
+      .contact-close { top: 18px; right: calc(5vw - 8px); }   /* where the cart's X sits on a phone */
     }
   </style>
 </head>
@@ -655,6 +720,7 @@
       <a href="#destinations">DESTINATIONS</a>
       <a href="#abstract">ABSTRACT</a>
       <a href="#figure">FIGURE</a>
+      <button class="bar-contact" type="button" aria-controls="contact">CONTACT</button>
     </nav>
   </div>
   <button class="bar-cart" type="button" aria-label="Cart" aria-controls="cart" aria-expanded="false">
@@ -1087,6 +1153,12 @@
           <!-- title: waiting on Piet's words -->
           <span class="card-price"></span>
         </a>
+        <!-- Tiles 0266 (2026-12-19, his "also I added an abstract - tiles"): upright 3:2 as Hollywood 7973, last (tall last) -->
+        <a class="card" href="#tiles-0266" data-item="tiles-0266" data-shape="3x4" data-pic-share="0.7500 0.6667" data-even="1.5000">
+          <span class="card-pic"><img src="images/Tiles_IMG_0266_EVEN.jpg" alt="" loading="lazy" decoding="async"></span>
+          <!-- title: waiting on Piet's words -->
+          <span class="card-price"></span>
+        </a>
       </div>
     </section>
 
@@ -1212,6 +1284,21 @@
     <button class="checkout" type="button" disabled>Checkout</button>
   </div>
 </aside>
+<!-- Contact (2026-12-19, his "yes"): CONTACT in the menu opens it; it sends the way his contact page on pietsuess.com
+     sends (Web3Forms, the same key), with that page's words. -->
+<div id="contact" class="contact" role="dialog" aria-modal="true" aria-label="Contact" aria-hidden="true">
+  <button class="contact-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <form class="contact-form">
+    <label for="contact-name">Name <span class="required">(required)</span></label>
+    <input type="text" id="contact-name" name="name" autocomplete="name" required>
+    <label for="contact-email">Email <span class="required">(required)</span></label>
+    <input type="email" id="contact-email" name="email" autocomplete="email" required>
+    <label for="contact-message">Message <span class="required">(required)</span></label>
+    <textarea id="contact-message" name="message" rows="5" required></textarea>
+    <button type="submit" class="add contact-send">Submit</button>
+  </form>
+  <p class="contact-thanks" hidden>Thank you! Your message has been sent.</p>
+</div>
 
 <script>
   // Shop sample. A card's address (#name) opens its product screen; the cart lives in this browser only.
@@ -1569,7 +1656,7 @@
           var shortIn = sized ? Math.min(inches[0], inches[1]) : Math.min(pImg.naturalWidth, pImg.naturalHeight);
           var paperW = wide ? longIn : shortIn, paperH = wide ? shortIn : longIn, bandIn = framed ? FRAME_MM / 25.4 : 0;
           if (pl) { paperW = pl.paper[0]; paperH = pl.paper[1]; }   // each size's own paper (a framed 8x10, 11x14 or 24x30 can hold the frame's own)
-          var fill = product.classList.contains('tall') && WIDE_SCREEN.matches ? PIC_BOX_TALL : PIC_BOX;
+          var fill = !WIDE_SCREEN.matches ? 1 : product.classList.contains('tall') ? PIC_BOX_TALL : PIC_BOX;   // a phone: the print fills the width (2026-12-19, his "yes")
           var perInch = Math.min(aw * fill / (paperW + 2 * bandIn), ah * fill / (paperH + 2 * bandIn));
           var fw = (paperW + 2 * bandIn) * perInch, fh = (paperH + 2 * bandIn) * perInch;
           var share = sheetOf(current) ? 1 : PRINT_SHARE;
@@ -1747,7 +1834,7 @@
       var k = e.key;
       if (k !== 'ArrowRight' && k !== 'ArrowLeft' && k !== 'Escape') return;
       if (e.defaultPrevented || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;   // with Alt, Ctrl or Cmd the keys stay the browser's own
-      if (product.hidden || panel.classList.contains('on') || setsMenu.classList.contains('open')) return;
+      if (product.hidden || panel.classList.contains('on') || setsMenu.classList.contains('open') || contactBox.classList.contains('on')) return;
       e.preventDefault();
       if (k === 'Escape') backToCards();
       else step(k === 'ArrowRight' ? 1 : -1);
@@ -1909,6 +1996,67 @@
     veil.addEventListener('click', closeCart);
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') closeCart();
+    });
+
+    // Contact (2026-12-19, his "yes"): CONTACT in the menu opens it. The message goes the way his contact page on
+    // pietsuess.com sends its own (Web3Forms, the same key), with that page's words (its error line's dash made a comma
+    // here). Esc, the X or a press beside the panel shuts it.
+    var contactBox = document.getElementById('contact');
+    var contactForm = contactBox.querySelector('.contact-form');
+    var contactSend = contactBox.querySelector('.contact-send');
+    var contactThanks = contactBox.querySelector('.contact-thanks');
+    function openContact() {
+      setMenu(false);
+      if (!contactThanks.hidden) {   // a message went last time: a fresh form
+        contactForm.reset();
+        contactForm.hidden = false;
+        contactThanks.hidden = true;
+        contactSend.textContent = 'Submit';
+      }
+      contactBox.classList.add('on');
+      veil.classList.add('on');
+      contactBox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      if (window.matchMedia('(min-width: 701px)').matches) contactBox.querySelector('input').focus();
+    }
+    function closeContact() {
+      if (!contactBox.classList.contains('on')) return;
+      contactBox.classList.remove('on');
+      veil.classList.remove('on');
+      contactBox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+    document.querySelector('.bar-contact').addEventListener('click', openContact);
+    contactBox.querySelector('.contact-close').addEventListener('click', closeContact);
+    veil.addEventListener('click', closeContact);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeContact();
+    });
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var data = new FormData(contactForm);
+      contactSend.textContent = 'Sending...';
+      contactSend.disabled = true;
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key: '0f45da86-7dcf-4c66-8881-d7597d02d720',
+          subject: 'New message from shop.pietsuess.com',
+          from_name: data.get('name'),
+          name: data.get('name'),
+          email: data.get('email'),
+          message: data.get('message')
+        })
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        if (!j.success) throw new Error('not sent');
+        contactForm.hidden = true;
+        contactThanks.hidden = false;
+        contactSend.disabled = false;
+      }).catch(function () {
+        contactSend.textContent = 'Error, try again';
+        contactSend.disabled = false;
+      });
     });
     list.addEventListener('click', function (e) {
       var b = e.target.closest('.line-remove');
