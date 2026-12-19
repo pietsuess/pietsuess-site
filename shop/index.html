@@ -413,6 +413,21 @@
     /* The postcard's back (2026-12-19, his "Yes"): while Postcard is picked, the real card's front shows in the grey box
        and its back in a second grey box under it, the same size and look, where the book's pages sit (see showFrame). */
     .product-pages, .product-back { grid-column: 1; }
+    /* BACK over the card's back (2026-12-19, his words: "It should also say back somewhere", then "Yes"): the menu's
+       small letters, centred, 12px above the card as drawn (placeBackWord in the script finds the card's top edge in its
+       box), phones and desktop. */
+    .product-back-word {
+      position: absolute;
+      left: 0;
+      right: 0;
+      margin: 0;
+      text-align: center;
+      font-family: 'Urbanist', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      line-height: 1;
+    }
     .product-pages img { display: block; width: 100%; height: auto; }
     .product-pages img + img { margin-top: 4vw; }
     /* Hair N Grass's three pictures at half the column's width, centred (2026-12-16, his "half the size you have") */
@@ -691,6 +706,11 @@
       .product-close { top: -44px; align-items: flex-end; justify-content: flex-end; }
       .product-info { padding-top: 0; }
       .product-pic { margin-top: -24px; }   /* the row gap under the group's name taken back (see .product-set) */
+      /* On a phone the card's back and the other pictures (a book's pages, Hair N Grass's three) come before the buying
+         options (2026-12-19, his words: "On mobile I think the back or other images should come before the purchase",
+         "I don't like the back being after the purchase options", then "Yes"); his Vancouver words stay after them. */
+      .product-info { order: 1; }
+      .product-text { order: 2; }
       .choices.sizes { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); }
       .choices.papers button { letter-spacing: 0.04em; }
       .cart { width: 100vw; height: 100vh; height: 100dvh; }
@@ -962,14 +982,15 @@
       <!-- Titles 2026-12-18 evening, Piet's words "can you please also add the destination name as a title", then "use their file
            name "Vintage Bike" "Horse Bridge" "Quarters" as their names": the rest the place in each file name, in capitals. -->
       <div class="cards">
-        <a class="card" href="#la-0214" data-item="la-0214" data-shape="4x3" data-title="LA" data-pic-share="0.7500 0.6667" data-even="1.5000">
-          <span class="card-pic"><img src="images/LA-IMG_0214_EVEN.jpg" alt="LA" loading="lazy" decoding="async"></span>
-          <span class="card-title">LA</span>
+        <!-- LA is LOS ANGELES (2026-12-19, his words: "anywhere that it says LA let's change to Los Angeles"); in capitals as every title here. -->
+        <a class="card" href="#la-0214" data-item="la-0214" data-shape="4x3" data-title="LOS ANGELES" data-pic-share="0.7500 0.6667" data-even="1.5000">
+          <span class="card-pic"><img src="images/LA-IMG_0214_EVEN.jpg" alt="LOS ANGELES" loading="lazy" decoding="async"></span>
+          <span class="card-title">LOS ANGELES</span>
           <span class="card-price"></span>
         </a>
-        <a class="card" href="#la-0453" data-item="la-0453" data-shape="3x2-large" data-title="LA" data-pic-share="0.8222 0.7333" data-even="1.6819">
-          <span class="card-pic"><img src="images/LA-IMG_0453_EVEN.jpg" alt="LA" loading="lazy" decoding="async"></span>
-          <span class="card-title">LA</span>
+        <a class="card" href="#la-0453" data-item="la-0453" data-shape="3x2-large" data-title="LOS ANGELES" data-pic-share="0.8222 0.7333" data-even="1.6819">
+          <span class="card-pic"><img src="images/LA-IMG_0453_EVEN.jpg" alt="LOS ANGELES" loading="lazy" decoding="async"></span>
+          <span class="card-title">LOS ANGELES</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#victoria-horse-bridge" data-item="victoria-horse-bridge" data-shape="4x3" data-title="HORSE BRIDGE" data-pic-share="0.7250 0.6333" data-even="1.5260">
@@ -1232,7 +1253,7 @@
     <button class="add" type="button">Add to cart</button>
     <div class="product-about"></div>
   </div>
-  <div class="product-back" hidden><img alt="" decoding="async"></div>
+  <div class="product-back" hidden><p class="product-back-word">BACK</p><img alt="" decoding="async"></div>
   <!-- His words for NIGHT COLOURS VANCOUVER (2026-12-14, "add this below the image, not the choice descriptions for
        NCV"), his two paragraphs word for word, "lens" spelled on his "fix spelling". Shown by showProduct only for a
        picture in the VANCOUVER part. -->
@@ -1371,6 +1392,15 @@
     var pAbout = product.querySelector('.product-about');
     var pText = product.querySelector('.product-text');
     var pBack = product.querySelector('.product-back'), pBackImg = pBack.querySelector('img');   // the postcard's back (see showFrame)
+    var pBackWord = pBack.querySelector('.product-back-word');
+    function placeBackWord() {   // BACK 12px above the card's top edge as drawn in its box (object-fit: contain)
+      var nw = pBackImg.naturalWidth, nh = pBackImg.naturalHeight, w = pBackImg.clientWidth, h = pBackImg.clientHeight;
+      if (!nw || !nh || !w || !h) return;   // not loaded yet, or not on the screen
+      var k = Math.min(w / nw, h / nh);
+      pBackWord.style.top = (pBackImg.offsetTop + (h - nh * k) / 2 - pBackWord.offsetHeight - 12) + 'px';
+    }
+    pBackImg.addEventListener('load', placeBackWord);
+    new ResizeObserver(placeBackWord).observe(pBackImg);   // shown, hidden, or the window's size changed
     var ownPages = false;   // the item has its own pages under the picture (set by showProduct)
     var pPages = product.querySelectorAll('.product-pages');   // one block per item that has pages (data-for = its data-item)
     var pSetName = product.querySelector('.product-set .set-title');
@@ -1564,7 +1594,9 @@
       'Lustre': ['Lustre photo paper, 170 gsm, with a soft sheen.', 'A photo paper with a gentle sheen and a fine pebbled texture. It holds up well under glass or bare on the wall.'],
       'Watercolour': ['Cold press watercolour paper, 315 gsm, with a textured surface.', 'A heavy art-paper with a rough texture surface, that you can feel under your fingertips. The picture takes on a painted, tactile quality.'],
       'Unframed': ['Printed with a white border on paper. Ships rolled.', 'The print arrives as a loose sheet with white paper around the picture, ready for your own frame or a clip on the wall.'],
-      'Framed': ['Classic wood frame with acrylic glazing, 20 mm wide, 22 mm deep.', 'The print comes ready to hang in a classic wood frame behind acrylic. Black, White, Natural or Silver.']
+      // Framed's second line lost "Black, White, Natural or Silver." off its end (2026-12-19, his words: "Just the colours
+      // off the end", "Not the whole line").
+      'Framed': ['Classic wood frame with acrylic glazing, 20 mm wide, 22 mm deep.', 'The print comes ready to hang in a classic wood frame behind acrylic.']
     };
     var SIZE_ABOUT = 'The size is the paper, and the picture fills most of it with a white edge all round.';
     // Under Add to cart while Postcard is picked: the lab's facts for GLOBAL-POST-MOH-6X4, his "yesyes" 2026-12-18; the
@@ -1886,25 +1918,33 @@
       showGlass(e.clientX, e.clientY, 0, true);
     });
     pArea.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') hideGlass(); });
-    var hold = 0, held = false, holdX = 0, holdY = 0;
+    // While the glass is up the page stays still (2026-12-19, his words: "on mobile the magnifying glass when in use on a
+    // picture should lock the scroll"). A finger that moves more than 6px before the glass comes up is a scroll and gets
+    // no glass (was 10px in either direction: a phone's browser starts its own scroll at about 8px, and once it has, the
+    // page went on moving under the glass); while the glass is up, every move is kept from the page, and the page is put
+    // back at once if it moves anyway (see the scroll listener below).
+    var hold = 0, held = false, holdX = 0, holdY = 0, heldY = 0;
     pArea.addEventListener('touchstart', function (e) {
       clearTimeout(hold);
       held = false;
       if (e.touches.length !== 1 || e.target.closest('button')) return;
       holdX = e.touches[0].clientX; holdY = e.touches[0].clientY;
-      hold = setTimeout(function () { held = true; showGlass(holdX, holdY, LIFT); }, HOLD_MS);
+      hold = setTimeout(function () { held = true; heldY = window.scrollY; showGlass(holdX, holdY, LIFT); }, HOLD_MS);
     }, { passive: true });
     pArea.addEventListener('touchmove', function (e) {
       var t = e.touches[0];
       if (held) { e.preventDefault(); showGlass(t.clientX, t.clientY, LIFT); return; }   // held: the finger moves the glass, the page stays put
-      if (Math.abs(t.clientX - holdX) > 10 || Math.abs(t.clientY - holdY) > 10) clearTimeout(hold);   // moving at once: a scroll, no glass
+      if (Math.hypot(t.clientX - holdX, t.clientY - holdY) > 6) clearTimeout(hold);   // moving at once: a scroll, no glass
     }, { passive: false });
     function letGo() { clearTimeout(hold); held = false; hideGlass(); }
     pArea.addEventListener('touchend', letGo);
     pArea.addEventListener('touchcancel', letGo);
     window.addEventListener('hashchange', hideGlass);   // another picture, or back to the cards
     window.addEventListener('resize', hideGlass);
-    window.addEventListener('scroll', function () { if (!held) hideGlass(); }, { passive: true });
+    window.addEventListener('scroll', function () {
+      if (!held) hideGlass();
+      else if (!glass.hidden && window.scrollY !== heldY) window.scrollTo(window.scrollX, heldY);   // the glass is up: the page back where it was
+    }, { passive: true });
 
     // cart
     var KEY = 'print-sample-cart';
