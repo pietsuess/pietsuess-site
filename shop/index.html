@@ -605,24 +605,25 @@
     .cart-sum { font-variant-numeric: tabular-nums; }
     .checkout { margin-top: 18px; }
 
-    /* Contact (2026-12-19, his "yes"): CONTACT at the end of the menu opens a white panel in the middle of the page, with
-       the cart's X to shut it; on phones it fills the screen, as the cart does. Fields and words from his contact page. */
+    /* Contact (2026-12-19, his "yes"): opens a white panel in the middle of the page, with the cart's X to shut it; on
+       phones it fills the screen, as the cart does. Fields and words from his contact page.
+       The way in (2026-12-19, his words: "Contact should be an envelope icon outside of the hamburger menu maybe on the
+       right beside the cart", then "Yes"): an envelope just left of the cart, the cart's line and size, no words, phones
+       and desktop. Before: CONTACT at the end of the menu's set list. */
+    .bar-end {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+    }
     .bar-contact {
-      padding: 8px 0;
+      display: inline-flex;
+      align-items: center;
+      padding: 8px;
       background: none;
       border: 0;
-      border-bottom: 1px solid transparent;
-      border-radius: 0;
-      color: inherit;
-      font-family: 'Urbanist', sans-serif;
-      font-weight: 600;
-      font-size: 0.8rem;
-      letter-spacing: 0.14em;
-      white-space: nowrap;
       cursor: pointer;
-      transition: border-color 0.2s ease;
     }
-    .bar-contact:hover { border-bottom-color: #111; }
+    .bar-contact svg { width: 24px; height: 24px; }
     .contact {
       position: fixed;
       top: 50%;
@@ -720,13 +721,17 @@
       <a href="#destinations">DESTINATIONS</a>
       <a href="#abstract">ABSTRACT</a>
       <a href="#figure">FIGURE</a>
-      <button class="bar-contact" type="button" aria-controls="contact">CONTACT</button>
     </nav>
   </div>
-  <button class="bar-cart" type="button" aria-label="Cart" aria-controls="cart" aria-expanded="false">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.3 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.76L20 8H6.2"/><circle cx="9.5" cy="19.5" r="1.25"/><circle cx="17" cy="19.5" r="1.25"/></svg>
-    <span class="count">0</span>
-  </button>
+  <div class="bar-end">
+    <button class="bar-contact" type="button" aria-label="Contact" aria-controls="contact">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>
+    </button>
+    <button class="bar-cart" type="button" aria-label="Cart" aria-controls="cart" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.3 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.76L20 8H6.2"/><circle cx="9.5" cy="19.5" r="1.25"/><circle cx="17" cy="19.5" r="1.25"/></svg>
+      <span class="count">0</span>
+    </button>
+  </div>
 </header>
 
 <main id="shop" class="shop">
