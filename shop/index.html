@@ -402,7 +402,10 @@
        column runs down beside both rows, so the words sit right under the box whatever its height. Phones: one column,
        the words after Add to cart. */
     .product-text { grid-column: 1; font-size: 1rem; color: #555; text-align: justify; text-align-last: left; }
-    .product-text p { margin: 0; }
+    .product-text p { margin: 0; text-wrap: pretty; }
+    /* The lines under Add to cart (paper, frame, size, book): justified with the last line left, like his Vancouver words,
+       and no lone last word (2026-12-18, his words "make sure my text rules for justification apply especially on mobile") */
+    .product-about p { text-align: justify; text-align-last: left; text-wrap: pretty; }
     .product-text p + p { margin-top: 1em; }
     /* The book's pages (2026-12-15, his words, see the book's card): under the grey box in the picture's column, one under
        the other at the column's width, the back cover last, the grid's own gap between them. Placed like his Vancouver
@@ -980,7 +983,7 @@
              in every size their files allow: Quarters_IMG_0233 and HollyWoodDam_IMG_7942 (Photos/SHOP/Destinations, both
              upright, 7200 px on the short side), the 4:3 group, last as tall cards. Titles: waiting on Piet's words.
              Quarters moved to the very end 2026-12-18 evening (see there). -->
-        <a class="card" href="#hollywood-dam-7942" data-item="hollywood-dam-7942" data-shape="4x5" data-title="HOLLYWOOD" data-pic-share="0.7186 0.6482" data-even="1.3853">
+        <a class="card" href="#hollywood-dam-7942" data-item="hollywood-dam-7942" data-shape="4x5" data-title="HOLLYWOOD" data-pic-share="0.6331 0.5413" data-even="1.4617">
           <span class="card-pic"><img src="images/HollyWoodDam_IMG_7942_EVEN.jpg" alt="HOLLYWOOD" loading="lazy" decoding="async"></span>
           <span class="card-title">HOLLYWOOD</span>
           <span class="card-price"></span>
@@ -1219,7 +1222,8 @@
     // come to the site, it randomizes what sections are where, and so you'll see a different selection first", then his
     // "Yes." to: a new random order each time the shop opens, so a different section shows first; the cards inside each
     // section keep their order; BOOKS always right after NIGHT COLOURS; the list under the bar follows the page).
-    // The section that came first last time never comes first again (remembered in this browser only). This runs before
+    // The section that came first last time never comes first again (remembered in this browser only). CELEBRITIES never
+    // comes first (2026-12-18, his words "and also Celebrities should never random be first"). This runs before
     // anything reads the cards' order, so stepping from picture to picture follows the new order too.
     (function () {
       var all = [].slice.call(shop.querySelectorAll('.set'));
@@ -1233,8 +1237,10 @@
       for (var i = groups.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = groups[i]; groups[i] = groups[j]; groups[j] = t; }
       var FIRST_KEY = 'shop-first-set', last = null;
       try { last = localStorage.getItem(FIRST_KEY); } catch (err) { last = null; }
-      if (groups.length > 1 && groups[0][0].id === last) {
-        var k = 1 + Math.floor(Math.random() * (groups.length - 1)), g0 = groups[0]; groups[0] = groups[k]; groups[k] = g0;
+      var NEVER_FIRST = ['knaan'];   // CELEBRITIES (its set id stays knaan)
+      var mayLead = function (g) { return g[0].id !== last && NEVER_FIRST.indexOf(g[0].id) < 0; };
+      if (!mayLead(groups[0])) {   // the first one further down that may lead comes to the front: still a random pick among those
+        for (var k = 1; k < groups.length; k++) if (mayLead(groups[k])) { var g0 = groups[0]; groups[0] = groups[k]; groups[k] = g0; break; }
       }
       try { localStorage.setItem(FIRST_KEY, groups[0][0].id); } catch (err) { /* private window: no memory, still random */ }
       var list = document.getElementById('set-list');
