@@ -161,6 +161,11 @@
     .card:not([data-shape="2x3"]):not([data-shape="3x4"]):not([data-shape="4x5"]):not([data-shape="1x1"]) + .card:is([data-shape="2x3"], [data-shape="3x4"], [data-shape="4x5"], [data-shape="1x1"]) { grid-column-start: 1; }
     /* BOOKS (2026-12-16, his yes): its two cards centred in the row of four, in the middle two columns. */
     #books .card:first-child { grid-column-start: 2; }
+    /* Each picture's card shows its postcard's front, <name>_POSTCARD_FRONT.jpg (3 mm white), in place of the print's
+       sheet (2026-12-19, his words: "I also think we should show the poostcard version as the preview on the main page
+       with all of them, since it has the lease white, maximizing the image size", then "yes"); the books keep theirs.
+       data-print on the card's img keeps the print's web copy (_EVEN / _WEB), which the picture's own screen, the cart
+       and the glass still use. */
     .card-pic img {
       position: absolute;
       inset: 0;
@@ -766,42 +771,42 @@
       <h3 class="set-part-title">TORONTO</h3>
       <div class="cards">
         <a class="card" href="#tina-coffee-breakfast" data-item="tina-coffee-breakfast" data-shape="4x3" data-title="TINA COFFEE - BREAKFAST" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.7001 0.6003" data-even="1.5547">
-          <span class="card-pic"><img src="images/NCT-TinaCoffee_DSC00050_EVEN.jpg" alt="TINA COFFEE - BREAKFAST" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/NCT-TinaCoffee_DSC00050_POSTCARD_FRONT.jpg" data-print="images/NCT-TinaCoffee_DSC00050_EVEN.jpg" alt="TINA COFFEE - BREAKFAST" loading="lazy" decoding="async"></span>
           <span class="card-title">TINA COFFEE - BREAKFAST</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#spray-can-corner" data-item="spray-can-corner" data-shape="4x3" data-title="SPRAY CAN CORNER" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.7181 0.6243" data-even="1.5335">
-          <span class="card-pic"><img src="images/NCT-SprayCanCorner_DSC00074_EVEN.jpg" alt="SPRAY CAN CORNER" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/NCT-SprayCanCorner_DSC00074_POSTCARD_FRONT.jpg" data-print="images/NCT-SprayCanCorner_DSC00074_EVEN.jpg" alt="SPRAY CAN CORNER" loading="lazy" decoding="async"></span>
           <span class="card-title">SPRAY CAN CORNER</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#coloring-between-the-lines" data-item="coloring-between-the-lines" data-shape="5x4" data-title="COLORING BETWEEN THE LINES" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.7685 0.7107" data-even="1.3517">
-          <span class="card-pic"><img src="images/NCT-ColouringBetweenTheLines_DSC00073_EVEN.jpg" alt="COLORING BETWEEN THE LINES" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/NCT-ColouringBetweenTheLines_DSC00073_POSTCARD_FRONT.jpg" data-print="images/NCT-ColouringBetweenTheLines_DSC00073_EVEN.jpg" alt="COLORING BETWEEN THE LINES" loading="lazy" decoding="async"></span>
           <span class="card-title">COLORING BETWEEN THE LINES</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#little-cross-of-the-arch" data-item="little-cross-of-the-arch" data-shape="4x3" data-title="LITTLE CROSS OF THE ARCH" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.6880 0.5840" data-even="1.5708">
-          <span class="card-pic"><img src="images/NCT-LittleCrossOfTheArch_DSC00017_EVEN.jpg" alt="LITTLE CROSS OF THE ARCH" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/NCT-LittleCrossOfTheArch_DSC00017_POSTCARD_FRONT.jpg" data-print="images/NCT-LittleCrossOfTheArch_DSC00017_EVEN.jpg" alt="LITTLE CROSS OF THE ARCH" loading="lazy" decoding="async"></span>
           <span class="card-title">LITTLE CROSS OF THE ARCH</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#future-moca" data-item="future-moca" data-shape="4x3" data-title="FUTURE MOCA" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.7760 0.7013" data-even="1.4755">
-          <span class="card-pic"><img src="images/NCT-FutureMOCA_DSC00037_EVEN.jpg" alt="FUTURE MOCA" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/NCT-FutureMOCA_DSC00037_POSTCARD_FRONT.jpg" data-print="images/NCT-FutureMOCA_DSC00037_EVEN.jpg" alt="FUTURE MOCA" loading="lazy" decoding="async"></span>
           <span class="card-title">FUTURE MOCA</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#colt-paper" data-item="colt-paper" data-shape="4x3" data-title="COLT PAPER" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.7080 0.6107" data-even="1.5456">
-          <span class="card-pic"><img src="images/NCT-ColtPaper_DSC00042_EVEN.jpg" alt="COLT PAPER" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/NCT-ColtPaper_DSC00042_POSTCARD_FRONT.jpg" data-print="images/NCT-ColtPaper_DSC00042_EVEN.jpg" alt="COLT PAPER" loading="lazy" decoding="async"></span>
           <span class="card-title">COLT PAPER</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#adaptation" data-item="adaptation" data-shape="4x3" data-title="ADAPTATION" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.6952 0.5936" data-even="1.5610">
-          <span class="card-pic"><img src="images/NCT-Adaptation_DSC00071_EVEN.jpg" alt="ADAPTATION" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/NCT-Adaptation_DSC00071_POSTCARD_FRONT.jpg" data-print="images/NCT-Adaptation_DSC00071_EVEN.jpg" alt="ADAPTATION" loading="lazy" decoding="async"></span>
           <span class="card-title">ADAPTATION</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#46-years-of-trust" data-item="46-years-of-trust" data-shape="4x3" data-title="46 YEARTS OF TRUST" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.7161 0.6216" data-even="1.5359">
-          <span class="card-pic"><img src="images/NCT-46Years_DSC00076_EVEN.jpg" alt="46 YEARTS OF TRUST" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/NCT-46Years_DSC00076_POSTCARD_FRONT.jpg" data-print="images/NCT-46Years_DSC00076_EVEN.jpg" alt="46 YEARTS OF TRUST" loading="lazy" decoding="async"></span>
           <span class="card-title">46 YEARTS OF TRUST</span>
           <span class="card-price"></span>
         </a>
@@ -824,69 +829,69 @@
       <h3 class="set-part-title">VANCOUVER</h3>
       <div class="cards">
         <a class="card" href="#hurst" data-item="hurst" data-shape="5x4" data-title="AFTERLIFE" data-pic-share="0.7995 0.7493" data-even="1.3336">
-          <span class="card-pic"><img src="images/NCV-IMG_6313_EVEN.jpg" alt="AFTERLIFE" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/NCV-IMG_6313_POSTCARD_FRONT.jpg" data-print="images/NCV-IMG_6313_EVEN.jpg" alt="AFTERLIFE" loading="lazy" decoding="async"></span>
           <span class="card-title">AFTERLIFE</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#shipping-receiving" data-item="shipping-receiving" data-shape="5x4" data-title="BOX CRATES" data-pic-share="0.7996 0.7495" data-even="1.3333">
-          <span class="card-pic"><img src="images/NCV-IMG_6331_EVEN.jpg" alt="BOX CRATES" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/NCV-IMG_6331_POSTCARD_FRONT.jpg" data-print="images/NCV-IMG_6331_EVEN.jpg" alt="BOX CRATES" loading="lazy" decoding="async"></span>
           <span class="card-title">BOX CRATES</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#digger" data-item="digger" data-shape="5x4" data-title="REP & DIG" data-pic-share="0.7225 0.6531" data-even="1.3830">
-          <span class="card-pic"><img src="images/NCV-IMG_6375_EVEN.jpg" alt="REP & DIG" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/NCV-IMG_6375_POSTCARD_FRONT.jpg" data-print="images/NCV-IMG_6375_EVEN.jpg" alt="REP & DIG" loading="lazy" decoding="async"></span>
           <span class="card-title">REP & DIG</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#splat" data-item="splat" data-shape="5x4" data-title="SPLAT LINES" data-pic-share="0.7225 0.6531" data-even="1.3830">
-          <span class="card-pic"><img src="images/NCV-IMG_6376_EVEN.jpg" alt="SPLAT LINES" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/NCV-IMG_6376_POSTCARD_FRONT.jpg" data-print="images/NCV-IMG_6376_EVEN.jpg" alt="SPLAT LINES" loading="lazy" decoding="async"></span>
           <span class="card-title">SPLAT LINES</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#grace" data-item="grace" data-shape="5x4" data-title="BUILDING BLOCKS" data-pic-share="0.7996 0.7495" data-even="1.3333">
-          <span class="card-pic"><img src="images/NCV-IMG_6406_EVEN.jpg" alt="BUILDING BLOCKS" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/NCV-IMG_6406_POSTCARD_FRONT.jpg" data-print="images/NCV-IMG_6406_EVEN.jpg" alt="BUILDING BLOCKS" loading="lazy" decoding="async"></span>
           <span class="card-title">BUILDING BLOCKS</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#guard-rail" data-item="guard-rail" data-shape="5x4" data-title="STACKED STOICISM" data-pic-share="0.7996 0.7495" data-even="1.3333">
-          <span class="card-pic"><img src="images/NCV-IMG_6411_EVEN.jpg" alt="STACKED STOICISM" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/NCV-IMG_6411_POSTCARD_FRONT.jpg" data-print="images/NCV-IMG_6411_EVEN.jpg" alt="STACKED STOICISM" loading="lazy" decoding="async"></span>
           <span class="card-title">STACKED STOICISM</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#flagged" data-item="flagged" data-shape="5x4" data-title="FLAGS OF JUSTICE" data-pic-share="0.7996 0.7495" data-even="1.3333">
-          <span class="card-pic"><img src="images/NCV-IMG_6404_EVEN.jpg" alt="FLAGS OF JUSTICE" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/NCV-IMG_6404_POSTCARD_FRONT.jpg" data-print="images/NCV-IMG_6404_EVEN.jpg" alt="FLAGS OF JUSTICE" loading="lazy" decoding="async"></span>
           <span class="card-title">FLAGS OF JUSTICE</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#kids" data-item="kids" data-shape="5x4" data-title="WE’RE LOOKING" data-pic-share="0.7996 0.7495" data-even="1.3333">
-          <span class="card-pic"><img src="images/NCV-IMG_6424_EVEN.jpg" alt="WE’RE LOOKING" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/NCV-IMG_6424_POSTCARD_FRONT.jpg" data-print="images/NCV-IMG_6424_EVEN.jpg" alt="WE’RE LOOKING" loading="lazy" decoding="async"></span>
           <span class="card-title">WE’RE LOOKING</span>
           <span class="card-price"></span>
         </a>
         <!-- Added 2026-12-13 on Piet's "add the other folders I have in the shop folder": the one sheet in his folder
              NCV. The card shows his own print sheet (10800 x 7200). Title: waiting on Piet's words -->
         <a class="card" href="#ncv-6463" data-item="ncv-6463" data-shape="5x4" data-title="EIGHT OF HEARTS" data-pic-share="0.7996 0.7495" data-even="1.3333">
-          <span class="card-pic"><img src="images/NCV-IMG_6463_EVEN.jpg" alt="EIGHT OF HEARTS" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/NCV-IMG_6463_POSTCARD_FRONT.jpg" data-print="images/NCV-IMG_6463_EVEN.jpg" alt="EIGHT OF HEARTS" loading="lazy" decoding="async"></span>
           <span class="card-title">EIGHT OF HEARTS</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#ncv-6328" data-item="ncv-6328" data-shape="5x4" data-title="PARKED IN YELLOW" data-pic-share="0.7996 0.7495" data-even="1.3333">
-          <span class="card-pic"><img src="images/NCV-IMG_6328_EVEN.jpg" alt="PARKED IN YELLOW" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/NCV-IMG_6328_POSTCARD_FRONT.jpg" data-print="images/NCV-IMG_6328_EVEN.jpg" alt="PARKED IN YELLOW" loading="lazy" decoding="async"></span>
           <span class="card-title">PARKED IN YELLOW</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#ncv-6320" data-item="ncv-6320" data-shape="4x5" data-title="PLATFORM ON HIGH" data-pic-share="0.8037 0.7547" data-even="1.3314">
-          <span class="card-pic"><img src="images/NCV-IMG_6320_EVEN.jpg" alt="PLATFORM ON HIGH" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/NCV-IMG_6320_POSTCARD_FRONT.jpg" data-print="images/NCV-IMG_6320_EVEN.jpg" alt="PLATFORM ON HIGH" loading="lazy" decoding="async"></span>
           <span class="card-title">PLATFORM ON HIGH</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#ncv-6389" data-item="ncv-6389" data-shape="4x5" data-title="CRUCIFIX OVERHEAD" data-pic-share="0.7996 0.7495" data-even="1.3333">
-          <span class="card-pic"><img src="images/NCV-IMG_6389_EVEN.jpg" alt="CRUCIFIX OVERHEAD" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/NCV-IMG_6389_POSTCARD_FRONT.jpg" data-print="images/NCV-IMG_6389_EVEN.jpg" alt="CRUCIFIX OVERHEAD" loading="lazy" decoding="async"></span>
           <span class="card-title">CRUCIFIX OVERHEAD</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#east-van" data-item="east-van" data-shape="1x1" data-title="CROSSING IN PURPLE" data-max="28” x 28”" data-pic-share="0.7593 0.7213" data-even="1.0530">
-          <span class="card-pic"><img src="images/NCV-IMG_5311_EVEN.jpg" alt="CROSSING IN PURPLE" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/NCV-IMG_5311_POSTCARD_FRONT.jpg" data-print="images/NCV-IMG_5311_EVEN.jpg" alt="CROSSING IN PURPLE" loading="lazy" decoding="async"></span>
           <span class="card-title">CROSSING IN PURPLE</span>
           <span class="card-price"></span>
         </a>
@@ -950,27 +955,27 @@
       <h2 class="set-title">CELEBRITIES</h2>
       <div class="cards">
         <a class="card" href="#knaan-5481" data-item="knaan-5481" data-shape="4x3" data-title="K’NAAN AT THE WORLD CUP" data-max="24” x 18”" data-pic-share="0.7500 0.6667" data-even="1.5000">
-          <span class="card-pic"><img src="images/Knaan_IMG_5481_EVEN.jpg" alt="K’NAAN AT THE WORLD CUP" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Knaan_IMG_5481_POSTCARD_FRONT.jpg" data-print="images/Knaan_IMG_5481_EVEN.jpg" alt="K’NAAN AT THE WORLD CUP" loading="lazy" decoding="async"></span>
           <span class="card-title">K’NAAN AT THE WORLD CUP</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#knaan-5965" data-item="knaan-5965" data-shape="4x3" data-title="K’NAAN IN MOSCOW" data-max="24” x 18”" data-pic-share="0.7180 0.6240" data-even="1.5343">
-          <span class="card-pic"><img src="images/Knaan_IMG_5965_EVEN.jpg" alt="K’NAAN IN MOSCOW" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Knaan_IMG_5965_POSTCARD_FRONT.jpg" data-print="images/Knaan_IMG_5965_EVEN.jpg" alt="K’NAAN IN MOSCOW" loading="lazy" decoding="async"></span>
           <span class="card-title">K’NAAN IN MOSCOW</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#ezra-01" data-item="ezra-01" data-shape="4x3" data-title="EZRA MILLER AT CRAZY HORSE" data-max="24” x 18”" data-pic-share="0.7491 0.6656" data-even="1.5005">
-          <span class="card-pic"><img src="images/Ezra_01_EVEN.jpg" alt="EZRA MILLER AT CRAZY HORSE" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Ezra_01_POSTCARD_FRONT.jpg" data-print="images/Ezra_01_EVEN.jpg" alt="EZRA MILLER AT CRAZY HORSE" loading="lazy" decoding="async"></span>
           <span class="card-title">EZRA MILLER AT CRAZY HORSE</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#facebook-fox-7054" data-item="facebook-fox-7054" data-shape="4x3" data-title="THE FACEBOOK FOX" data-max="24” x 18”" data-pic-share="0.7500 0.6667" data-even="1.5000">
-          <span class="card-pic"><img src="images/FacebookFox_IMG_7054_EVEN.jpg" alt="THE FACEBOOK FOX" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/FacebookFox_IMG_7054_POSTCARD_FRONT.jpg" data-print="images/FacebookFox_IMG_7054_EVEN.jpg" alt="THE FACEBOOK FOX" loading="lazy" decoding="async"></span>
           <span class="card-title">THE FACEBOOK FOX</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#mandela-3379" data-item="mandela-3379" data-shape="3x4" data-title="MANDELA IN HIS HOME" data-max="18” x 24”" data-pic-share="0.7500 0.6667" data-even="1.5000">
-          <span class="card-pic"><img src="images/Mandela_3379_EVEN.jpg" alt="MANDELA IN HIS HOME" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Mandela_3379_POSTCARD_FRONT.jpg" data-print="images/Mandela_3379_EVEN.jpg" alt="MANDELA IN HIS HOME" loading="lazy" decoding="async"></span>
           <span class="card-title">MANDELA IN HIS HOME</span>
           <span class="card-price"></span>
         </a>
@@ -984,37 +989,37 @@
       <div class="cards">
         <!-- LA is LOS ANGELES (2026-12-19, his words: "anywhere that it says LA let's change to Los Angeles"); in capitals as every title here. -->
         <a class="card" href="#la-0214" data-item="la-0214" data-shape="4x3" data-title="LOS ANGELES" data-pic-share="0.7500 0.6667" data-even="1.5000">
-          <span class="card-pic"><img src="images/LA-IMG_0214_EVEN.jpg" alt="LOS ANGELES" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/LA-IMG_0214_POSTCARD_FRONT.jpg" data-print="images/LA-IMG_0214_EVEN.jpg" alt="LOS ANGELES" loading="lazy" decoding="async"></span>
           <span class="card-title">LOS ANGELES</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#la-0453" data-item="la-0453" data-shape="3x2-large" data-title="LOS ANGELES" data-pic-share="0.8222 0.7333" data-even="1.6819">
-          <span class="card-pic"><img src="images/LA-IMG_0453_EVEN.jpg" alt="LOS ANGELES" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/LA-IMG_0453_POSTCARD_FRONT.jpg" data-print="images/LA-IMG_0453_EVEN.jpg" alt="LOS ANGELES" loading="lazy" decoding="async"></span>
           <span class="card-title">LOS ANGELES</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#victoria-horse-bridge" data-item="victoria-horse-bridge" data-shape="4x3" data-title="HORSE BRIDGE" data-pic-share="0.7250 0.6333" data-even="1.5260">
-          <span class="card-pic"><img src="images/Victoria-HorseBridge_EVEN.jpg" alt="HORSE BRIDGE" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Victoria-HorseBridge_POSTCARD_FRONT.jpg" data-print="images/Victoria-HorseBridge_EVEN.jpg" alt="HORSE BRIDGE" loading="lazy" decoding="async"></span>
           <span class="card-title">HORSE BRIDGE</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#van-6442" data-item="van-6442" data-shape="5x4" data-title="VANCOUVER" data-max="20” x 16”" data-pic-share="0.7996 0.7495" data-even="1.3333">
-          <span class="card-pic"><img src="images/VAN-IMG_6442_EVEN.jpg" alt="VANCOUVER" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/VAN-IMG_6442_POSTCARD_FRONT.jpg" data-print="images/VAN-IMG_6442_EVEN.jpg" alt="VANCOUVER" loading="lazy" decoding="async"></span>
           <span class="card-title">VANCOUVER</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#kodak-nepal-0371" data-item="kodak-nepal-0371" data-shape="4x3" data-title="NEPAL" data-pic-share="0.7500 0.6667" data-even="1.5000">
-          <span class="card-pic"><img src="images/KodakNepal_IMG_0371_EVEN.jpg" alt="NEPAL" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/KodakNepal_IMG_0371_POSTCARD_FRONT.jpg" data-print="images/KodakNepal_IMG_0371_EVEN.jpg" alt="NEPAL" loading="lazy" decoding="async"></span>
           <span class="card-title">NEPAL</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#nepal-3027" data-item="nepal-3027" data-shape="4x3" data-title="NEPAL" data-pic-share="0.7500 0.6667" data-even="1.5000">
-          <span class="card-pic"><img src="images/Nepal-IMG_3027_EVEN.jpg" alt="NEPAL" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Nepal-IMG_3027_POSTCARD_FRONT.jpg" data-print="images/Nepal-IMG_3027_EVEN.jpg" alt="NEPAL" loading="lazy" decoding="async"></span>
           <span class="card-title">NEPAL</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#nepal-4148" data-item="nepal-4148" data-shape="4x3" data-title="NEPAL" data-pic-share="0.7500 0.6667" data-even="1.5000">
-          <span class="card-pic"><img src="images/Nepal-IMG_4148_EVEN.jpg" alt="NEPAL" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Nepal-IMG_4148_POSTCARD_FRONT.jpg" data-print="images/Nepal-IMG_4148_EVEN.jpg" alt="NEPAL" loading="lazy" decoding="async"></span>
           <span class="card-title">NEPAL</span>
           <span class="card-price"></span>
         </a>
@@ -1022,7 +1027,7 @@
              after Nepal 4148, before the two tall ones, no titles, the Nepal sizes and prices, A1 included.
              Morocco_IMG_9762, Dadaab_IMG_1047, Dadaab_IMG_1077 (Photos/SHOP/Destinations, exactly 3:2, 8760 x 5840). -->
         <a class="card" href="#morocco-9762" data-item="morocco-9762" data-shape="4x3" data-title="MOROCCO" data-pic-share="0.7500 0.6667" data-even="1.5000">
-          <span class="card-pic"><img src="images/Morocco_IMG_9762_EVEN.jpg" alt="MOROCCO" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Morocco_IMG_9762_POSTCARD_FRONT.jpg" data-print="images/Morocco_IMG_9762_EVEN.jpg" alt="MOROCCO" loading="lazy" decoding="async"></span>
           <span class="card-title">MOROCCO</span>
           <span class="card-price"></span>
         </a>
@@ -1030,50 +1035,50 @@
              9408, 9598, 9669 after Morocco 9762 (Photos/SHOP/Destinations). 9669 (8412 x 5608) the Nepal seven sizes, its A1
              288 per inch; 9379 + 9408 (7200 x 4800) and 9598 (8760 x 6082, 1.440) stop at 32x24, no A1. -->
         <a class="card" href="#morocco-9379" data-item="morocco-9379" data-shape="4x3" data-title="MOROCCO" data-max="32” x 24”" data-pic-share="0.7500 0.6667" data-even="1.5000">
-          <span class="card-pic"><img src="images/Morocco_IMG_9379_EVEN.jpg" alt="MOROCCO" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Morocco_IMG_9379_POSTCARD_FRONT.jpg" data-print="images/Morocco_IMG_9379_EVEN.jpg" alt="MOROCCO" loading="lazy" decoding="async"></span>
           <span class="card-title">MOROCCO</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#morocco-9408" data-item="morocco-9408" data-shape="4x3" data-title="MOROCCO" data-max="32” x 24”" data-pic-share="0.7500 0.6667" data-even="1.5000">
-          <span class="card-pic"><img src="images/Morocco_IMG_9408_EVEN.jpg" alt="MOROCCO" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Morocco_IMG_9408_POSTCARD_FRONT.jpg" data-print="images/Morocco_IMG_9408_EVEN.jpg" alt="MOROCCO" loading="lazy" decoding="async"></span>
           <span class="card-title">MOROCCO</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#morocco-9598" data-item="morocco-9598" data-shape="4x3" data-title="MOROCCO" data-max="32” x 24”" data-pic-share="0.8180 0.7573" data-even="1.4403">
-          <span class="card-pic"><img src="images/Morocco_IMG_9598_EVEN.jpg" alt="MOROCCO" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Morocco_IMG_9598_POSTCARD_FRONT.jpg" data-print="images/Morocco_IMG_9598_EVEN.jpg" alt="MOROCCO" loading="lazy" decoding="async"></span>
           <span class="card-title">MOROCCO</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#morocco-9669" data-item="morocco-9669" data-shape="4x3" data-title="MOROCCO" data-pic-share="0.7500 0.6667" data-even="1.5000">
-          <span class="card-pic"><img src="images/Morocco_IMG_9669_EVEN.jpg" alt="MOROCCO" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Morocco_IMG_9669_POSTCARD_FRONT.jpg" data-print="images/Morocco_IMG_9669_EVEN.jpg" alt="MOROCCO" loading="lazy" decoding="async"></span>
           <span class="card-title">MOROCCO</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#dadaab-1047" data-item="dadaab-1047" data-shape="4x3" data-title="DADAAB" data-pic-share="0.7500 0.6667" data-even="1.5000">
-          <span class="card-pic"><img src="images/Dadaab_IMG_1047_EVEN.jpg" alt="DADAAB" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Dadaab_IMG_1047_POSTCARD_FRONT.jpg" data-print="images/Dadaab_IMG_1047_EVEN.jpg" alt="DADAAB" loading="lazy" decoding="async"></span>
           <span class="card-title">DADAAB</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#dadaab-1077" data-item="dadaab-1077" data-shape="4x3" data-title="DADAAB" data-pic-share="0.7500 0.6667" data-even="1.5000">
-          <span class="card-pic"><img src="images/Dadaab_IMG_1077_EVEN.jpg" alt="DADAAB" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Dadaab_IMG_1077_POSTCARD_FRONT.jpg" data-print="images/Dadaab_IMG_1077_EVEN.jpg" alt="DADAAB" loading="lazy" decoding="async"></span>
           <span class="card-title">DADAAB</span>
           <span class="card-price"></span>
         </a>
         <!-- The fourth, Piet's "I added one more Somalia" (same yes): Somalia_IMG_0812, exactly 3:2, 8760 x 5840. -->
         <a class="card" href="#somalia-0812" data-item="somalia-0812" data-shape="4x3" data-title="SOMALIA" data-pic-share="0.7500 0.6667" data-even="1.5000">
-          <span class="card-pic"><img src="images/Somalia_IMG_0812_EVEN.jpg" alt="SOMALIA" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Somalia_IMG_0812_POSTCARD_FRONT.jpg" data-print="images/Somalia_IMG_0812_EVEN.jpg" alt="SOMALIA" loading="lazy" decoding="async"></span>
           <span class="card-title">SOMALIA</span>
           <span class="card-price"></span>
         </a>
         <!-- Same "yes" (2026-12-18 evening): Vintage Bike, then Hollywood 8003, after Somalia; VintageBike_IMG_9460 and
              Hollywood_IMG_8003, exactly 3:2, 8760 x 5840, the Nepal seven sizes, A1 included. -->
         <a class="card" href="#vintage-bike-9460" data-item="vintage-bike-9460" data-shape="4x3" data-title="VINTAGE BIKE" data-pic-share="0.7500 0.6667" data-even="1.5000">
-          <span class="card-pic"><img src="images/VintageBike_IMG_9460_EVEN.jpg" alt="VINTAGE BIKE" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/VintageBike_IMG_9460_POSTCARD_FRONT.jpg" data-print="images/VintageBike_IMG_9460_EVEN.jpg" alt="VINTAGE BIKE" loading="lazy" decoding="async"></span>
           <span class="card-title">VINTAGE BIKE</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#hollywood-8003" data-item="hollywood-8003" data-shape="4x3" data-title="HOLLYWOOD" data-pic-share="0.7500 0.6667" data-even="1.5000">
-          <span class="card-pic"><img src="images/Hollywood_IMG_8003_EVEN.jpg" alt="HOLLYWOOD" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Hollywood_IMG_8003_POSTCARD_FRONT.jpg" data-print="images/Hollywood_IMG_8003_EVEN.jpg" alt="HOLLYWOOD" loading="lazy" decoding="async"></span>
           <span class="card-title">HOLLYWOOD</span>
           <span class="card-price"></span>
         </a>
@@ -1082,34 +1087,34 @@
              upright, 7200 px on the short side), the 4:3 group, last as tall cards. Titles: waiting on Piet's words.
              Quarters moved to the very end 2026-12-18 evening (see there). -->
         <a class="card" href="#hollywood-dam-7942" data-item="hollywood-dam-7942" data-shape="4x5" data-title="HOLLYWOOD" data-pic-share="0.6331 0.5413" data-even="1.4617">
-          <span class="card-pic"><img src="images/HollyWoodDam_IMG_7942_EVEN.jpg" alt="HOLLYWOOD" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/HollyWoodDam_IMG_7942_POSTCARD_FRONT.jpg" data-print="images/HollyWoodDam_IMG_7942_EVEN.jpg" alt="HOLLYWOOD" loading="lazy" decoding="async"></span>
           <span class="card-title">HOLLYWOOD</span>
           <span class="card-price"></span>
         </a>
         <!-- Same "yes" (2026-12-18 evening): Hollywood_IMG_8017, upright, exactly 3:2 (5840 x 8760), last, after Hollywood
              Dam (tall last); the Nepal seven sizes, A1 included. -->
         <a class="card" href="#hollywood-8017" data-item="hollywood-8017" data-shape="3x4" data-title="HOLLYWOOD" data-pic-share="0.7500 0.6667" data-even="1.5000">
-          <span class="card-pic"><img src="images/Hollywood_IMG_8017_EVEN.jpg" alt="HOLLYWOOD" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Hollywood_IMG_8017_POSTCARD_FRONT.jpg" data-print="images/Hollywood_IMG_8017_EVEN.jpg" alt="HOLLYWOOD" loading="lazy" decoding="async"></span>
           <span class="card-title">HOLLYWOOD</span>
           <span class="card-price"></span>
         </a>
         <!-- Piet's "one more", then "just make it, add it, push" (2026-12-18 16:0x BC): Hollywood_IMG_7973, upright, exactly
              3:2 (5840 x 8760), as Hollywood 8017, last. -->
         <a class="card" href="#hollywood-7973" data-item="hollywood-7973" data-shape="3x4" data-title="HOLLYWOOD" data-pic-share="0.7500 0.6667" data-even="1.5000">
-          <span class="card-pic"><img src="images/Hollywood_IMG_7973_EVEN.jpg" alt="HOLLYWOOD" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Hollywood_IMG_7973_POSTCARD_FRONT.jpg" data-print="images/Hollywood_IMG_7973_EVEN.jpg" alt="HOLLYWOOD" loading="lazy" decoding="async"></span>
           <span class="card-title">HOLLYWOOD</span>
           <span class="card-price"></span>
         </a>
         <!-- Piet's "and I've added one more Hollywood", then "build the rest" to the spec (2026-12-18 evening):
              Hollywood_IMG_7932, upright, 6213 x 8760 (1.410), the 3:2 group, A4 to 24x32 (no A1), after Hollywood 7973. -->
         <a class="card" href="#hollywood-7932" data-item="hollywood-7932" data-shape="3x4" data-title="HOLLYWOOD" data-max="24” x 32”" data-pic-share="0.8600 0.8133" data-even="1.4099">
-          <span class="card-pic"><img src="images/Hollywood_IMG_7932_EVEN.jpg" alt="HOLLYWOOD" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Hollywood_IMG_7932_POSTCARD_FRONT.jpg" data-print="images/Hollywood_IMG_7932_EVEN.jpg" alt="HOLLYWOOD" loading="lazy" decoding="async"></span>
           <span class="card-title">HOLLYWOOD</span>
           <span class="card-price"></span>
         </a>
         <!-- Piet's "and put Quarters last, it's NY" (2026-12-18 evening): the very last card; its title stays QUARTERS. -->
         <a class="card" href="#quarters-0233" data-item="quarters-0233" data-shape="4x5" data-title="QUARTERS" data-pic-share="0.7953 0.7442" data-even="1.3357">
-          <span class="card-pic"><img src="images/Quarters_IMG_0233_EVEN.jpg" alt="QUARTERS" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Quarters_IMG_0233_POSTCARD_FRONT.jpg" data-print="images/Quarters_IMG_0233_EVEN.jpg" alt="QUARTERS" loading="lazy" decoding="async"></span>
           <span class="card-title">QUARTERS</span>
           <span class="card-price"></span>
         </a>
@@ -1135,53 +1140,53 @@
       <h2 class="set-title">ABSTRACT</h2>
       <div class="cards">
         <a class="card" href="#blur-9860" data-item="blur-9860" data-shape="4x3" data-pic-share="0.7101 0.6136" data-even="1.5430">
-          <span class="card-pic"><img src="images/Blur-IMG_9860_EVEN.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Blur-IMG_9860_POSTCARD_FRONT.jpg" data-print="images/Blur-IMG_9860_EVEN.jpg" alt="" loading="lazy" decoding="async"></span>
           <!-- title: waiting on Piet's words -->
           <span class="card-price"></span>
         </a>
         <a class="card" href="#blur-9875" data-item="blur-9875" data-shape="4x3" data-max="32” x 24”" data-pic-share="0.8660 0.8213" data-even="1.4060">
-          <span class="card-pic"><img src="images/Blur-IMG_9875_EVEN.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Blur-IMG_9875_POSTCARD_FRONT.jpg" data-print="images/Blur-IMG_9875_EVEN.jpg" alt="" loading="lazy" decoding="async"></span>
           <!-- title: waiting on Piet's words -->
           <span class="card-price"></span>
         </a>
         <a class="card" href="#blur-0407" data-item="blur-0407" data-shape="4x3" data-max="32” x 24”" data-pic-share="0.8461 0.7948" data-even="1.4190">
-          <span class="card-pic"><img src="images/Blur-IMG_0407_EVEN.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Blur-IMG_0407_POSTCARD_FRONT.jpg" data-print="images/Blur-IMG_0407_EVEN.jpg" alt="" loading="lazy" decoding="async"></span>
           <!-- title: waiting on Piet's words -->
           <span class="card-price"></span>
         </a>
         <a class="card" href="#blur-0426" data-item="blur-0426" data-shape="4x3" data-max="32” x 24”" data-pic-share="0.8461 0.7948" data-even="1.4190">
-          <span class="card-pic"><img src="images/Blur-IMG_0426_EVEN.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Blur-IMG_0426_POSTCARD_FRONT.jpg" data-print="images/Blur-IMG_0426_EVEN.jpg" alt="" loading="lazy" decoding="async"></span>
           <!-- title: waiting on Piet's words -->
           <span class="card-price"></span>
         </a>
         <a class="card" href="#abstract-8982" data-item="abstract-8982" data-shape="4x3" data-max="24” x 18”" data-pic-share="0.7500 0.6667" data-even="1.5000">
-          <span class="card-pic"><img src="images/Abstract-IMG_8982_EVEN.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Abstract-IMG_8982_POSTCARD_FRONT.jpg" data-print="images/Abstract-IMG_8982_EVEN.jpg" alt="" loading="lazy" decoding="async"></span>
           <!-- title: waiting on Piet's words -->
           <span class="card-price"></span>
         </a>
         <a class="card" href="#abstract-2266" data-item="abstract-2266" data-shape="4x3" data-max="32” x 24”" data-pic-share="0.8150 0.7533" data-even="1.4426">
-          <span class="card-pic"><img src="images/Abstract-IMG_2266_EVEN.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Abstract-IMG_2266_POSTCARD_FRONT.jpg" data-print="images/Abstract-IMG_2266_EVEN.jpg" alt="" loading="lazy" decoding="async"></span>
           <!-- title: waiting on Piet's words -->
           <span class="card-price"></span>
         </a>
         <a class="card" href="#abstract-5265" data-item="abstract-5265" data-shape="2x3" data-max="20” x 30”" data-pic-share="0.6552 0.8507">
-          <span class="card-pic"><img src="images/Abstract-IMG_5265_WEB.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Abstract-IMG_5265_POSTCARD_FRONT.jpg" data-print="images/Abstract-IMG_5265_WEB.jpg" alt="" loading="lazy" decoding="async"></span>
           <!-- title: waiting on Piet's words -->
           <span class="card-price"></span>
         </a>
         <a class="card" href="#drips-2235" data-item="drips-2235" data-shape="4x5" data-pic-share="0.7996 0.7495" data-even="1.3333">
-          <span class="card-pic"><img src="images/Drips-IMG_2235_EVEN.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Drips-IMG_2235_POSTCARD_FRONT.jpg" data-print="images/Drips-IMG_2235_EVEN.jpg" alt="" loading="lazy" decoding="async"></span>
           <!-- title: waiting on Piet's words -->
           <span class="card-price"></span>
         </a>
         <a class="card" href="#abstract-00558" data-item="abstract-00558" data-shape="4x5" data-pic-share="0.7996 0.7495" data-even="1.3333">
-          <span class="card-pic"><img src="images/Abstract-IMG-20120528-00558_EVEN.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Abstract-IMG-20120528-00558_POSTCARD_FRONT.jpg" data-print="images/Abstract-IMG-20120528-00558_EVEN.jpg" alt="" loading="lazy" decoding="async"></span>
           <!-- title: waiting on Piet's words -->
           <span class="card-price"></span>
         </a>
         <!-- Tiles 0266 (2026-12-19, his "also I added an abstract - tiles"): upright 3:2 as Hollywood 7973, last (tall last) -->
         <a class="card" href="#tiles-0266" data-item="tiles-0266" data-shape="3x4" data-pic-share="0.7500 0.6667" data-even="1.5000">
-          <span class="card-pic"><img src="images/Tiles_IMG_0266_EVEN.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Tiles_IMG_0266_POSTCARD_FRONT.jpg" data-print="images/Tiles_IMG_0266_EVEN.jpg" alt="" loading="lazy" decoding="async"></span>
           <!-- title: waiting on Piet's words -->
           <span class="card-price"></span>
         </a>
@@ -1194,22 +1199,22 @@
         <!-- 2026-12-16, on Piet's "For the figure images I want names for them too. Hair and grass. A whisper. Woman in
              red. Peach." and "yes": his names, in capitals like the rest, in the page's order. -->
         <a class="card" href="#hair-n-grass" data-item="hair-n-grass" data-shape="4x5" data-title="HAIR AND GRASS" data-pic-share="0.7355 0.6693" data-even="1.3735">
-          <span class="card-pic"><img src="images/HairNGrass_IMG_1556_EVEN.jpg" alt="HAIR AND GRASS" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/HairNGrass_IMG_1556_POSTCARD_FRONT.jpg" data-print="images/HairNGrass_IMG_1556_EVEN.jpg" alt="HAIR AND GRASS" loading="lazy" decoding="async"></span>
           <span class="card-title">HAIR AND GRASS</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#adina-3798" data-item="adina-3798" data-shape="3x4" data-title="A WHISPER" data-max="18” x 24”" data-pic-share="0.7530 0.6707" data-even="1.4971">
-          <span class="card-pic"><img src="images/Adina_DSC03798_EVEN.jpg" alt="A WHISPER" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Adina_DSC03798_POSTCARD_FRONT.jpg" data-print="images/Adina_DSC03798_EVEN.jpg" alt="A WHISPER" loading="lazy" decoding="async"></span>
           <span class="card-title">A WHISPER</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#figure-0061" data-item="figure-0061" data-shape="4x5" data-title="WOMAN IN RED" data-pic-share="0.7996 0.7495" data-even="1.3333">
-          <span class="card-pic"><img src="images/Figure_IMG_0061_EVEN.jpg" alt="WOMAN IN RED" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Figure_IMG_0061_POSTCARD_FRONT.jpg" data-print="images/Figure_IMG_0061_EVEN.jpg" alt="WOMAN IN RED" loading="lazy" decoding="async"></span>
           <span class="card-title">WOMAN IN RED</span>
           <span class="card-price"></span>
         </a>
         <a class="card" href="#figure-0314" data-item="figure-0314" data-shape="4x5" data-title="PEACH" data-max="16” x 20”" data-pic-share="0.7673 0.7091" data-even="1.3528">
-          <span class="card-pic"><img src="images/Figure_IMG_0314_EVEN.jpg" alt="PEACH" loading="lazy" decoding="async"></span>
+          <span class="card-pic"><img src="images/Figure_IMG_0314_POSTCARD_FRONT.jpg" data-print="images/Figure_IMG_0314_EVEN.jpg" alt="PEACH" loading="lazy" decoding="async"></span>
           <span class="card-title">PEACH</span>
           <span class="card-price"></span>
         </a>
@@ -1673,7 +1678,8 @@
       // Postcard picked (2026-12-19, his "Yes"): the real card in the grey box and its back in a second box under it,
       // both read from the card's lab file by make-postcards.swift (<name>_POSTCARD_FRONT.jpg / _BACK.jpg beside the
       // card's web copy). The glass has no zoom copy for them, so it stays away while Postcard is picked.
-      var cardSrc = current ? current.querySelector('img').getAttribute('src') : '';
+      var cardImg = current ? current.querySelector('img') : null;
+      var cardSrc = cardImg ? cardImg.dataset.print || cardImg.getAttribute('src') : '';   // the print's web copy (data-print: see .card-pic img)
       var postcard = form === 'Postcard' && !current.hasAttribute('data-book') && /_(EVEN|WEB)\.jpg$/.test(cardSrc);
       var shown = postcard ? cardSrc.replace(/_(EVEN|WEB)\.jpg$/, '_POSTCARD_FRONT.jpg') : cardSrc;
       if (current && pImg.getAttribute('src') !== shown) pImg.src = shown;
@@ -1748,7 +1754,7 @@
       pSetName.textContent = inSet ? inSet.querySelector('.set-title').textContent : '';
       setText(pPartName, inPart ? inPart.querySelector('.set-part-title').textContent : '');
       var d = card.dataset, small = card.querySelector('img');
-      pImg.src = small.getAttribute('src');
+      pImg.src = small.dataset.print || small.getAttribute('src');   // the print, not the card's postcard (see .card-pic img)
       pImg.alt = small.alt;
       var shape = shapeOf(card);
       setText(pTitle, d.title);
@@ -1996,7 +2002,7 @@
         var li = el('li', 'line');
         var pic = el('span', 'line-pic');
         var im = el('img');
-        im.src = small.getAttribute('src');
+        im.src = small.dataset.print || small.getAttribute('src');   // the cart keeps the print (see .card-pic img)
         im.alt = small.alt;
         pic.appendChild(im);
         var words = el('span', 'line-words');
