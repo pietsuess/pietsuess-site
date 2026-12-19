@@ -392,7 +392,7 @@
       font-size: 1.35rem;
       font-weight: 500;
     }
-    .product-size {
+    .product-size, .product-ship {
       margin: 6px 0 0;
       font-size: 1rem;
       color: #555;
@@ -448,6 +448,8 @@
     .frame-corner[hidden] { display: none; }
     .choices.sizes button { text-transform: none; letter-spacing: 0.04em; white-space: nowrap; }
     .product-title[hidden] + .product-price { margin-top: 0; }
+    /* "Shipping included" under the price (2026-12-19, his "yes do that"): the look of the lines under Add to cart; gone with the price */
+    .product-price[hidden] + .product-ship { display: none; }
     .choices button {
       height: 50px;
       padding: 0;
@@ -1126,6 +1128,7 @@
   <div class="product-info">
     <h1 class="product-title"></h1>
     <p class="product-price"></p>
+    <p class="product-ship">Shipping included</p>
     <p class="product-size"></p>
     <div class="choices sizes" role="group" hidden></div>
     <div class="choices papers" role="group">
