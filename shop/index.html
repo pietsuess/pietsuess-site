@@ -435,11 +435,12 @@
     .choices[hidden] { display: none; }
     /* sizes: all in one row, however many a picture has */
     .choices.sizes { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }
-    /* the form row: Unframed and Framed, each half the row */
-    .choices:not(.sizes):not(.colours):not(.papers) { grid-template-columns: repeat(2, 1fr); }
+    /* the form row: Unframed, Framed and Postcard, each a third of the row (Postcard 2026-12-18, his "yes") */
+    .choices:not(.sizes):not(.colours):not(.papers) { grid-template-columns: repeat(3, 1fr); }
     /* the paper row: Lustre, Photo Rag, Watercolour, above the form row */
     .choices.papers { grid-template-columns: repeat(3, 1fr); }
     .choices.papers + .choices { margin-top: 10px; }
+    .choices.papers[hidden] + .choices { margin-top: 36px; }   /* Postcard picked: the size and paper rows hide, the form row keeps a first row's gap */
     .choices.sizes:not([hidden]) + .choices { margin-top: 10px; }
     .product-info .choices.colours { grid-template-columns: repeat(5, 1fr); margin-top: 10px; }
     /* the picked frame colour's corner picture (his pictures, 2026-12-16), under the colour row, half its pixel size */
@@ -1135,6 +1136,7 @@
     <div class="choices" role="group">
       <button type="button" aria-pressed="true">Unframed</button>
       <button type="button" aria-pressed="false">Framed</button>
+      <button type="button" aria-pressed="false">Postcard</button>
     </div>
     <div class="choices colours" role="group" hidden>
       <button type="button" aria-pressed="true">Black</button>
@@ -1414,7 +1416,12 @@
       }
       return { paper: up ? [S, L] : [L, S], pic: up ? [p[1], p[0]] : [p[0], p[1]], name: name };
     }
+    // A postcard (2026-12-18, his "yes" to a third button, Postcard, after Unframed and Framed on every picture's screen,
+    // not the books): one card, the same price for every picture. His price: "let's do x2 instead of x3", then
+    // "oh yah ok 14". The worker must price it too (src/prices.js) before a push; node check.mjs shows where they differ.
+    var POSTCARD = 14;
     function priceOf(card, size, paper, form) {
+      if (form === 'Postcard') return card.hasAttribute('data-book') ? '' : '$' + POSTCARD.toFixed(2);
       var s = shapeOf(card);
       if (!s) return card.dataset.price || '';
       var i = sizesOf(card).indexOf(size), row = s.price[paper] && s.price[paper][form];
@@ -1459,6 +1466,9 @@
       'Framed': ['Classic wood frame with acrylic glazing, 20 mm wide, 22 mm deep.', 'The print comes ready to hang in a classic wood frame behind acrylic. Black, White, Natural or Silver.']
     };
     var SIZE_ABOUT = 'The size is the paper, and the picture fills most of it with a white edge all round.';
+    // Under Add to cart while Postcard is picked: the lab's facts for GLOBAL-POST-MOH-6X4, his "yesyes" 2026-12-18; the
+    // envelope left out (his rule: never say what a thing is not).
+    var POSTCARD_ABOUT = '6” x 4” postcard on Mohawk Superfine matte card, 324 gsm.';
     // The book's lines under Add to cart: three pairs like the prints' (a fact line, then a line that describes it).
     // 2026-12-15, his "we should also add the word lay flat book and some details to and the sizes the paper type the size
     // the hardcover to the description", then "feels like you're a bit light on the description people want to know what
@@ -1494,6 +1504,7 @@
       if (!current) return;
       var add = function (a, b) { pAbout.appendChild(el('p', 'product-size', a)); if (b) pAbout.appendChild(el('p', 'product-size', b)); };
       if (current.hasAttribute('data-book')) { (BOOK_ABOUT[current.getAttribute('data-item')] || []).forEach(function (p) { add(p[0], p[1]); }); return; }   // a book: its own three pairs (see BOOK_ABOUT)
+      if (pressed(forms) === 'Postcard') { add(POSTCARD_ABOUT); return; }   // a postcard: its one line (see POSTCARD_ABOUT)
       var size = shapeOf(current) ? pressed(sizes) : '';
       var n = (size.match(/[0-9.]+/g) || []).map(Number);
       if (n.length === 2) {
@@ -1564,6 +1575,10 @@
       if (!on) pImg.style.cssText = '';
       pFrame.hidden = !on;
       colours.hidden = !framed;
+      if (current && !current.hasAttribute('data-book')) {   // Postcard picked: no size or paper to pick, so those two rows hide
+        papers.hidden = form === 'Postcard';
+        sizes.hidden = form === 'Postcard' || !shapeOf(current);
+      }
       pCorner.hidden = !framed;
       if (framed) pCorner.src = 'images/' + FRAME_CORNER[pressed(colours)];
       product.classList.toggle('framed', on && framed);
@@ -1787,7 +1802,7 @@
     cart = cart.filter(function (l) {
       if (!l || !cards[l.item] || typeof l.form !== 'string') return false;
       var s = shapeOf(cards[l.item]);
-      return !s || s.sizes.indexOf(l.size) >= 0;   // a sized picture needs one of its sizes
+      return l.form === 'Postcard' || !s || s.sizes.indexOf(l.size) >= 0;   // a sized picture needs one of its sizes; a postcard has none
     });
     // A framed line carries its frame colour. One saved before the colour row was here has none: it reads as the first colour.
     var frameColours = [].map.call(colours.querySelectorAll('button'), function (b) { return b.textContent; });
@@ -1797,7 +1812,7 @@
     // A line carries its paper. One saved before the paper row was here, or one the shop can no longer price, comes out.
     var paperNames = [].map.call(papers.querySelectorAll('button'), function (b) { return b.textContent; });
     cart = cart.filter(function (l) {
-      return paperNames.indexOf(l.paper) >= 0 && !!priceOf(cards[l.item], l.size, l.paper, l.form);
+      return (l.form === 'Postcard' || paperNames.indexOf(l.paper) >= 0) && !!priceOf(cards[l.item], l.size, l.paper, l.form);   // a postcard has no paper
     });
     // Back from a finished payment (the worker's return address ends in ?paid=1): the cart is done.
     if (/[?&]paid=1/.test(location.search)) {
@@ -1837,6 +1852,7 @@
         if (l.size) words.appendChild(el('span', 'line-form', l.size));
         // a framed line names its frame colour: "Framed, Black"
         if (l.paper) words.appendChild(el('span', 'line-form', l.paper + ', ' + (l.form === 'Framed' ? l.form + ', ' + l.colour : l.form)));   // the book has no paper
+        else if (l.form === 'Postcard') words.appendChild(el('span', 'line-form', l.form));   // a postcard: its one word
         var rm = el('button', 'line-remove');
         rm.type = 'button';
         rm.setAttribute('aria-label', 'Remove');
@@ -1883,7 +1899,8 @@
     product.querySelector('.add').addEventListener('click', function () {
       if (!current) return;
       var line = { item: current.getAttribute('data-item'), paper: pressed(papers), form: pressed(forms) };
-      if (shapeOf(current)) line.size = pressed(sizes);
+      if (line.form === 'Postcard') delete line.paper;   // a postcard: one card, no paper or size of its own
+      else if (shapeOf(current)) line.size = pressed(sizes);
       if (line.form === 'Framed') line.colour = pressed(colours);
       cart.push(line);
       draw();
