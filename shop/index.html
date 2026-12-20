@@ -559,6 +559,36 @@
     .bundle-tick { position: absolute; top: 6px; right: 6px; display: none; width: 24px; height: 24px; border-radius: 50%; background: #111; color: #fff; }
     .bundle-card[aria-pressed="true"] .bundle-tick { display: block; }
     .bundle-tick svg { display: block; width: 24px; height: 24px; }
+    /* The bundle's own screen (2026-12-20, his words: "if we click on the bundle in the cart it should open up, a preview
+       of all the postcards picked, in full size or in two across on a desktop and, single, row on, mobile With an option
+       to, change the quantity of each, remove it or add another and if it's removed then, there should also be the,
+       thumbnail Picker to add more underneath it all", then "yep" to the spec): a press on the cart's Postcard bundle line
+       opens it under the bar, at #bundle, as the FAQ opens (its X in the top right corner). On top the cart line's words
+       and price, in the letters of a picture's screen (name, price, the grey line under it) and the count words in
+       .bundle-say's. Each card in the bundle once, as large as its column lets it, 2 across (phones 1), in its own shape
+       with the picture's shadow, never taller than the window under the bar; tall ones last, the first of them on a new
+       row (as on the cards page). Under each card, centred: minus, its count, plus (in the size buttons' thin line), then
+       the cart's X. Under them all, past the bar's thin line: the thumbnails as under Add to cart, as many across as fit. */
+    .bundle-screen { position: relative; padding: 72px 4vw 120px; }
+    .bundle-big { display: grid; grid-template-columns: repeat(2, 1fr); gap: 56px 4vw; margin-top: 40px; }
+    .bundle-big:empty { display: none; }
+    .big-card { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+    .big-card:not(.tall) + .big-card.tall { grid-column-start: 1; }
+    .big-pic { position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; max-height: calc(100vh - 56px - 160px); }
+    .big-card.tall .big-pic { aspect-ratio: 2 / 3; }
+    .big-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.2)); }
+    .big-controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 20px; }
+    .big-qty { display: inline-flex; align-items: center; border: 1px solid #cfcfca; }
+    .big-qty button, .big-remove { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; background: none; border: 0; color: #111; cursor: pointer; }
+    .big-qty button:disabled { color: #b5b5b0; cursor: default; }
+    .big-qty svg { width: 16px; height: 16px; }
+    .big-count { min-width: 28px; text-align: center; font-family: 'Urbanist', sans-serif; font-weight: 600; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+    .big-remove { color: #777; }
+    .big-remove:hover { color: #111; }
+    .big-remove svg { width: 20px; height: 20px; }
+    .bundle-pick { margin-top: 72px; padding-top: 40px; border-top: 1px solid #e7e7e4; }
+    .bundle-big:empty + .bundle-pick { margin-top: 40px; }
+    .bundle-screen .bundle-cards { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
 
     /* cart panel, slides in from the right */
     .veil {
@@ -837,6 +867,9 @@
       .contact-close { top: 18px; right: calc(5vw - 8px); }   /* where the cart's X sits on a phone */
       .faq { padding: 64px 5vw 80px; }
       .faq-close { top: 10px; right: calc(5vw - 10px); }
+      .bundle-screen { padding: 64px 5vw 80px; }   /* the bundle's own screen: the FAQ's edges, one card across */
+      .bundle-big { grid-template-columns: 1fr; gap: 44px; }
+      .big-pic { max-height: calc(100vh - 64px - 140px); }
     }
   </style>
 </head>
@@ -1536,6 +1569,20 @@
   </div>
 </section>
 
+<!-- The bundle's own screen (2026-12-20, his "yep" to the spec; see .bundle-screen in the style rules): its words, cards
+     and thumbnails filled by the script from the cart's postcards (drawBundleScreen). -->
+<section id="bundle" class="bundle-screen" aria-label="Postcard bundle" hidden>
+  <button class="faq-close bundle-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="bundle-top">
+    <h2 class="product-title">Postcard bundle</h2>
+    <p class="product-price" hidden></p>
+    <p class="product-size" hidden></p>
+    <p class="bundle-say" hidden></p>
+  </div>
+  <div class="bundle-big"></div>
+  <div class="bundle-cards bundle-pick"></div>
+</section>
+
 <!-- Cart panel -->
 <div class="veil"></div>
 <aside id="cart" class="cart" aria-hidden="true">
@@ -1580,6 +1627,7 @@
     var shop = document.getElementById('shop');
     var product = document.getElementById('product');
     var faq = document.getElementById('faq');   // the FAQ's screen (2026-12-20)
+    var bundleScreen = document.getElementById('bundle');   // the bundle's own screen (2026-12-20, his "yep")
     // The sections in a new order on every visit (2026-12-18, Piet's words: "I want to add a randomizer, so everytime you
     // come to the site, it randomizes what sections are where, and so you'll see a different selection first", then his
     // "Yes." to: a new random order each time the shop opens, so a different section shows first; the cards inside each
@@ -1650,9 +1698,10 @@
     var bundleSizes = pBundle.querySelector('.bundle-sizes');
     var bundleSay = pBundle.querySelector('.bundle-say');
     var bundleGrid = pBundle.querySelector('.bundle-cards');
+    var pickGrid = bundleScreen.querySelector('.bundle-cards');   // the same thumbnails on the bundle's own screen (see drawBundleScreen)
     function printOf(card) { var im = card.querySelector('img'); return im ? im.dataset.print || im.getAttribute('src') : ''; }   // the print's web copy (see .card-pic img)
     function hasPostcard(card) { return !card.hasAttribute('data-book') && /_(EVEN|WEB)\.jpg$/.test(printOf(card)); }   // showFrame's test
-    function buildBundleGrid() {   // once, at the first postcard shown (after the sections took their order)
+    function buildBundleGrid(grid) {   // once for each grid: at the first postcard shown, at the bundle's own screen (after the sections took their order)
       bundleSizes.textContent = Object.keys(BUNDLES).map(function (n) { return n + ' for $' + BUNDLES[n].toFixed(2) + CUR; }).join(' · ');
       var tick = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
       document.querySelectorAll('.card').forEach(function (c) {
@@ -1675,11 +1724,11 @@
         pic.appendChild(im);
         pic.appendChild(mark);
         b.appendChild(pic);
-        bundleGrid.appendChild(b);
+        grid.appendChild(b);
       });
     }
     function showBundle(on) {
-      if (on && !bundleGrid.firstChild) buildBundleGrid();
+      if (on && !bundleGrid.firstChild) buildBundleGrid(bundleGrid);
       pBundle.hidden = !on;
       product.classList.toggle('bundling', on);   // the buying column's rows on a wider screen (see .product.bundling)
       if (on) sayBundle();
@@ -1695,20 +1744,24 @@
       if (!whole) return more;
       return n + (n === 1 ? ' card' : ' cards') + (at ? ', $' + at.toFixed(2) + CUR + '.' : '.') + (more ? ' ' + more : '');
     }
-    // The ticks and the count line from the cart's postcards (draw calls it at every change); none: no count line.
+    // The ticks (both grids) and the count line from the cart's postcards (draw calls it at every change); none: no count line.
     function sayBundle() {
       var ids = cartCards();
-      [].forEach.call(bundleGrid.children, function (b) { b.setAttribute('aria-pressed', ids.indexOf(b.getAttribute('data-item')) >= 0 ? 'true' : 'false'); });
+      [bundleGrid, pickGrid].forEach(function (g) {
+        [].forEach.call(g.children, function (b) { b.setAttribute('aria-pressed', ids.indexOf(b.getAttribute('data-item')) >= 0 ? 'true' : 'false'); });
+      });
       setText(bundleSay, ids.length ? countWords(ids.length, true) : '');
     }
-    bundleGrid.addEventListener('click', function (e) {   // a press puts the card in the cart, a second press takes it out
+    function pressBundleCard(e) {   // a press puts the card in the cart, a second press takes it out
       var b = e.target.closest('.bundle-card');
       if (!b) return;
       var id = b.getAttribute('data-item');
       if (cartCards().indexOf(id) >= 0) cart = cart.filter(function (l) { return !(l.form === 'Postcard' && l.item === id); });
       else cart.push({ item: id, form: 'Postcard' });
       draw();
-    });
+    }
+    bundleGrid.addEventListener('click', pressBundleCard);
+    pickGrid.addEventListener('click', pressBundleCard);
     var ownPages = false;   // the item has its own pages under the picture (set by showProduct)
     var pPages = product.querySelectorAll('.product-pages');   // one block per item that has pages (data-for = its data-item)
     var pSetName = product.querySelector('.product-set .set-title');
@@ -2183,6 +2236,7 @@
       pInfo.classList.toggle('bare', !d.title && !pPrice.textContent);
       shop.hidden = true;
       faq.hidden = true;
+      bundleScreen.hidden = true;
       product.hidden = false;
       showFrame();   // again now that the screen shows: the paper is placed from the picture area, which has no size while hidden
       if (opening) window.scrollTo(0, 0);   // stepping keeps the screen where it is (2026-12-14, Piet's yes)
@@ -2193,9 +2247,10 @@
     // A set name clicked in the list under the bar jumps to that set. Coming back from a product returns to the same spot.
     var jumpTo = null;
     function showShop(setId) {
-      var wasProduct = !product.hidden || !faq.hidden;   // back from a picture or the FAQ (2026-12-20): the cards' spot
+      var wasProduct = !product.hidden || !faq.hidden || !bundleScreen.hidden;   // back from a picture, the FAQ or the bundle's screen (2026-12-20): the cards' spot
       product.hidden = true;
       faq.hidden = true;
+      bundleScreen.hidden = true;
       shop.hidden = false;
       current = null;
       viaCard = false;   // the cards show: no picture is open by a card's press any more (see "Back to the cards" below)
@@ -2211,8 +2266,10 @@
       wantLine = null;
       try { name = decodeURIComponent(location.hash.slice(1)); } catch (err) {}
       if (name !== 'faq') viaFaqMark = false;
+      if (name !== 'bundle') bundleBack = false;
       if (cards[name]) showProduct(cards[name], want);
       else if (name === 'faq') showFaq();   // the FAQ's screen (2026-12-20)
+      else if (name === 'bundle') showBundleScreen();   // the bundle's own screen (2026-12-20)
       else showShop(name);
     }
     // The browser no longer puts the height back by itself (see the end of this script), so a jump from the cards to a set
@@ -2342,6 +2399,7 @@
       faq.querySelectorAll('details[open]').forEach(function (d) { d.open = false; });   // every row starts shut (2026-12-20, his yes)
       shop.hidden = true;
       product.hidden = true;
+      bundleScreen.hidden = true;
       faq.hidden = false;
       window.scrollTo(0, 0);
     }
@@ -2362,6 +2420,102 @@
       if (panel.classList.contains('on') || setsMenu.classList.contains('open') || siteMenu.classList.contains('open') || contactBox.classList.contains('on')) return;
       e.preventDefault();
       closeFaq();
+    }, true);
+
+    // The bundle's own screen (2026-12-20, his "yep" to the spec; see .bundle-screen in the style rules): a press on the
+    // cart's Postcard bundle line opens it, at #bundle, in place of the cards, the picture or the FAQ that showed (see
+    // openLine). On top the cart line's words and price; each card in the cart once, in the order they went in, tall ones
+    // last; minus and plus take one copy out or put one more in, the X takes every copy out; under them the thumbnails,
+    // as under Add to cart. Every change goes to the cart at once, and draw redraws this screen. The X, Esc or the
+    // browser's Back lead back as from the FAQ: opened from the cards, the cards at the place they were left; from a
+    // picture or the FAQ (its address swapped, as openLine swaps a picture's), where their own X would have led.
+    var bundleBig = bundleScreen.querySelector('.bundle-big');
+    var bundlePrice = bundleScreen.querySelector('.product-price');
+    var bundleCount = bundleScreen.querySelector('.product-size');
+    var bundleInvite = bundleScreen.querySelector('.bundle-say');
+    var bigCards = {};   // a card's id -> its block on the screen, kept while the card is in the bundle
+    var bundleBack = false;   // the cards are one step back in the browser's history: the X goes Back
+    function bigCard(id) {
+      var c = cards[id], box = el('div', 'big-card'), pic = el('span', 'big-pic'), im = el('img');
+      box.classList.toggle('tall', isTall(c));
+      box.setAttribute('data-item', id);
+      im.alt = c.querySelector('img').alt;
+      im.loading = 'lazy';
+      im.decoding = 'async';
+      im.addEventListener('load', function () {   // the card's own shape, wide or upright
+        if (im.naturalWidth && im.naturalHeight) pic.style.aspectRatio = im.naturalWidth + ' / ' + im.naturalHeight;
+      });
+      im.src = frontOf(c);
+      pic.appendChild(im);
+      var row = el('div', 'big-controls'), qty = el('span', 'big-qty');
+      var less = el('button', 'big-less'), more = el('button', 'big-more'), rm = el('button', 'big-remove');
+      less.type = more.type = rm.type = 'button';
+      less.setAttribute('aria-label', '−');
+      more.setAttribute('aria-label', '+');
+      rm.setAttribute('aria-label', 'Remove');   // the cart's X
+      less.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>';
+      more.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+      rm.appendChild(xIcon.cloneNode(true));
+      qty.appendChild(less);
+      qty.appendChild(el('span', 'big-count'));
+      qty.appendChild(more);
+      row.appendChild(qty);
+      row.appendChild(rm);
+      box.appendChild(pic);
+      box.appendChild(row);
+      return box;
+    }
+    function drawBundleScreen() {
+      var ids = cartCards(), n = ids.length, count = {}, seen = [];
+      ids.forEach(function (id) { if (!count[id]) { count[id] = 0; seen.push(id); } count[id]++; });
+      var order = seen.filter(function (id) { return !isTall(cards[id]); }).concat(seen.filter(function (id) { return isTall(cards[id]); }));
+      Object.keys(bigCards).forEach(function (id) { if (!count[id]) { bigCards[id].remove(); delete bigCards[id]; } });
+      order.forEach(function (id, i) {
+        var box = bigCards[id] || (bigCards[id] = bigCard(id));
+        box.querySelector('.big-count').textContent = count[id];
+        box.querySelector('.big-less').disabled = count[id] < 2;   // the last copy: the X takes it out
+        if (bundleBig.children[i] !== box) bundleBig.insertBefore(box, bundleBig.children[i] || null);   // a block already in its place stays put
+      });
+      setText(bundlePrice, n ? '$' + (packCards(ids).cents / 100).toFixed(2) + CUR : '');   // the cart line's price
+      setText(bundleCount, n ? n + (n === 1 ? ' card' : ' cards') : '');
+      setText(bundleInvite, n ? countWords(n, false) : '');   // the cart line's invitation
+    }
+    function showBundleScreen() {
+      var was = !bundleScreen.hidden;
+      if (!shop.hidden) gridScroll = window.scrollY;   // opened from the cards: keep their spot
+      if (!pickGrid.firstChild) buildBundleGrid(pickGrid);
+      drawBundleScreen();
+      sayBundle();
+      shop.hidden = true;
+      product.hidden = true;
+      faq.hidden = true;
+      bundleScreen.hidden = false;
+      if (!was) window.scrollTo(0, 0);
+    }
+    function closeBundleScreen() {
+      if (bundleScreen.hidden) return;
+      if (bundleBack) { bundleBack = false; history.back(); return; }
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (err) { location.replace('#'); return; }
+      route();
+    }
+    bundleBig.addEventListener('click', function (e) {
+      var b = e.target.closest('button'), box = b && b.closest('.big-card');
+      if (!box || b.disabled) return;
+      var id = box.getAttribute('data-item'), i;
+      if (b.classList.contains('big-more')) cart.push({ item: id, form: 'Postcard' });   // one more of it
+      else if (b.classList.contains('big-less')) {   // one less: its last copy out
+        for (i = cart.length - 1; i >= 0; i--) if (cart[i].form === 'Postcard' && cart[i].item === id) { cart.splice(i, 1); break; }
+      }
+      else if (b.classList.contains('big-remove')) cart = cart.filter(function (l) { return !(l.form === 'Postcard' && l.item === id); });   // every copy out
+      else return;
+      draw();
+    });
+    bundleScreen.querySelector('.bundle-close').addEventListener('click', closeBundleScreen);
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || e.defaultPrevented || bundleScreen.hidden) return;
+      if (panel.classList.contains('on') || setsMenu.classList.contains('open') || siteMenu.classList.contains('open') || contactBox.classList.contains('on')) return;
+      e.preventDefault();
+      closeBundleScreen();
     }, true);
 
     // The magnifying glass (2026-12-18, Piet's "yes"; see .glass in the style rules). The spot under the pointer is read
@@ -2557,7 +2711,8 @@
       checkout.disabled = cart.length === 0;
       document.querySelectorAll('.count').forEach(function (n) { n.textContent = shown; });   // the lines the cart shows
       try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (err) {}
-      if (bundleGrid.firstChild) sayBundle();   // a picture's bundle: its ticks and count line follow the cart
+      if (bundleGrid.firstChild || pickGrid.firstChild) sayBundle();   // a picture's bundle: its ticks and count line follow the cart
+      if (!bundleScreen.hidden) drawBundleScreen();   // the bundle's own screen too (2026-12-20)
     }
     function openCart() {
       panel.classList.add('on');
@@ -2654,10 +2809,18 @@
     });
     // A press on a cart line's picture or words (2026-12-20, his "yes" to the cart spec): the cart shuts and that
     // picture's screen opens with the line's picks (form, paper, size, frame colour); the cart's postcards open their
-    // first card's screen at the bundle, every card in the cart ticked. The line stays. From the cards the address is
-    // added, as a card's press adds it; from another picture it is swapped, as stepping swaps it; so Back and the X
-    // lead where they did.
+    // first card's screen at the bundle, every card in the cart ticked; from two cards on (the Postcard bundle line) the
+    // bundle's own screen (2026-12-20, his "yep" to the spec; see showBundleScreen). The line stays. From the cards the
+    // address is added, as a card's press adds it; from another picture it is swapped, as stepping swaps it; so Back and
+    // the X lead where they did.
     function openLine(at) {
+      if (at === 'postcards' && cartCards().length > 1) {
+        closeCart();
+        if (!bundleScreen.hidden) return;   // it shows already
+        if (!shop.hidden) { bundleBack = true; location.hash = 'bundle'; }
+        else { bundleBack = product.hidden ? viaFaqMark : viaCard; location.replace('#bundle'); }   // from the FAQ or a picture
+        return;
+      }
       var l = at === 'postcards' ? { item: cartCards()[0], form: 'Postcard', toBundle: true } : cart[Number(at)];
       if (!l || !cards[l.item]) return;
       closeCart();
@@ -2716,7 +2879,7 @@
     history.scrollRestoration = 'manual';
     var arrived = '';
     try { arrived = decodeURIComponent(location.hash.slice(1)); } catch (err) {}
-    if (!cards[arrived] && arrived !== 'faq') { try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {} }   // the FAQ's address stays, as a picture's (2026-12-20)
+    if (!cards[arrived] && arrived !== 'faq' && arrived !== 'bundle') { try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {} }   // the FAQ's and the bundle screen's addresses stay, as a picture's (2026-12-20)
     window.scrollTo(0, 0);
     route();
   })();
