@@ -2514,7 +2514,6 @@
       order.forEach(function (id, i) {
         var box = bigCards[id] || (bigCards[id] = bigCard(id));
         box.querySelector('.big-count').textContent = count[id];
-        box.querySelector('.big-less').disabled = count[id] < 2;   // the last copy: the X takes it out
         if (bundleBig.children[i] !== box) bundleBig.insertBefore(box, bundleBig.children[i] || null);   // a block already in its place stays put
       });
       setText(bundlePrice, n ? '$' + (packCards(ids).cents / 100).toFixed(2) + CUR : '');   // the cart line's price
@@ -2544,7 +2543,7 @@
       if (!box || b.disabled) return;
       var id = box.getAttribute('data-item'), i;
       if (b.classList.contains('big-more')) cart.push({ item: id, form: 'Postcard' });   // one more of it
-      else if (b.classList.contains('big-less')) {   // one less: its last copy out
+      else if (b.classList.contains('big-less')) {   // one less: its last copy out; at one copy, the card out, as its X (2026-12-20, his "yes"; it was grey there)
         for (i = cart.length - 1; i >= 0; i--) if (cart[i].form === 'Postcard' && cart[i].item === id) { cart.splice(i, 1); break; }
       }
       else if (b.classList.contains('big-remove')) cart = cart.filter(function (l) { return !(l.form === 'Postcard' && l.item === id); });   // every copy out
