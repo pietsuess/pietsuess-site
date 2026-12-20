@@ -647,7 +647,9 @@
       display: flex;
       align-items: center;
     }
-    .bar-contact {
+    /* The FAQ's way in (2026-12-20, his "push the faq" to the spec, then "build and push"): a question mark in a circle
+       just left of the envelope, the envelope's line and size, no words. */
+    .bar-contact, .bar-faq {
       display: inline-flex;
       align-items: center;
       padding: 8px;
@@ -655,7 +657,7 @@
       border: 0;
       cursor: pointer;
     }
-    .bar-contact svg { width: 24px; height: 24px; }
+    .bar-contact svg, .bar-faq svg { width: 24px; height: 24px; }
     .contact {
       position: fixed;
       top: 50%;
@@ -695,6 +697,38 @@
     .contact-send { margin-top: 24px; }
     .contact-send:disabled { background: #c9c9c5; cursor: default; }
     .contact-thanks { margin: 0; font-family: 'Urbanist', sans-serif; font-weight: 500; font-size: 1.25rem; line-height: 1.3; }
+
+    /* FAQ (2026-12-20, his "push the faq" to the spec, then "build and push"): its own screen under the bar, as a
+       picture's screen (the cards step aside); the questions as large headings in the letters of a picture's name
+       (.product-title), each answer justified under it in the grey of his Vancouver words (.product-text), four columns
+       across the width, the X in the top right corner above them. Phones: one column that scrolls. */
+    .faq { position: relative; padding: 72px 4vw 120px; }
+    .faq-close {
+      position: absolute;
+      top: 16px;
+      right: calc(4vw - 10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+    .faq-close svg { width: 24px; height: 24px; }
+    .faq-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 52px 2vw; }
+    .faq-q {
+      margin: 0;
+      font-family: 'Urbanist', sans-serif;
+      font-weight: 500;
+      font-size: clamp(26px, 2.6vw, 40px);
+      line-height: 1.12;
+      letter-spacing: 0.04em;
+      text-wrap: balance;
+    }
+    .faq-a { margin: 16px 0 0; font-size: 1rem; color: #555; text-align: justify; text-align-last: left; text-wrap: pretty; }
 
     /* phones (2026-12-12): cards 2 across; picture above the choices; sizes 3 a row; tighter paper names; cart full width
        and the screen's real height. 2026-12-13: bar on one line (name, menu mark, cart), set names in the list under the mark */
@@ -739,6 +773,9 @@
       .line-frame { transform: scale(0.7619); }   /* 64 / 84: the framed cart picture in the phone's box */
       .contact { top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; max-height: none; padding: 76px 5vw calc(28px + env(safe-area-inset-bottom)); box-shadow: none; transform: none; }
       .contact-close { top: 18px; right: calc(5vw - 8px); }   /* where the cart's X sits on a phone */
+      .faq { padding: 64px 5vw 80px; }
+      .faq-close { top: 10px; right: calc(5vw - 10px); }
+      .faq-list { grid-template-columns: 1fr; gap: 36px; }   /* the FAQ on a phone: one column (2026-12-20, his spec) */
     }
   </style>
 </head>
@@ -762,6 +799,9 @@
     </nav>
   </div>
   <div class="bar-end">
+    <button class="bar-faq" type="button" aria-label="FAQ" aria-controls="faq">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+    </button>
     <button class="bar-contact" type="button" aria-label="Contact" aria-controls="contact">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>
     </button>
@@ -1356,6 +1396,59 @@
   </div>
 </section>
 
+<!-- FAQ screen (2026-12-20, his "push the faq" to the spec, then "build and push" to the words; see .faq in the
+     style rules). The second answer lost "and checkout shows the same total as your cart" before the build (Stripe
+     may show a US buyer US dollars, his setting unseen). -->
+<section id="faq" class="faq" aria-label="FAQ" hidden>
+  <button class="faq-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="faq-list">
+    <div class="faq-item">
+      <h2 class="faq-q">Where do you ship?</h2>
+      <p class="faq-a">Shipping is included in every price, to Canada and the US.</p>
+    </div>
+    <div class="faq-item">
+      <h2 class="faq-q">What currency are the prices in?</h2>
+      <p class="faq-a">Canadian dollars. You pay by card through Stripe.</p>
+    </div>
+    <div class="faq-item">
+      <h2 class="faq-q">Who makes the prints?</h2>
+      <p class="faq-a">Each print is made to order by a fine art lab and shipped straight to your door.</p>
+    </div>
+    <div class="faq-item">
+      <h2 class="faq-q">What does the size mean?</h2>
+      <p class="faq-a">The size is the paper, and the picture fills most of it with a white edge all round.</p>
+    </div>
+    <div class="faq-item">
+      <h2 class="faq-q">Which papers can I choose?</h2>
+      <p class="faq-a">Hahnemühle Photo Rag, a 308 gsm cotton paper with a quiet matte face. Lustre photo paper, 170 gsm, with a soft sheen. Cold press watercolour paper, 315 gsm, with a textured surface.</p>
+    </div>
+    <div class="faq-item">
+      <h2 class="faq-q">How do the frames look?</h2>
+      <p class="faq-a">A classic wood frame with acrylic glazing, 20 mm wide and 22 mm deep. The print sits inside with its white edge around the picture and comes ready to hang.</p>
+    </div>
+    <div class="faq-item">
+      <h2 class="faq-q">How do unframed prints arrive?</h2>
+      <p class="faq-a">Rolled, as a loose sheet with white paper around the picture, ready for your own frame.</p>
+    </div>
+    <div class="faq-item">
+      <h2 class="faq-q">Can I get a postcard?</h2>
+      <p class="faq-a">Every picture comes as a 6” x 4” postcard on Mohawk Superfine matte card, 324 gsm, for $14 CAD.</p>
+    </div>
+    <div class="faq-item">
+      <h2 class="faq-q">What if my print arrives damaged or wrong?</h2>
+      <p class="faq-a">Write to me within 14 days of receiving it, with photos of the print and its packaging, and I’ll refund you.</p>
+    </div>
+    <div class="faq-item">
+      <h2 class="faq-q">What if I change my mind?</h2>
+      <p class="faq-a">Write to me within 7 days of receiving your print. Once every part of it is back with me, I’ll refund you.</p>
+    </div>
+    <div class="faq-item">
+      <h2 class="faq-q">How do I reach you?</h2>
+      <p class="faq-a">Use the envelope at the top of the page to send me a message.</p>
+    </div>
+  </div>
+</section>
+
 <!-- Cart panel -->
 <div class="veil"></div>
 <aside id="cart" class="cart" aria-hidden="true">
@@ -1399,6 +1492,7 @@
   (function () {
     var shop = document.getElementById('shop');
     var product = document.getElementById('product');
+    var faq = document.getElementById('faq');   // the FAQ's screen (2026-12-20)
     // The sections in a new order on every visit (2026-12-18, Piet's words: "I want to add a randomizer, so everytime you
     // come to the site, it randomizes what sections are where, and so you'll see a different selection first", then his
     // "Yes." to: a new random order each time the shop opens, so a different section shows first; the cards inside each
@@ -1845,7 +1939,7 @@
 
     function showProduct(card) {
       var opening = product.hidden;   // opened from the cards (not a step from one picture to the next)
-      if (opening) gridScroll = window.scrollY;
+      if (opening && !shop.hidden) gridScroll = window.scrollY;   // from the cards only: back from the FAQ, their spot stays as kept (2026-12-20)
       current = card;
       jumpTo = null;
       product.classList.toggle('tall', isTall(card));   // a tall picture's grey box stands upright (see the style rule); set here, before showFrame reads the box
@@ -1883,6 +1977,7 @@
       showFrame();
       pInfo.classList.toggle('bare', !d.title && !pPrice.textContent);
       shop.hidden = true;
+      faq.hidden = true;
       product.hidden = false;
       showFrame();   // again now that the screen shows: the paper is placed from the picture area, which has no size while hidden
       if (opening) window.scrollTo(0, 0);   // stepping keeps the screen where it is (2026-12-14, Piet's yes)
@@ -1890,8 +1985,9 @@
     // A set name clicked in the list under the bar jumps to that set. Coming back from a product returns to the same spot.
     var jumpTo = null;
     function showShop(setId) {
-      var wasProduct = !product.hidden;
+      var wasProduct = !product.hidden || !faq.hidden;   // back from a picture or the FAQ (2026-12-20): the cards' spot
       product.hidden = true;
+      faq.hidden = true;
       shop.hidden = false;
       current = null;
       viaCard = false;   // the cards show: no picture is open by a card's press any more (see "Back to the cards" below)
@@ -1904,13 +2000,15 @@
     function route() {
       var name = '';
       try { name = decodeURIComponent(location.hash.slice(1)); } catch (err) {}
+      if (name !== 'faq') viaFaqMark = false;
       if (cards[name]) showProduct(cards[name]);
+      else if (name === 'faq') showFaq();   // the FAQ's screen (2026-12-20)
       else showShop(name);
     }
     // The browser no longer puts the height back by itself (see the end of this script), so a jump from the cards to a set
     // or to the top keeps the spot it leaves with its address, and Back comes back to it as before (2026-12-18).
     function keepSpot() {
-      if (!product.hidden) return;
+      if (shop.hidden) return;   // a picture or the FAQ shows: no cards' spot to keep (2026-12-20; was !product.hidden)
       try { history.replaceState({ y: window.scrollY }, ''); } catch (err) {}
     }
     window.addEventListener('popstate', function () {
@@ -1989,6 +2087,38 @@
       e.preventDefault();
       if (k === 'Escape') backToCards();
       else step(k === 'ArrowRight' ? 1 : -1);
+    }, true);
+
+    // FAQ (2026-12-20, his "push the faq" to the spec, then "build and push"; see .faq in the style rules): the question
+    // mark opens its own screen under the bar, at #faq, in place of the cards or the picture that showed. The X, Esc or
+    // the browser's Back lead back there, the cards at the place they were left. Reached any other way (its address, a
+    // reload), the X and Esc lead to the cards. With the cart, the set list or the contact panel open, Esc shuts that.
+    var faqMark = document.querySelector('.bar-faq'), viaFaqMark = false;
+    function showFaq() {
+      if (!faq.hidden) return;
+      if (!shop.hidden) gridScroll = window.scrollY;   // opened from the cards: keep their spot
+      shop.hidden = true;
+      product.hidden = true;
+      faq.hidden = false;
+      window.scrollTo(0, 0);
+    }
+    function closeFaq() {
+      if (faq.hidden) return;
+      if (viaFaqMark) { viaFaqMark = false; history.back(); return; }
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (err) { location.replace('#'); return; }
+      route();
+    }
+    faqMark.addEventListener('click', function () {
+      if (!faq.hidden) return;
+      viaFaqMark = true;
+      location.hash = 'faq';
+    });
+    faq.querySelector('.faq-close').addEventListener('click', closeFaq);
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || e.defaultPrevented || faq.hidden) return;
+      if (panel.classList.contains('on') || setsMenu.classList.contains('open') || contactBox.classList.contains('on')) return;
+      e.preventDefault();
+      closeFaq();
     }, true);
 
     // The magnifying glass (2026-12-18, Piet's "yes"; see .glass in the style rules). The spot under the pointer is read
@@ -2273,7 +2403,7 @@
     history.scrollRestoration = 'manual';
     var arrived = '';
     try { arrived = decodeURIComponent(location.hash.slice(1)); } catch (err) {}
-    if (!cards[arrived]) { try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {} }
+    if (!cards[arrived] && arrived !== 'faq') { try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {} }   // the FAQ's address stays, as a picture's (2026-12-20)
     window.scrollTo(0, 0);
     route();
   })();
