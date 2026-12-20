@@ -699,10 +699,13 @@
     .contact-thanks { margin: 0; font-family: 'Urbanist', sans-serif; font-weight: 500; font-size: 1.25rem; line-height: 1.3; }
 
     /* FAQ (2026-12-20, his "push the faq" to the spec, then "build and push"): its own screen under the bar, as a
-       picture's screen (the cards step aside); the questions as large headings in the letters of a picture's name
-       (.product-title), each answer justified under it in the grey of his Vancouver words (.product-text), four columns
-       across the width, the X in the top right corner above them. Phones: one column that scrolls. */
-    .faq { position: relative; padding: 72px 4vw 120px; }
+       picture's screen (the cards step aside), the X in the top right corner. Rows that open (2026-12-20, his words
+       "let's make the FAQ less boxes. Rwos with click to open", "rows with the question, then click to expand below",
+       then "yes"; was four columns): each question its own full-width row in the letters of a picture's name
+       (.product-title), a thin line under it (the bar's), a small arrow before it (the page's thin line; right when shut,
+       down when open). A press on the question opens its answer under it, justified, in the grey of his Vancouver words
+       (.product-text); a second press shuts it. Every row starts shut. Phones: the same rows. */
+    .faq { position: relative; padding: 72px 4vw 120px; --faq-size: clamp(26px, 2.6vw, 40px); }
     .faq-close {
       position: absolute;
       top: 16px;
@@ -718,17 +721,27 @@
       cursor: pointer;
     }
     .faq-close svg { width: 24px; height: 24px; }
-    .faq-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 52px 2vw; }
+    .faq-item { border-bottom: 1px solid #e7e7e4; }
+    .faq-item summary {
+      position: relative;
+      display: block;
+      padding: 24px 0 24px 40px;
+      list-style: none;
+      cursor: pointer;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-arrow { position: absolute; top: 24px; left: 0; width: 24px; height: calc(var(--faq-size) * 1.12); transition: transform 0.2s ease; }   /* as high as the question's first line: the arrow sits at its middle */
+    .faq-item[open] .faq-arrow { transform: rotate(90deg); }
     .faq-q {
       margin: 0;
       font-family: 'Urbanist', sans-serif;
       font-weight: 500;
-      font-size: clamp(26px, 2.6vw, 40px);
+      font-size: var(--faq-size);
       line-height: 1.12;
       letter-spacing: 0.04em;
       text-wrap: balance;
     }
-    .faq-a { margin: 16px 0 0; font-size: 1rem; color: #555; text-align: justify; text-align-last: left; text-wrap: pretty; }
+    .faq-a { margin: 0; padding: 0 0 28px 40px; font-size: 1rem; color: #555; text-align: justify; text-align-last: left; text-wrap: pretty; }
 
     /* phones (2026-12-12): cards 2 across; picture above the choices; sizes 3 a row; tighter paper names; cart full width
        and the screen's real height. 2026-12-13: bar on one line (name, menu mark, cart), set names in the list under the mark */
@@ -775,7 +788,6 @@
       .contact-close { top: 18px; right: calc(5vw - 8px); }   /* where the cart's X sits on a phone */
       .faq { padding: 64px 5vw 80px; }
       .faq-close { top: 10px; right: calc(5vw - 10px); }
-      .faq-list { grid-template-columns: 1fr; gap: 36px; }   /* the FAQ on a phone: one column (2026-12-20, his spec) */
     }
   </style>
 </head>
@@ -1398,54 +1410,55 @@
 
 <!-- FAQ screen (2026-12-20, his "push the faq" to the spec, then "build and push" to the words; see .faq in the
      style rules). The second answer lost "and checkout shows the same total as your cart" before the build (Stripe
-     may show a US buyer US dollars, his setting unseen). -->
+     may show a US buyer US dollars, his setting unseen). Rows that open, each a details element (2026-12-20, his yes).
+     Answer 9 ends "make it right" (2026-12-20, his words "change this to: MAKE IT RIGHT, not refund you"). -->
 <section id="faq" class="faq" aria-label="FAQ" hidden>
   <button class="faq-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="faq-list">
-    <div class="faq-item">
-      <h2 class="faq-q">Where do you ship?</h2>
+    <details class="faq-item">
+      <summary><svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><h2 class="faq-q">Where do you ship?</h2></summary>
       <p class="faq-a">Shipping is included in every price, to Canada and the US.</p>
-    </div>
-    <div class="faq-item">
-      <h2 class="faq-q">What currency are the prices in?</h2>
+    </details>
+    <details class="faq-item">
+      <summary><svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><h2 class="faq-q">What currency are the prices in?</h2></summary>
       <p class="faq-a">Canadian dollars. You pay by card through Stripe.</p>
-    </div>
-    <div class="faq-item">
-      <h2 class="faq-q">Who makes the prints?</h2>
+    </details>
+    <details class="faq-item">
+      <summary><svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><h2 class="faq-q">Who makes the prints?</h2></summary>
       <p class="faq-a">Each print is made to order by a fine art lab and shipped straight to your door.</p>
-    </div>
-    <div class="faq-item">
-      <h2 class="faq-q">What does the size mean?</h2>
+    </details>
+    <details class="faq-item">
+      <summary><svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><h2 class="faq-q">What does the size mean?</h2></summary>
       <p class="faq-a">The size is the paper, and the picture fills most of it with a white edge all round.</p>
-    </div>
-    <div class="faq-item">
-      <h2 class="faq-q">Which papers can I choose?</h2>
+    </details>
+    <details class="faq-item">
+      <summary><svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><h2 class="faq-q">Which papers can I choose?</h2></summary>
       <p class="faq-a">Hahnemühle Photo Rag, a 308 gsm cotton paper with a quiet matte face. Lustre photo paper, 170 gsm, with a soft sheen. Cold press watercolour paper, 315 gsm, with a textured surface.</p>
-    </div>
-    <div class="faq-item">
-      <h2 class="faq-q">How do the frames look?</h2>
+    </details>
+    <details class="faq-item">
+      <summary><svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><h2 class="faq-q">How do the frames look?</h2></summary>
       <p class="faq-a">A classic wood frame with acrylic glazing, 20 mm wide and 22 mm deep. The print sits inside with its white edge around the picture and comes ready to hang.</p>
-    </div>
-    <div class="faq-item">
-      <h2 class="faq-q">How do unframed prints arrive?</h2>
+    </details>
+    <details class="faq-item">
+      <summary><svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><h2 class="faq-q">How do unframed prints arrive?</h2></summary>
       <p class="faq-a">Rolled, as a loose sheet with white paper around the picture, ready for your own frame.</p>
-    </div>
-    <div class="faq-item">
-      <h2 class="faq-q">Can I get a postcard?</h2>
+    </details>
+    <details class="faq-item">
+      <summary><svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><h2 class="faq-q">Can I get a postcard?</h2></summary>
       <p class="faq-a">Every picture comes as a 6” x 4” postcard on Mohawk Superfine matte card, 324 gsm, for $14 CAD.</p>
-    </div>
-    <div class="faq-item">
-      <h2 class="faq-q">What if my print arrives damaged or wrong?</h2>
-      <p class="faq-a">Write to me within 14 days of receiving it, with photos of the print and its packaging, and I’ll refund you.</p>
-    </div>
-    <div class="faq-item">
-      <h2 class="faq-q">What if I change my mind?</h2>
+    </details>
+    <details class="faq-item">
+      <summary><svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><h2 class="faq-q">What if my print arrives damaged or wrong?</h2></summary>
+      <p class="faq-a">Write to me within 14 days of receiving it, with photos of the print and its packaging, and I’ll make it right.</p>
+    </details>
+    <details class="faq-item">
+      <summary><svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><h2 class="faq-q">What if I change my mind?</h2></summary>
       <p class="faq-a">Write to me within 7 days of receiving your print. Once every part of it is back with me, I’ll refund you.</p>
-    </div>
-    <div class="faq-item">
-      <h2 class="faq-q">How do I reach you?</h2>
+    </details>
+    <details class="faq-item">
+      <summary><svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><h2 class="faq-q">How do I reach you?</h2></summary>
       <p class="faq-a">Use the envelope at the top of the page to send me a message.</p>
-    </div>
+    </details>
   </div>
 </section>
 
@@ -2097,6 +2110,7 @@
     function showFaq() {
       if (!faq.hidden) return;
       if (!shop.hidden) gridScroll = window.scrollY;   // opened from the cards: keep their spot
+      faq.querySelectorAll('details[open]').forEach(function (d) { d.open = false; });   // every row starts shut (2026-12-20, his yes)
       shop.hidden = true;
       product.hidden = true;
       faq.hidden = false;
