@@ -7,6 +7,7 @@
        Daft the lines", then "Yes, but no "of" toronto or vancouver". noindex gone on the same ask. The share picture
        (og:image) waits for his pick. -->
   <title>Fine Art Photography Prints by Piet Suess</title>
+  <link rel="icon" href="images/PS_Icon.png" type="image/png">
   <meta name="description" content="Night Colours Toronto and Vancouver, Mandela in his home, K’naan at the World Cup, Morocco and Nepal. Fine art prints, framed or unframed, shipping included.">
   <link rel="canonical" href="https://shop.pietsuess.com/">
   <meta property="og:type" content="website">
@@ -521,6 +522,33 @@
     .add { margin-top: 14px; }
     .add:hover, .checkout:hover { background: #333; }
     .checkout:disabled { background: #c9c9c5; cursor: default; }
+    /* Postcard bundles (2026-12-20, his "yes" to the spec; then "It should go under the add to cart, not under the back
+       image" and "yes"; see .product-bundle in the page): in the buying column, under Add to cart and the postcard's line.
+       The sizes, the count line and their Add to cart stay under the bar while the cards go by; the button grey until
+       the count is a bundle size. The cards 4 across, each centred in a square in its own shape, with a smaller shadow
+       than the picture's; a picked card shows a thin tick in a black circle in its top right corner. While it shows,
+       the buying column on a wider screen runs down past the card's back into an empty row of its own, so its length
+       never pushes the card's back away from the front (the rows of the picture and the back keep their own heights).
+       Phones: as built first, after the buying options and before his Vancouver words, the cards 3 or more across. */
+    .product-bundle { margin-top: 20px; }
+    .bundle-head { position: sticky; top: 56px; z-index: 2; padding: 16px 0; background: #fff; }
+    .bundle-sizes, .bundle-say { margin: 0; font-size: 1rem; }
+    .bundle-sizes { color: #555; }
+    .bundle-say { margin-top: 6px; color: #111; font-weight: 500; }
+    .bundle-add:disabled, .bundle-add:disabled:hover { background: #c9c9c5; cursor: default; }
+    @media (min-width: 701px) {
+      .product.bundling .product-info { grid-column: 2; grid-row: 2 / span 4; }
+      .product.tall.bundling { grid-template-rows: auto auto; }
+      .product.tall.bundling .product-info { grid-row: 2 / span 4; }
+    }
+    .bundle-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 10px; margin-top: 16px; }
+    .bundle-card { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 1; padding: 0; background: none; border: 0; cursor: pointer; }
+    .bundle-pic { position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; }
+    .bundle-pic.tall { width: auto; height: 100%; }
+    .bundle-pic img { display: block; width: 100%; height: 100%; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.2)); }
+    .bundle-tick { position: absolute; top: 6px; right: 6px; display: none; width: 24px; height: 24px; border-radius: 50%; background: #111; color: #fff; }
+    .bundle-card[aria-pressed="true"] .bundle-tick { display: block; }
+    .bundle-tick svg { display: block; width: 24px; height: 24px; }
 
     /* cart panel, slides in from the right */
     .veil {
@@ -775,6 +803,9 @@
          "I don't like the back being after the purchase options", then "Yes"); his Vancouver words stay after them. */
       .product-info { order: 1; }
       .product-text { order: 2; }
+      .product-bundle { margin-top: 24px; }   /* postcard bundles: as first built on phones (the grid's 24px gap above it) */
+      .bundle-head { top: 64px; }
+      .bundle-cards { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 20px 1.6vw; }
       .choices.sizes { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); }
       .choices.papers button { letter-spacing: 0.04em; }
       .cart { width: 100vw; height: 100vh; height: 100dvh; }
@@ -1363,6 +1394,20 @@
     <img class="frame-corner" alt="" hidden>
     <button class="add" type="button">Add to cart</button>
     <div class="product-about"></div>
+    <!-- Postcard bundles (2026-12-20, his "yes" to the spec; then his words "It should go under the add to cart, not
+         under the back image", and "yes" to: the buying column, under Add to cart and the postcard's line, cards 4
+         across): shown while Postcard is picked. The four sizes, a line that counts the cards and names the next size,
+         its own Add to cart (it works at 3, 5, 10 or 20 cards), then every other postcard's front, small. The card on
+         screen counts as the first; a press adds a card (a tick in its corner), a second press takes it out. The script
+         fills it (see showBundle). -->
+    <div class="product-bundle" hidden>
+      <div class="bundle-head">
+        <p class="bundle-sizes"></p>
+        <p class="bundle-say"></p>
+        <button class="add bundle-add" type="button" disabled>Add to cart</button>
+      </div>
+      <div class="bundle-cards"></div>
+    </div>
   </div>
   <div class="product-back" hidden><p class="product-back-word">BACK</p><img alt="" decoding="async"></div>
   <!-- His words for NIGHT COLOURS VANCOUVER (2026-12-14, "add this below the image, not the choice descriptions for
@@ -1445,7 +1490,7 @@
     </details>
     <details class="faq-item">
       <summary><svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><h2 class="faq-q">Can I get a postcard?</h2></summary>
-      <p class="faq-a">Every picture comes as a 6” x 4” postcard on Mohawk Superfine matte card, 324 gsm, for $14 CAD.</p>
+      <p class="faq-a">Every picture comes as a 6” x 4” postcard on Mohawk Superfine matte card, 324 gsm, for $14 CAD. Make a bundle under any postcard: 3 for $22 CAD, 5 for $29 CAD, 10 for $49 CAD or 20 for $86 CAD.</p>
     </details>
     <details class="faq-item">
       <summary><svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><h2 class="faq-q">What if my print arrives damaged or wrong?</h2></summary>
@@ -1567,6 +1612,77 @@
     }
     pBackImg.addEventListener('load', placeBackWord);
     new ResizeObserver(placeBackWord).observe(pBackImg);   // shown, hidden, or the window's size changed
+    // Postcard bundles (2026-12-20, his "yes" to the spec; see .product-bundle): shown with the card's back while Postcard
+    // is picked. The card on screen counts as the first; the buyer picks the rest from every other postcard's front, in
+    // the page's order. Its Add to cart works when the count is a size in BUNDLES (3, 5, 10, 20); never past the largest.
+    var pBundle = product.querySelector('.product-bundle');
+    var bundleSizes = pBundle.querySelector('.bundle-sizes');
+    var bundleSay = pBundle.querySelector('.bundle-say');
+    var bundleAdd = pBundle.querySelector('.bundle-add');
+    var bundleGrid = pBundle.querySelector('.bundle-cards');
+    var bundlePicked = [];   // the picked cards' items, in the order pressed (the card on screen not among them)
+    function printOf(card) { var im = card.querySelector('img'); return im ? im.dataset.print || im.getAttribute('src') : ''; }   // the print's web copy (see .card-pic img)
+    function hasPostcard(card) { return !card.hasAttribute('data-book') && /_(EVEN|WEB)\.jpg$/.test(printOf(card)); }   // showFrame's test
+    function buildBundleGrid() {   // once, at the first postcard shown (after the sections took their order)
+      bundleSizes.textContent = Object.keys(BUNDLES).map(function (n) { return n + ' for $' + BUNDLES[n].toFixed(2) + CUR; }).join(' · ');
+      var tick = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+      document.querySelectorAll('.card').forEach(function (c) {
+        if (!hasPostcard(c)) return;
+        var b = el('button', 'bundle-card'), pic = el('span', 'bundle-pic'), im = el('img'), mark = el('span', 'bundle-tick');
+        b.type = 'button';
+        b.setAttribute('aria-pressed', 'false');
+        b.setAttribute('aria-label', c.dataset.title || c.querySelector('img').alt);
+        b.setAttribute('data-item', c.getAttribute('data-item'));
+        im.alt = '';
+        im.loading = 'lazy';
+        im.decoding = 'async';
+        im.addEventListener('load', function () {   // the card's own shape, wide or upright
+          if (!im.naturalWidth || !im.naturalHeight) return;
+          pic.style.aspectRatio = im.naturalWidth + ' / ' + im.naturalHeight;
+          pic.classList.toggle('tall', im.naturalHeight > im.naturalWidth);
+        });
+        im.src = printOf(c).replace(/_(EVEN|WEB)\.jpg$/, '_POSTCARD_FRONT.jpg');
+        mark.innerHTML = tick;
+        pic.appendChild(im);
+        pic.appendChild(mark);
+        b.appendChild(pic);
+        bundleGrid.appendChild(b);
+      });
+    }
+    function showBundle(on) {
+      if (on && !bundleGrid.firstChild) buildBundleGrid();
+      pBundle.hidden = !on;
+      product.classList.toggle('bundling', on);   // the buying column's rows on a wider screen (see .product.bundling)
+      if (!on) return;
+      var own = current.getAttribute('data-item');
+      [].forEach.call(bundleGrid.children, function (b) { b.hidden = b.getAttribute('data-item') === own; });   // the card on screen is the first already
+      sayBundle();
+    }
+    function resetBundle() {
+      bundlePicked = [];
+      [].forEach.call(bundleGrid.children, function (b) { b.setAttribute('aria-pressed', 'false'); });
+    }
+    // The count line: "3 cards, $22.00 CAD. Add 2 more and save: 5 for $29.00 CAD." at a size, "4 cards. Add 1 more: 5 for
+    // $29.00 CAD." between sizes (the spec's two drafts, with CAD as every price); the largest size alone at 20.
+    function sayBundle() {
+      var n = 1 + bundlePicked.length, at = BUNDLES[n];
+      var next = Object.keys(BUNDLES).map(Number).filter(function (k) { return k > n; })[0];
+      var s = n + (n === 1 ? ' card' : ' cards') + (at ? ', $' + at.toFixed(2) + CUR + '.' : '.');
+      if (next) s += ' Add ' + (next - n) + ' more' + (at ? ' and save' : '') + ': ' + next + ' for $' + BUNDLES[next].toFixed(2) + CUR + '.';
+      bundleSay.textContent = s;
+      bundleAdd.disabled = !at;
+    }
+    bundleGrid.addEventListener('click', function (e) {   // a press adds the card, a second press takes it out
+      var b = e.target.closest('.bundle-card');
+      if (!b || !current) return;
+      var id = b.getAttribute('data-item'), at = bundlePicked.indexOf(id);
+      var most = Math.max.apply(null, Object.keys(BUNDLES).map(Number));
+      if (at >= 0) bundlePicked.splice(at, 1);
+      else if (1 + bundlePicked.length < most) bundlePicked.push(id);
+      else return;   // the largest size is full
+      b.setAttribute('aria-pressed', at >= 0 ? 'false' : 'true');
+      sayBundle();
+    });
     var ownPages = false;   // the item has its own pages under the picture (set by showProduct)
     var pPages = product.querySelectorAll('.product-pages');   // one block per item that has pages (data-for = its data-item)
     var pSetName = product.querySelector('.product-set .set-title');
@@ -1725,6 +1841,10 @@
     // not the books): one card, the same price for every picture. His price: "let's do x2 instead of x3", then
     // "oh yah ok 14". The worker must price it too (src/prices.js) before a push; node check.mjs shows where they differ.
     var POSTCARD = 14;
+    // Postcard bundles (2026-12-20, his "yes" to the spec: under each postcard, that card plus the cards the buyer picks,
+    // and a prompt to add more and save). Dollars by the number of cards, his prices. The worker has the same table
+    // (src/prices.js BUNDLES); node check.mjs compares the two.
+    var BUNDLES = { 3: 22, 5: 29, 10: 49, 20: 86 };
     // Every shown price ends in CAD (2026-12-20, his words "let's put CAD after all the prices", his "yes" to
     // "$121.00 CAD", the same font and size): here for the cards, the picture's screen and the cart lines; money() for
     // the cart total. No price = '' as before (no CAD alone). cents() keeps only the digits, so the sums are unchanged.
@@ -1735,6 +1855,18 @@
       if (!s) return card.dataset.price ? card.dataset.price + CUR : '';
       var i = sizesOf(card).indexOf(size), row = s.price[paper] && s.price[paper][form];
       return (i < 0 || !row || !row[i]) ? '' : '$' + row[i].toFixed(2) + CUR;
+    }
+    // A bundle line ({ item, form: 'Bundle', cards }) holds 3, 5, 10 or 20 different pictures that have a postcard, the
+    // first its own item; the worker asks the same (src/prices.js bundleCents). Its price comes from BUNDLES; any other
+    // line's from priceOf. The cart lines, the cart's two checks on arrival and the checkout total all use linePrice.
+    function okBundle(l) {
+      var c = l && l.cards, has = Object.prototype.hasOwnProperty;
+      if (!Array.isArray(c) || !has.call(BUNDLES, c.length) || c[0] !== l.item) return false;
+      return c.every(function (id, i) { return typeof id === 'string' && has.call(cards, id) && hasPostcard(cards[id]) && c.indexOf(id) === i; });
+    }
+    function linePrice(l) {
+      if (l.form === 'Bundle') return okBundle(l) ? '$' + BUNDLES[l.cards.length].toFixed(2) + CUR : '';
+      return priceOf(cards[l.item], l.size, l.paper, l.form);
     }
     // a sized card shows the price of its smallest size on the first paper, first form
     document.querySelectorAll('.card').forEach(function (c) {
@@ -1858,6 +1990,7 @@
       if (current && pImg.getAttribute('src') !== shown) pImg.src = shown;
       if (postcard) pBackImg.src = cardSrc.replace(/_(EVEN|WEB)\.jpg$/, '_POSTCARD_BACK.jpg');
       pBack.hidden = !postcard;
+      showBundle(postcard);   // the bundle under the card's back (see .product-bundle)
       product.classList.toggle('with-pages', ownPages || postcard);
       var framed = form === 'Framed', sheet = form === 'Unframed';
       var on = false;
@@ -1951,6 +2084,7 @@
     }
 
     function showProduct(card) {
+      resetBundle();   // each picture starts its bundle with its own card alone
       var opening = product.hidden;   // opened from the cards (not a step from one picture to the next)
       if (opening && !shop.hidden) gridScroll = window.scrollY;   // from the cards only: back from the FAQ, their spot stays as kept (2026-12-20)
       current = card;
@@ -2211,6 +2345,7 @@
     if (!Array.isArray(cart)) cart = [];
     cart = cart.filter(function (l) {
       if (!l || !cards[l.item] || typeof l.form !== 'string') return false;
+      if (l.form === 'Bundle') return okBundle(l);   // a postcard bundle: its cards (see okBundle)
       var s = shapeOf(cards[l.item]);
       return l.form === 'Postcard' || !s || s.sizes.indexOf(l.size) >= 0;   // a sized picture needs one of its sizes; a postcard has none
     });
@@ -2222,7 +2357,7 @@
     // A line carries its paper. One saved before the paper row was here, or one the shop can no longer price, comes out.
     var paperNames = [].map.call(papers.querySelectorAll('button'), function (b) { return b.textContent; });
     cart = cart.filter(function (l) {
-      return (l.form === 'Postcard' || paperNames.indexOf(l.paper) >= 0) && !!priceOf(cards[l.item], l.size, l.paper, l.form);   // a postcard has no paper
+      return (l.form === 'Postcard' || l.form === 'Bundle' || paperNames.indexOf(l.paper) >= 0) && !!linePrice(l);   // a postcard and a bundle have no paper
     });
     // Back from a finished payment (the worker's return address ends in ?paid=1): the cart is done.
     if (/[?&]paid=1/.test(location.search)) {
@@ -2250,20 +2385,25 @@
       list.textContent = '';
       cart.forEach(function (l, i) {
         var c = cards[l.item], d = c.dataset, small = c.querySelector('img');
-        var price = priceOf(c, l.size, l.paper, l.form);
+        var bundle = l.form === 'Bundle';   // a postcard bundle: its first card's front, "Postcard bundle", its number of cards
+        var price = linePrice(l);
         var li = el('li', 'line');
         var pic = el('span', 'line-pic');
         var im = el('img');
         // the cart's picture matches the picture's screen (2026-12-20, his yes): a postcard line shows the card's front
         // (as showFrame does), a framed line its print in the frame and colour picked (frameLine), any other line the print
         var printSrc = small.dataset.print || small.getAttribute('src');
-        im.src = l.form === 'Postcard' && !c.hasAttribute('data-book') && /_(EVEN|WEB)\.jpg$/.test(printSrc) ?
+        im.src = (l.form === 'Postcard' || bundle) && !c.hasAttribute('data-book') && /_(EVEN|WEB)\.jpg$/.test(printSrc) ?
           printSrc.replace(/_(EVEN|WEB)\.jpg$/, '_POSTCARD_FRONT.jpg') : printSrc;
         im.alt = small.alt;
         pic.appendChild(im);
         if (l.form === 'Framed' && l.size) frameLine(pic, im, c, l);
         var words = el('span', 'line-words');
-        if (d.title) words.appendChild(el('span', 'line-title', d.title));
+        if (bundle) {
+          words.appendChild(el('span', 'line-title', 'Postcard bundle'));
+          words.appendChild(el('span', 'line-form', l.cards.length + ' cards'));
+        }
+        else if (d.title) words.appendChild(el('span', 'line-title', d.title));
         if (l.size) words.appendChild(el('span', 'line-form', l.size));
         // a framed line names its frame colour: "Framed, Black"
         if (l.paper) words.appendChild(el('span', 'line-form', l.paper + ', ' + (l.form === 'Framed' ? l.form + ', ' + l.colour : l.form)));   // the book has no paper
@@ -2382,6 +2522,18 @@
       draw();
       openCart();
     });
+    // A postcard bundle (2026-12-20): one cart line, the card on screen first, then the picked cards in the order pressed
+    bundleAdd.addEventListener('click', function () {
+      if (!current) return;
+      var own = current.getAttribute('data-item');
+      var line = { item: own, form: 'Bundle', cards: [own].concat(bundlePicked) };
+      if (!okBundle(line)) return;
+      cart.push(line);
+      resetBundle();
+      sayBundle();
+      draw();
+      openCart();
+    });
 
     // Checkout: the cart goes to the payment worker, which makes Stripe's payment page and sends the buyer there.
     // The worker works out every price from its own copy of RATE, SHAPES and the cards (pietsuess-shop-worker/src/prices.js):
@@ -2391,7 +2543,7 @@
     var PAY = 'https://pay.pietsuess.com/checkout';   // the worker in Piet's Cloudflare
     checkout.addEventListener('click', function () {
       if (!cart.length) return;
-      var total = cart.reduce(function (t, l) { return t + cents(priceOf(cards[l.item], l.size, l.paper, l.form)); }, 0);
+      var total = cart.reduce(function (t, l) { return t + cents(linePrice(l)); }, 0);
       var f = el('form');
       f.method = 'post';
       f.action = PAY;
