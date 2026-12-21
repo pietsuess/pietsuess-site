@@ -159,13 +159,19 @@
        2026-12-20 later (his "make the line end at old... and the arrow should be on the text line, not on the title",
        then "yes" to the spec): the arrow sits at the start of the paragraph's first line, the same spot at the left;
        folded, the paragraph ends at "I had an old…" on every screen (.shop-intro-more hidden, .shop-intro-dots shown);
-       a press on those words or the arrow (.shop-intro-lead) opens and folds it, the title still does too. */
+       a press on those words or the arrow (.shop-intro-lead) opens and folds it, the title still does too.
+       2026-12-20 later still (his "what's with this offset why is the text not centered", then "Put the rrow after the
+       ... and it becomes an up arrow after the last line when open" + "Yes" to the spec): title and paragraph from the
+       page's own left edge, in line with the set names and the cards (no 40px for the arrow); folded, a down arrow right
+       after "old…" (in .shop-intro-dots, so it goes with them); open, an up arrow right after "the US." (in
+       .shop-intro-more), a press on it folds the paragraph; each arrow kept on the line of the word before it
+       (.shop-intro-end); the rest as before. */
     .shop-intro { padding-top: 72px; }
     .set-title.shop-title { margin-bottom: 12px; }   /* the folded line 12px under the title, phones too (2026-12-20, his "bring the subt title paragraph expand line up closer to the title" + "yes"; was 36px, phones 24px) */
-    .shop-title button { position: relative; display: block; width: 100%; margin: 0; padding: 0 0 0 40px; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
-    .shop-intro-arrow { position: absolute; top: 0; left: 0; width: 24px; height: 1.5em; transition: transform 0.2s ease; }   /* as high as the paragraph's line: the arrow sits at its middle */
-    .shop-intro.open .shop-intro-arrow { transform: rotate(90deg); }
-    .shop-intro-text { position: relative; margin: 0; padding-left: 40px; font-size: 1rem; color: #555; text-align: justify; text-align-last: left; text-wrap: pretty; }
+    .shop-title button { position: relative; display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+    .shop-intro-end { white-space: nowrap; }
+    .shop-intro-arrow { display: inline-block; width: 24px; height: 24px; margin: -6px 0; vertical-align: middle; cursor: pointer; }   /* the line keeps its height */
+    .shop-intro-text { margin: 0; font-size: 1rem; color: #555; text-align: justify; text-align-last: left; text-wrap: pretty; }
     .shop-intro-lead { cursor: pointer; }
     .shop-intro:not(.open) .shop-intro-more, .shop-intro.open .shop-intro-dots { display: none; }
     .set-title {
@@ -954,7 +960,7 @@
          since 2026-12-20 (his "yes, but give it the first line visible with a ..."); the title = the tab's words (his yes). -->
     <div class="shop-intro">
       <h1 class="set-title shop-title"><button type="button" aria-expanded="false" aria-controls="shop-intro-text">FINE ART PHOTOGRAPHY PRINTS</button></h1>
-      <p class="shop-intro-text" id="shop-intro-text"><span class="shop-intro-lead"><svg class="shop-intro-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>I am inspired by light and in awe of it. When I began taking photos as a teen, I had an old<span class="shop-intro-dots">…</span></span><span class="shop-intro-more"> Rolleiflex 35mm camera with a broken light meter. This was a blessing, I learned to see the light and know the exposure. Later I spent hours in the lab refining and obsessing over the prints, fine tuning my tools for dodging and burning. That same care goes into every print here, in rich colour, sized for a living room, a bedroom or an office wall. Each one is made to order by a fine art lab, framed prints come ready to hang, and shipping is included to Canada and the US.</span></p>
+      <p class="shop-intro-text" id="shop-intro-text"><span class="shop-intro-lead">I am inspired by light and in awe of it. When I began taking photos as a teen, I had an <span class="shop-intro-end">old<span class="shop-intro-dots">…<svg class="shop-intro-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></span><span class="shop-intro-more"> Rolleiflex 35mm camera with a broken light meter. This was a blessing, I learned to see the light and know the exposure. Later I spent hours in the lab refining and obsessing over the prints, fine tuning my tools for dodging and burning. That same care goes into every print here, in rich colour, sized for a living room, a bedroom or an office wall. Each one is made to order by a fine art lab, framed prints come ready to hang, and shipping is included to Canada and the <span class="shop-intro-end">US.<svg class="shop-intro-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span></span></p>
     </div>
 
     <!-- One set in two parts (2026-12-14, his words: "Night Colours should be one Section with it broken into two,
@@ -1640,10 +1646,12 @@
     })();
     // The page title opens his opening paragraph and folds it back to its first line (2026-12-20, his "yes, but give it
     // the first line visible with a ..."). Since his later "yes" the words up to "old…" and their arrow do the same
-    // (.shop-intro-lead); a drag to select those words does not fold the paragraph.
+    // (.shop-intro-lead); a drag to select those words does not fold the paragraph. Since his "Yes" later that day the
+    // folded line's arrow sits after "old…" (inside the lead, so it opens it as before) and the open paragraph ends in an
+    // up arrow after "the US." that folds it.
     (function () {
       var intro = document.querySelector('.shop-intro'), btn = intro && intro.querySelector('.shop-title button'),
-          lead = intro && intro.querySelector('.shop-intro-lead');
+          lead = intro && intro.querySelector('.shop-intro-lead'), upArrow = intro && intro.querySelector('.shop-intro-more .shop-intro-arrow');
       if (!btn) return;
       function flip() {
         var open = intro.classList.toggle('open');
@@ -1651,6 +1659,7 @@
       }
       btn.addEventListener('click', flip);
       if (lead) lead.addEventListener('click', function () { if (!String(window.getSelection() || '')) flip(); });
+      if (upArrow) upArrow.addEventListener('click', flip);
     })();
     var cards = {}, sets = {};
     document.querySelectorAll('.card').forEach(function (c) { cards[c.getAttribute('data-item')] = c; });
@@ -2311,20 +2320,11 @@
       setSite(false);
     });
     siteMenu.querySelectorAll('.bar-site a').forEach(function (a) { a.addEventListener('click', function () { setSite(false); }); });
-    // The name leads to the shop's main page again, the cards from the top (2026-12-20, his "just have it go back to the
-    // main page" + "yes"; as before the list, when its href was "#" and keepSpot + gridScroll 0 ran on its press): a new
-    // step in the history, so Back comes to the picture it left, or to the cards' spot keepSpot kept.
-    var homeName = document.querySelector('.bar-name');
-    homeName.setAttribute('href', HOME);   // the test copy: its own address
-    homeName.addEventListener('click', function (e) {
-      if (e.button || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;   // those open it somewhere else
-      e.preventDefault();
-      keepSpot();
-      gridScroll = 0;
-      try { history.pushState(null, '', HOME); } catch (err) { location.assign(HOME); return; }
-      route();
-      window.scrollTo(0, 0);
-    });
+    // The name leads to the shop's main page again (2026-12-20, his "just have it go back to the main page" + "yes") and
+    // loads it fresh, as a reload does: the sections in a new order, the page at the top, from a picture too (2026-12-20,
+    // his "Pressing the name should randomize again so if I'm sitting at the top and then press the name it randomizes
+    // just like a shift reload" + "yes"). A plain link: the shuffle above runs on every load.
+    document.querySelector('.bar-name').setAttribute('href', HOME);   // the test copy: its own address
     // Set names: the list under the bar opens and shuts from the menu mark; a pick, a press anywhere else or Escape shuts it.
     var setsMenu = document.querySelector('.bar-menu'), menuMark = setsMenu.querySelector('.bar-mark');
     function setMenu(on) {
