@@ -1909,18 +1909,23 @@
     // price[paper][form][size]: null = the lab makes no frame for that paper and size (Framed is greyed out there).
     // Papers and frames quoted 2026-12-11 (frames: classic, no mount, acrylic). canvas: Canvas is off; its old prices, kept
     // for the four sizes from the smallest before 12” x 8” came in.
+    // 2026-12-21, his "let me keep $20 at the lowest price", then "Yes swap those in": the smallest unframed size of
+    // each shape (the first number of each Unframed row) sells at the lowest whole dollar that keeps at least $20 on an
+    // order to Canada or the US after the lab and Stripe: (20 + 0.30 + the lab's charge in CAD) / 0.963, rounded up; lab
+    // quotes of 2026-12-18 (8x12: the 2026-12-11 items with the 2026-12-18 shipping to Canada). A4 65 / 66 / 68, 8x10
+    // 62 / 64 / 68, 8x8 61 / 64 / 66, 8x12 65 / 66 / 68 (Lustre / Photo Rag / Watercolour); every other price as it was.
     var SHAPES = {
       '3x2': { sizes: ['12” x 8”', '18” x 12”', '24” x 16”', '30” x 20”', '36” x 24”'],
-               price: { 'Photo Rag':   { Unframed: [85, 109, 137, 173, 235], Framed: [335, 470, 546, 714, 796] },
-                        'Lustre':      { Unframed: [79, 97, 121, 151, 207], Framed: [311, 418, 514, 672, 759] },
-                        'Watercolour': { Unframed: [73, 109, 142, 179, 247], Framed: [324, 460, 519, 689, 779] } },
+               price: { 'Photo Rag':   { Unframed: [66, 109, 137, 173, 235], Framed: [335, 470, 546, 714, 796] },
+                        'Lustre':      { Unframed: [65, 97, 121, 151, 207], Framed: [311, 418, 514, 672, 759] },
+                        'Watercolour': { Unframed: [68, 109, 142, 179, 247], Framed: [324, 460, 519, 689, 779] } },
                canvas: [112, 145, 186, 260] },
       // upright sheets (2026-12-13, Piet's yes): the five 3x2 sizes turned upright, at the same prices. Keep every
       // number here equal to 3x2 (node check.mjs compares them).
       '2x3': { sizes: ['8” x 12”', '12” x 18”', '16” x 24”', '20” x 30”', '24” x 36”'],
-               price: { 'Photo Rag':   { Unframed: [85, 109, 137, 173, 235], Framed: [335, 470, 546, 714, 796] },
-                        'Lustre':      { Unframed: [79, 97, 121, 151, 207], Framed: [311, 418, 514, 672, 759] },
-                        'Watercolour': { Unframed: [73, 109, 142, 179, 247], Framed: [324, 460, 519, 689, 779] } },
+               price: { 'Photo Rag':   { Unframed: [66, 109, 137, 173, 235], Framed: [335, 470, 546, 714, 796] },
+                        'Lustre':      { Unframed: [65, 97, 121, 151, 207], Framed: [311, 418, 514, 672, 759] },
+                        'Watercolour': { Unframed: [68, 109, 142, 179, 247], Framed: [324, 460, 519, 689, 779] } },
                canvas: [112, 145, 186, 260] },
       // 2026-12-18, Piet's yes to the sizes, to the prices ("yes do it put them up") and to the change: even white. Each
       // picture sells on paper of its group's shape, the picture in the middle with the same white on all four sides (its
@@ -1935,33 +1940,33 @@
       // white border at the large size add the a1" and "yes, do it"; prices his pick: worked like the 32” x 24” (m = 2,
       // floors unframed $70, framed $230). Only on pictures with no max of their own (those with an A1 print file).
       '4x3': { sizes: ['11.7” x 8.3”', '16” x 12”', '20” x 16”', '24” x 18”', '28” x 20”', '32” x 24”', '33.1” x 23.4”'],
-               price: { 'Photo Rag':   { Unframed: [87, 99, 114, 132, 148, 187, 197], Framed: [358, 448, 551, 651, 652, 677, 700] },
-                        'Lustre':      { Unframed: [82, 87, 100, 103, 126, 133, 143], Framed: [329, 404, 475, 547, 611, 632, 643] },
-                        'Watercolour': { Unframed: [87, 103, 116, 136, 154, 199, 200], Framed: [352, 358, 523, 584, 629, 688, 698] } } },
+               price: { 'Photo Rag':   { Unframed: [66, 99, 114, 132, 148, 187, 197], Framed: [358, 448, 551, 651, 652, 677, 700] },
+                        'Lustre':      { Unframed: [65, 87, 100, 103, 126, 133, 143], Framed: [329, 404, 475, 547, 611, 632, 643] },
+                        'Watercolour': { Unframed: [68, 103, 116, 136, 154, 199, 200], Framed: [352, 358, 523, 584, 629, 688, 698] } } },
       // the same turned upright, at the same prices (node check.mjs compares them)
       '3x4': { sizes: ['8.3” x 11.7”', '12” x 16”', '16” x 20”', '18” x 24”', '20” x 28”', '24” x 32”', '23.4” x 33.1”'],
-               price: { 'Photo Rag':   { Unframed: [87, 99, 114, 132, 148, 187, 197], Framed: [358, 448, 551, 651, 652, 677, 700] },
-                        'Lustre':      { Unframed: [82, 87, 100, 103, 126, 133, 143], Framed: [329, 404, 475, 547, 611, 632, 643] },
-                        'Watercolour': { Unframed: [87, 103, 116, 136, 154, 199, 200], Framed: [352, 358, 523, 584, 629, 688, 698] } } },
+               price: { 'Photo Rag':   { Unframed: [66, 99, 114, 132, 148, 187, 197], Framed: [358, 448, 551, 651, 652, 677, 700] },
+                        'Lustre':      { Unframed: [65, 87, 100, 103, 126, 133, 143], Framed: [329, 404, 475, 547, 611, 632, 643] },
+                        'Watercolour': { Unframed: [68, 103, 116, 136, 154, 199, 200], Framed: [352, 358, 523, 584, 629, 688, 698] } } },
       // The 4:3 group (the 4:3 pictures and those near 4:3) on 11x14 and 4:5 paper; frames 28X35 and 40X50 cm.
       // 2026-12-18 evening, the same yes as the 3:2 group: 10” x 8” (framed: Watercolour 20X25 cm, Lustre and Photo Rag the
       // A4 frame) and 24” x 18” (3:4 paper, 45X60 cm) added; 30” x 24” framed on Lustre and Photo Rag now in the 60X80 cm
       // frame, the picture as on its loose 30” x 24”. m = 3, 3, 2.5, 2.5, 2; floors unframed $35, 35, 50, 50, 80.
       '5x4': { sizes: ['10” x 8”', '14” x 11”', '20” x 16”', '24” x 18”', '30” x 24”'],
-               price: { 'Photo Rag':   { Unframed: [86, 89, 114, 132, 194], Framed: [358, 427, 551, 651, 677] },
-                        'Lustre':      { Unframed: [79, 87, 100, 103, 173], Framed: [329, 375, 475, 547, 597] },
-                        'Watercolour': { Unframed: [87, 94, 116, 136, 210], Framed: [289, 386, 523, 584, 654] } } },
+               price: { 'Photo Rag':   { Unframed: [64, 89, 114, 132, 194], Framed: [358, 427, 551, 651, 677] },
+                        'Lustre':      { Unframed: [62, 87, 100, 103, 173], Framed: [329, 375, 475, 547, 597] },
+                        'Watercolour': { Unframed: [68, 94, 116, 136, 210], Framed: [289, 386, 523, 584, 654] } } },
       // the same turned upright, at the same prices
       '4x5': { sizes: ['8” x 10”', '11” x 14”', '16” x 20”', '18” x 24”', '24” x 30”'],
-               price: { 'Photo Rag':   { Unframed: [86, 89, 114, 132, 194], Framed: [358, 427, 551, 651, 677] },
-                        'Lustre':      { Unframed: [79, 87, 100, 103, 173], Framed: [329, 375, 475, 547, 597] },
-                        'Watercolour': { Unframed: [87, 94, 116, 136, 210], Framed: [289, 386, 523, 584, 654] } } },
+               price: { 'Photo Rag':   { Unframed: [64, 89, 114, 132, 194], Framed: [358, 427, 551, 651, 677] },
+                        'Lustre':      { Unframed: [62, 87, 100, 103, 173], Framed: [329, 375, 475, 547, 597] },
+                        'Watercolour': { Unframed: [68, 94, 116, 136, 210], Framed: [289, 386, 523, 584, 654] } } },
       // la-0453 alone (its picture is 1.68 long to short): the 3x2 sizes at the 3x2 prices, on 2:3 paper with even white.
       // 2026-12-20, his "Yep": 12” x 8” and 18” x 12” added (it had the three largest only).
       '3x2-large': { sizes: ['12” x 8”', '18” x 12”', '24” x 16”', '30” x 20”', '36” x 24”'],
-               price: { 'Photo Rag':   { Unframed: [85, 109, 137, 173, 235], Framed: [335, 470, 546, 714, 796] },
-                        'Lustre':      { Unframed: [79, 97, 121, 151, 207], Framed: [311, 418, 514, 672, 759] },
-                        'Watercolour': { Unframed: [73, 109, 142, 179, 247], Framed: [324, 460, 519, 689, 779] } } },
+               price: { 'Photo Rag':   { Unframed: [66, 109, 137, 173, 235], Framed: [335, 470, 546, 714, 796] },
+                        'Lustre':      { Unframed: [65, 97, 121, 151, 207], Framed: [311, 418, 514, 672, 759] },
+                        'Watercolour': { Unframed: [68, 109, 142, 179, 247], Framed: [324, 460, 519, 689, 779] } } },
       // Hidden Entrance (off the page): no frame at its shape on these papers
       '9x4': { sizes: ['36” x 16”'],
                price: { 'Photo Rag':   { Unframed: [277], Framed: [null] },
@@ -1972,16 +1977,16 @@
       // and bottom white = its short side / 6; frames 20X20 to 70X70 cm. m = 3, 3, 2.5, 2.5, 2, 2; floors unframed $35, 35,
       // 50, 50, 80, 80. The old 1x1 sizes and their canvas prices are gone.
       '1x1': { sizes: ['8” x 8”', '12” x 12”', '16” x 16”', '20” x 20”', '24” x 24”', '28” x 28”'],
-               price: { 'Photo Rag':   { Unframed: [84, 86, 110, 126, 189, 200], Framed: [307, 404, 473, 623, 657, 714] },
-                        'Lustre':      { Unframed: [77, 87, 97, 103, 142, 143], Framed: [289, 352, 427, 527, 570, 634] },
-                        'Watercolour': { Unframed: [86, 94, 112, 129, 196, 210], Framed: [296, 363, 469, 509, 604, 673] } } },
+               price: { 'Photo Rag':   { Unframed: [64, 86, 110, 126, 189, 200], Framed: [307, 404, 473, 623, 657, 714] },
+                        'Lustre':      { Unframed: [61, 87, 97, 103, 142, 143], Framed: [289, 352, 427, 527, 570, 634] },
+                        'Watercolour': { Unframed: [66, 94, 112, 129, 196, 210], Framed: [296, 363, 469, 509, 604, 673] } } },
       // Vancouver 6442 on square paper (2026-12-20, his new crop and his "yes" to "squares 8 to 28 on all three papers,
       // framed, at East Van's prices"): 1x1 for a wide picture, the same sizes and prices (node check.mjs compares them).
       // Its card keeps the wide box; the picture lies wide on the paper, left and right white = its short side / 6.
       '1x1-wide': { sizes: ['8” x 8”', '12” x 12”', '16” x 16”', '20” x 20”', '24” x 24”', '28” x 28”'],
-               price: { 'Photo Rag':   { Unframed: [84, 86, 110, 126, 189, 200], Framed: [307, 404, 473, 623, 657, 714] },
-                        'Lustre':      { Unframed: [77, 87, 97, 103, 142, 143], Framed: [289, 352, 427, 527, 570, 634] },
-                        'Watercolour': { Unframed: [86, 94, 112, 129, 196, 210], Framed: [296, 363, 469, 509, 604, 673] } } }
+               price: { 'Photo Rag':   { Unframed: [64, 86, 110, 126, 189, 200], Framed: [307, 404, 473, 623, 657, 714] },
+                        'Lustre':      { Unframed: [61, 87, 97, 103, 142, 143], Framed: [289, 352, 427, 527, 570, 634] },
+                        'Watercolour': { Unframed: [66, 94, 112, 129, 196, 210], Framed: [296, 363, 469, 509, 604, 673] } } }
     };
     function shapeOf(card) { return SHAPES[card.getAttribute('data-shape')] || null; }
     // A card with data-max stops at that size: the larger sizes of its shape are not offered for it (its print sheet
