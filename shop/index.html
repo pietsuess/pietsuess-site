@@ -948,7 +948,7 @@
     <nav class="bar-sets" id="set-list">
       <a href="#night-colours">NIGHT COLOURS</a>
       <a href="#books">BOOKS</a>
-      <a href="#knaan">CELEBRITIES</a>
+      <a href="#knaan">FAMOUS</a>
       <a href="#destinations">DESTINATIONS</a>
       <a href="#abstract">ABSTRACT</a>
       <a href="#figure">FIGURE</a>
@@ -1158,9 +1158,10 @@
          (10800 x 7200 each, every size), at the end of DESTINATIONS. 2026-12-15, on his "can you swap out mandela for
          mandela large2" and "biggest size now is 20 x 30": Mandela's sheet is now Mandela_3379_LARGE2 (6000 x 9000, the
          picture the same in pixels with more white around it, share 0.6893), largest size 20” x 30”, picture
-         Mandela_3379_WEB2.jpg (the old Mandela_3379_WEB.jpg stays in images). -->
+         Mandela_3379_WEB2.jpg (the old Mandela_3379_WEB.jpg stays in images). 2026-12-21, his "let's change the title
+         Celebrities to famous" + "yes": the set reads FAMOUS in the menu and the heading; its id stays knaan. -->
     <section class="set" id="knaan">
-      <h2 class="set-title">CELEBRITIES</h2>
+      <h2 class="set-title">FAMOUS</h2>
       <div class="cards">
         <a class="card" href="/knaan-at-the-world-cup" data-item="knaan-5481" data-shape="4x3" data-title="K’NAAN AT THE WORLD CUP" data-max="24” x 18”" data-pic-share="0.7500 0.6667" data-even="1.5000">
           <span class="card-pic"><img src="images/Knaan_IMG_5481_POSTCARD_FRONT.jpg" data-print="images/Knaan_IMG_5481_EVEN.jpg" alt="K’NAAN AT THE WORLD CUP" loading="lazy" decoding="async"></span>
@@ -1640,7 +1641,7 @@
     // come to the site, it randomizes what sections are where, and so you'll see a different selection first", then his
     // "Yes." to: a new random order each time the shop opens, so a different section shows first; the cards inside each
     // section keep their order; BOOKS always right after NIGHT COLOURS; the list under the bar follows the page).
-    // The section that came first last time never comes first again (remembered in this browser only). CELEBRITIES never
+    // The section that came first last time never comes first again (remembered in this browser only). FAMOUS (was CELEBRITIES) never
     // comes first (2026-12-18, his words "and also Celebrities should never random be first"). This runs before
     // anything reads the cards' order, so stepping from picture to picture follows the new order too.
     (function () {
@@ -1655,7 +1656,7 @@
       for (var i = groups.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = groups[i]; groups[i] = groups[j]; groups[j] = t; }
       var FIRST_KEY = 'shop-first-set', last = null;
       try { last = localStorage.getItem(FIRST_KEY); } catch (err) { last = null; }
-      var NEVER_FIRST = ['knaan'];   // CELEBRITIES (its set id stays knaan)
+      var NEVER_FIRST = ['knaan'];   // FAMOUS, was CELEBRITIES (its set id stays knaan)
       var mayLead = function (g) { return g[0].id !== last && NEVER_FIRST.indexOf(g[0].id) < 0; };
       if (!mayLead(groups[0])) {   // the first one further down that may lead comes to the front: still a random pick among those
         for (var k = 1; k < groups.length; k++) if (mayLead(groups[k])) { var g0 = groups[0]; groups[0] = groups[k]; groups[k] = g0; break; }
