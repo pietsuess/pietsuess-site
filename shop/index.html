@@ -299,6 +299,42 @@
       pointer-events: none;
     }
     .product-pic.zooming { cursor: none; }
+    /* The glass's hint (2026-12-21, his words: "on mobile we need a hint for the magnifying glass", "a little speech
+       bubble pop up", "just above the photo and not covering the photo"): on a touch screen, the first picture with a
+       glass opened in a visit gets a small white speech bubble just above the print, its tail pointing down at it; it
+       pops up, stays 3 seconds or until the first touch, then fades away in place. Once a visit. It takes no presses. */
+    .product-pic .glass-hint {
+      position: absolute;
+      z-index: 3;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: #fff;
+      color: #111;
+      font-family: 'Urbanist', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      line-height: 1.2;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      filter: drop-shadow(0 0 1px rgba(0,0,0,0.25)) drop-shadow(0 4px 10px rgba(0,0,0,0.2));
+      opacity: 0;
+      transform: translate(-50%, -100%) scale(0.9);
+      transform-origin: 50% 100%;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+    }
+    .product-pic .glass-hint::after {   /* the tail */
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -5px;
+      width: 10px;
+      height: 10px;
+      margin-left: -5px;
+      background: #fff;
+      transform: rotate(45deg);
+    }
+    .product-pic .glass-hint.on { opacity: 1; transform: translate(-50%, -100%) scale(1); }
     /* Framed: while Framed is picked, the picture sits in the lab's classic frame (20 mm wide from the front, no mount),
        black or white, built to the numbers of the two pictures approved 2026-12-10: paper = the picked size, the picture
        at 80% of its paper, a shadow inside under the top and right sides, the wall shadow to the lower left.
@@ -2748,6 +2784,44 @@
       if (!held) hideGlass();
       else if (!glass.hidden && window.scrollY !== heldY) window.scrollTo(window.scrollX, heldY);   // the glass is up: the page back where it was
     }, { passive: true });
+    // The glass's hint (2026-12-21, his words: "on mobile we need a hint for the magnifying glass", "a little speech
+    // bubble pop up that says touch to, magnify", "just above the photo and not covering the photo"; see .glass-hint).
+    // A touch screen only, the first picture opened in a visit that has a glass (postcards and books have none, so the
+    // next picture that has one gets it), once its print shows: the bubble's tail about 3px above the print's top edge
+    // (the paper or the frame when drawn, else the picture drawn whole in its box), centred on it. Any touch, a new
+    // window size or 3 seconds put it away. HINT_WORDS empty = no bubble.
+    var HINT_WORDS = 'Touch and hold to magnify', HINT_MS = 3000;   // the words = his (2026-12-21, "good push" after his look)
+    var hint = el('div', 'glass-hint'), hintDone = false, hintTimer = 0;
+    hint.hidden = true;
+    hint.setAttribute('aria-hidden', 'true');
+    pArea.appendChild(hint);
+    function hideHint() {
+      if (!hint.classList.contains('on')) return;
+      clearTimeout(hintTimer);
+      hint.classList.remove('on');   // fades away in place
+      hintTimer = setTimeout(function () { hint.hidden = true; }, 300);
+    }
+    function showHint() {
+      var nw = pImg.naturalWidth, nh = pImg.naturalHeight;
+      if (hintDone || !HINT_WORDS || product.hidden || !zoomSrc() || !nw || !nh || !matchMedia('(hover: none)').matches) return;
+      var b = pFrame.hidden ? null : pFrame.getBoundingClientRect();
+      if (!b) {   // no paper drawn: the picture drawn whole in its box (object-fit: contain)
+        var r = pImg.getBoundingClientRect(), k = Math.min(r.width / nw, r.height / nh);
+        b = { left: r.left + (r.width - nw * k) / 2, top: r.top + (r.height - nh * k) / 2, width: nw * k };
+      }
+      var a = pArea.getBoundingClientRect();
+      hintDone = true;
+      hint.textContent = HINT_WORDS;
+      hint.style.left = (b.left - a.left + b.width / 2) + 'px';
+      hint.style.top = (b.top - a.top - 10) + 'px';   // the bubble's foot 10px above the print, its tail's tip about 3px
+      hint.hidden = false;
+      void hint.offsetWidth;   // so the pop runs from its start
+      hint.classList.add('on');
+      hintTimer = setTimeout(hideHint, HINT_MS);
+    }
+    pImg.addEventListener('load', showHint);   // after showFrame's (added earlier), so the paper is placed
+    document.addEventListener('touchstart', hideHint, { capture: true, passive: true });
+    window.addEventListener('resize', hideHint);
 
     // cart
     var KEY = 'print-sample-cart';
