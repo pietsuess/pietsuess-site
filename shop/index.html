@@ -1863,10 +1863,24 @@
     // A card with data-pic-share shows Piet's own print sheet: the whole paper with the white he gave it, in place of
     // the page's own paper around a bare picture. Its two numbers are the picture's share of the sheet's long side and
     // of its short side, measured on the sheet itself (2026-12-12); the size line under Add to cart reads them.
-    function sheetOf(card) {
+    // size (2026-12-21): a size with its own sheet (OWN_SMALL) gives that sheet's two numbers.
+    function sheetOf(card, size) {
+      var o = ownSmall(card, size);
+      if (o) return [o[2], o[3]];
       var m = card && (card.getAttribute('data-pic-share') || '').match(/[0-9.]+/g);
       return m && m.length === 2 ? m.map(Number) : null;
     }
+    // CINDER IN BLUE's 8x12 and 12x18 (2026-12-21, his "yes that's better" to its picture 10% bigger on the smallest,
+    // then "yes, but also do the next up size"): his sheet with the picture 10% bigger, grown round its own centre
+    // (make-5265.py, worker folder); its bigger sizes keep his own sheet. By card: [how many sizes from the smallest,
+    // that sheet's web copy (its _ZOOM copy beside it), the picture's share of its long side and of its short side].
+    var OWN_SMALL = { 'abstract-5265': [2, 'images/Abstract-IMG_5265_23g_WEB.jpg', 0.7204, 0.9353] };
+    function ownSmall(card, size) {
+      var o = card && OWN_SMALL[card.getAttribute('data-item')], s = o && shapeOf(card), i = s ? s.sizes.indexOf(size) : -1;
+      return i > -1 && i < o[0] ? o : null;
+    }
+    // the print's web copy for one size: printOf, or the size's own sheet (OWN_SMALL)
+    function printFor(card, size) { var o = ownSmall(card, size); return o ? o[1] : card ? printOf(card) : ''; }
     // Even white (2026-12-18, Piet's yes): a card with data-even shows its picture with the same white on all four sides
     // at every size, as its print file has it. data-even = the picture's long side over its short side; data-pic-share =
     // the picture's share of its web copy's long and short side (that copy is the sheet of the card's first paper shape).
@@ -2060,7 +2074,7 @@
       var size = shapeOf(current) ? pressed(sizes) : '';
       var n = (size.match(/[0-9.]+/g) || []).map(Number);
       if (n.length === 2) {
-        var own = sheetOf(current);   // his own sheet: the picture's real share of the paper, long side then short side
+        var own = sheetOf(current, size);   // his own sheet: the picture's real share of the paper, long side then short side
         var up = n[0] < n[1];         // an upright size names its short side first, so the two shares swap places
         var pic = function (x, i) { return String(Math.round(x * (own ? own[i] : PRINT_SHARE) * 10) / 10); };
         var pl = placeOf(current, size, pressed(papers), pressed(forms));
@@ -2095,7 +2109,7 @@
       var cardImg = current ? current.querySelector('img') : null;
       var cardSrc = cardImg ? cardImg.dataset.print || cardImg.getAttribute('src') : '';   // the print's web copy (data-print: see .card-pic img)
       var postcard = form === 'Postcard' && !current.hasAttribute('data-book') && /_(EVEN|WEB)\.jpg$/.test(cardSrc);
-      var shown = postcard ? cardSrc.replace(/_(EVEN|WEB)\.jpg$/, '_POSTCARD_FRONT.jpg') : cardSrc;
+      var shown = postcard ? cardSrc.replace(/_(EVEN|WEB)\.jpg$/, '_POSTCARD_FRONT.jpg') : current ? printFor(current, pressed(sizes)) : cardSrc;   // a size with its own sheet shows it (OWN_SMALL)
       if (current && pImg.getAttribute('src') !== shown) pImg.src = shown;
       if (postcard) pBackImg.src = cardSrc.replace(/_(EVEN|WEB)\.jpg$/, '_POSTCARD_BACK.jpg');
       pBack.hidden = !postcard;
@@ -2718,7 +2732,7 @@
         var im = el('img');
         // the cart's picture matches the picture's screen (2026-12-20, his yes): a postcard line shows the card's front
         // (as showFrame does), a framed line its print in the frame and colour picked (frameLine), any other line the print
-        im.src = postcards ? frontOf(c) : small.dataset.print || small.getAttribute('src');
+        im.src = postcards ? frontOf(c) : printFor(c, l.size);   // a size with its own sheet: that sheet (OWN_SMALL)
         im.alt = small.alt;
         pic.appendChild(im);
         if (l.form === 'Framed' && l.size) frameLine(pic, im, c, l);
