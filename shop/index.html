@@ -744,6 +744,19 @@
     .cart-sum { font-variant-numeric: tabular-nums; }
     .checkout { margin-top: 18px; }
 
+    /* ORDER COMPLETE (2026-12-21, his words "can we setup an ORDER COMPLETE page after purchase returns from stripe
+       chekout?", then "yes" to the spec): back from a finished payment, a screen of its own under the bar, with the FAQ's
+       edges and X. Centred: ORDER COMPLETE in the letters of the cards page's title (.set-title), under it what was
+       bought as the cart draws it (no X, no words asking for more cards, no press), between the cart's thin lines, then
+       the cart's Total; the lines and the Total at the cart's own width (its 440px less its 28px edges). No other words. */
+    .done-screen { position: relative; padding: 72px 4vw 120px; }
+    .done-screen .set-title { text-align: center; }
+    .done-items, .done-total { width: min(384px, 100%); margin-left: auto; margin-right: auto; }
+    .done-items { margin-top: 0; margin-bottom: 0; padding: 0; list-style: none; border-top: 1px solid #e7e7e4; }
+    .done-items .line { grid-template-columns: 84px 1fr auto; }
+    .done-items .line-pic, .done-items .line-words { cursor: auto; }
+    .done-total { margin-top: 22px; }
+
     /* Contact (2026-12-19, his "yes"): opens a white panel in the middle of the page, with the cart's X to shut it; on
        phones it fills the screen, as the cart does. Fields and words from his contact page.
        The way in (2026-12-19, his words: "Contact should be an envelope icon outside of the hamburger menu maybe on the
@@ -900,6 +913,8 @@
       .faq { padding: 64px 5vw 80px; }
       .faq-close { top: 10px; right: calc(5vw - 10px); }
       .bundle-screen { padding: 64px 5vw 80px; }   /* the bundle's own screen: the FAQ's edges, one card across */
+      .done-screen { padding: 64px 5vw 80px; }   /* ORDER COMPLETE: the FAQ's edges */
+      .done-items .line { grid-template-columns: 64px 1fr auto; }   /* the cart's phone line, without its X */
       .bundle-big { grid-template-columns: 1fr; gap: 44px; }
       .big-pic { max-height: calc(100vh - 64px - 140px); }
     }
@@ -1566,6 +1581,15 @@
   <div class="bundle-cards bundle-pick"></div>
 </section>
 
+<!-- ORDER COMPLETE (2026-12-21, his "yes" to the spec; see .done-screen in the style rules): back from a finished payment,
+     the lines bought and their Total, filled by the script (showDone). -->
+<section id="done" class="done-screen" aria-labelledby="done-title" hidden>
+  <button class="faq-close done-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2 id="done-title" class="set-title">ORDER COMPLETE</h2>
+  <ul class="done-items"></ul>
+  <div class="cart-total done-total"><span>Total</span><span class="cart-sum done-sum"></span></div>
+</section>
+
 <!-- Cart panel -->
 <div class="veil"></div>
 <aside id="cart" class="cart" aria-hidden="true">
@@ -1611,6 +1635,7 @@
     var product = document.getElementById('product');
     var faq = document.getElementById('faq');   // the FAQ's screen (2026-12-20)
     var bundleScreen = document.getElementById('bundle');   // the bundle's own screen (2026-12-20, his "yep")
+    var doneScreen = document.getElementById('done');   // ORDER COMPLETE, back from a finished payment (2026-12-21, his "yes"; showDone)
     // The sections in a new order on every visit (2026-12-18, Piet's words: "I want to add a randomizer, so everytime you
     // come to the site, it randomizes what sections are where, and so you'll see a different selection first", then his
     // "Yes." to: a new random order each time the shop opens, so a different section shows first; the cards inside each
@@ -2256,6 +2281,7 @@
       shop.hidden = true;
       faq.hidden = true;
       bundleScreen.hidden = true;
+      doneScreen.hidden = true;
       product.hidden = false;
       showFrame();   // again now that the screen shows: the paper is placed from the picture area, which has no size while hidden
       if (opening) window.scrollTo(0, 0);   // stepping keeps the screen where it is (2026-12-14, Piet's yes)
@@ -2270,6 +2296,7 @@
       product.hidden = true;
       faq.hidden = true;
       bundleScreen.hidden = true;
+      doneScreen.hidden = true;
       shop.hidden = false;
       current = null;
       viaCard = false;   // the cards show: no picture is open by a card's press any more (see "Back to the cards" below)
@@ -2466,6 +2493,7 @@
       shop.hidden = true;
       product.hidden = true;
       bundleScreen.hidden = true;
+      doneScreen.hidden = true;
       faq.hidden = false;
       window.scrollTo(0, 0);
     }
@@ -2554,6 +2582,7 @@
       shop.hidden = true;
       product.hidden = true;
       faq.hidden = true;
+      doneScreen.hidden = true;
       bundleScreen.hidden = false;
       if (!was) window.scrollTo(0, 0);
     }
@@ -2693,8 +2722,11 @@
       });
       return out;
     }
-    // Back from a finished payment (the worker's return address ends in ?paid=1): the cart is done.
+    // Back from a finished payment (the worker's return address ends in ?paid=1): the cart is done. Its lines go on the
+    // ORDER COMPLETE screen first (2026-12-21, his "yes"; showDone, run at the end of this script).
+    var paidLines = null;
     if (/[?&]paid=1/.test(location.search)) {
+      paidLines = cart;
       cart = [];
       try { history.replaceState(null, '', location.pathname + location.hash); } catch (err) {}
     }
@@ -2714,10 +2746,13 @@
     }
     function money(c) { return '$' + (c / 100).toFixed(2) + CUR; }   // the cart total, with CAD (see priceOf)
 
-    function draw() {
-      var total = 0, shown = 0, ids = cartCards(), postcardsIn = false;
-      list.textContent = '';
-      cart.forEach(function (l, i) {
+    // The cart's lines drawn into a list: the cart's own (draw), and since 2026-12-21 the ORDER COMPLETE screen's (showDone;
+    // paid: no X, no words asking for more cards, no press). Gives the total in cents and the number of lines drawn.
+    function drawLines(lines, into, paid) {
+      var total = 0, shown = 0, postcardsIn = false;
+      var ids = lines.filter(function (l) { return l.form === 'Postcard'; }).map(function (l) { return l.item; });   // as cartCards
+      into.textContent = '';
+      lines.forEach(function (l, i) {
         // the cart's postcards (2026-12-20, his "yes" to the cart spec): one line, where the first of them sits, priced
         // by packCards; from two cards on "Postcard bundle", its number of cards and a row of their fronts
         var postcards = l.form === 'Postcard';
@@ -2727,7 +2762,7 @@
         var c = cards[l.item], d = c.dataset, small = c.querySelector('img');
         var price = postcards ? '$' + (packCards(ids).cents / 100).toFixed(2) + CUR : linePrice(l);
         var li = el('li', 'line');
-        li.setAttribute('data-line', postcards ? 'postcards' : i);   // for openLine
+        if (!paid) li.setAttribute('data-line', postcards ? 'postcards' : i);   // for openLine
         var pic = el('span', 'line-pic');
         var im = el('img');
         // the cart's picture matches the picture's screen (2026-12-20, his yes): a postcard line shows the card's front
@@ -2754,26 +2789,32 @@
         // a framed line names its frame colour: "Framed, Black"
         if (l.paper) words.appendChild(el('span', 'line-form', l.paper + ', ' + (l.form === 'Framed' ? l.form + ', ' + l.colour : l.form)));   // the book has no paper
         else if (postcards && !many) words.appendChild(el('span', 'line-form', l.form));   // one postcard: its one word
-        if (postcards) {   // the bundle's count words ask for more (countWords); none past the largest size
+        if (postcards && !paid) {   // the bundle's count words ask for more (countWords); none past the largest size
           var invite = countWords(ids.length, false);
           if (invite) words.appendChild(el('span', 'line-invite', invite));
         }
-        var rm = el('button', 'line-remove');
-        rm.type = 'button';
-        rm.setAttribute('aria-label', 'Remove');
-        rm.setAttribute('data-line', postcards ? 'postcards' : i);   // the postcards' X takes them all out
-        rm.appendChild(xIcon.cloneNode(true));
         li.appendChild(pic);
         li.appendChild(words);
         li.appendChild(el('span', 'line-price', price));
-        li.appendChild(rm);
-        list.appendChild(li);
+        if (!paid) {
+          var rm = el('button', 'line-remove');
+          rm.type = 'button';
+          rm.setAttribute('aria-label', 'Remove');
+          rm.setAttribute('data-line', postcards ? 'postcards' : i);   // the postcards' X takes them all out
+          rm.appendChild(xIcon.cloneNode(true));
+          li.appendChild(rm);
+        }
+        into.appendChild(li);
         shown++;
         total += cents(price);
       });
-      sum.textContent = money(total);
+      return { total: total, shown: shown };
+    }
+    function draw() {
+      var got = drawLines(cart, list, false);
+      sum.textContent = money(got.total);
       checkout.disabled = cart.length === 0;
-      document.querySelectorAll('.count').forEach(function (n) { n.textContent = shown; });   // the lines the cart shows
+      document.querySelectorAll('.count').forEach(function (n) { n.textContent = got.shown; });   // the lines the cart shows
       try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (err) {}
       if (bundleGrid.firstChild || pickGrid.firstChild) sayBundle();   // a picture's bundle: its ticks and count line follow the cart
       if (!bundleScreen.hidden) drawBundleScreen();   // the bundle's own screen too (2026-12-20)
@@ -2798,6 +2839,36 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') closeCart();
     });
+
+    // ORDER COMPLETE (2026-12-21, his "yes" to the spec; see .done-screen in the style rules): back from a finished
+    // payment, its own screen under the bar: the title, the lines paid for as the cart drew them, their Total. With no
+    // line kept on this browser (its storage off), the title alone. The cart is empty by then (see paidLines). The X and
+    // Esc lead to the cards, at their top; any other screen shuts it.
+    var doneList = doneScreen.querySelector('.done-items');
+    var doneTotal = doneScreen.querySelector('.done-total');
+    function showDone() {
+      var got = drawLines(paidLines, doneList, true);
+      doneScreen.querySelector('.done-sum').textContent = money(got.total);
+      doneList.hidden = doneTotal.hidden = !got.shown;
+      shop.hidden = true;
+      product.hidden = true;
+      faq.hidden = true;
+      bundleScreen.hidden = true;
+      doneScreen.hidden = false;
+      window.scrollTo(0, 0);
+    }
+    function closeDone() {
+      if (doneScreen.hidden) return;
+      showShop();
+      window.scrollTo(0, 0);
+    }
+    doneScreen.querySelector('.done-close').addEventListener('click', closeDone);
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || e.defaultPrevented || doneScreen.hidden) return;
+      if (panel.classList.contains('on') || setsMenu.classList.contains('open') || siteMenu.classList.contains('open') || contactBox.classList.contains('on')) return;
+      e.preventDefault();
+      closeDone();
+    }, true);
 
     // Contact (2026-12-19, his "yes"): CONTACT in the menu opens it. The message goes the way his contact page on
     // pietsuess.com sends its own (Web3Forms, the same key), with that page's words (its error line's dash made a comma
@@ -2949,6 +3020,7 @@
     if (keep) { try { history.replaceState(null, '', keep); } catch (err) {} }
     window.scrollTo(0, 0);
     route();
+    if (paidLines) showDone();   // back from a finished payment: ORDER COMPLETE in place of the cards (2026-12-21)
   })();
 </script>
 </body>
