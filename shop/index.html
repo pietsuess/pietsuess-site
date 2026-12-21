@@ -143,6 +143,9 @@
     /* product cards, 4 across */
     .shop { padding: 0 4vw 120px; }
     .set { padding-top: 72px; scroll-margin-top: 56px; }
+    /* the opening paragraph above the sets (2026-12-20, his ask "an opening statement at the top, a paragraph"):
+       the look of .product-text, the gap of a set */
+    .shop-intro { margin: 0; padding-top: 72px; font-size: 1rem; color: #555; text-align: justify; text-align-last: left; text-wrap: pretty; }
     .set-title {
       margin: 0 0 36px;
       font-family: 'Urbanist', sans-serif;
@@ -829,6 +832,7 @@
       .bar-sets, .bar-site { padding: 16px 24px; }
       .shop { padding: 0 5vw 80px; }
       .set { padding-top: 44px; scroll-margin-top: 72px; }
+      .shop-intro { padding-top: 44px; }
       .set-title { margin-bottom: 24px; }
       .set-part { scroll-margin-top: 72px; }
       .set-part + .set-part { padding-top: 44px; }
@@ -922,6 +926,11 @@
 </header>
 
 <main id="shop" class="shop">
+
+    <!-- Opening paragraph (2026-12-20, his "yu" + "yup" to the draft): his words from the Photo page, trimmed and
+         reordered; the last sentence is the FAQ's; "That same care ... office wall" is mine, with "rich colour" from his
+         Vancouver story. The sets shuffle in after it (appendChild), so it stays on top. -->
+    <p class="shop-intro">I am inspired by light and in awe of it. When I began taking photos as a teen, I had an old Rolleiflex 35mm camera with a broken light meter. This was a blessing, I learned to see the light and know the exposure. Later I spent hours in the lab refining and obsessing over the prints, fine tuning my tools for dodging and burning. That same care goes into every print here, in rich colour, sized for a living room, a bedroom or an office wall. Each one is made to order by a fine art lab, framed prints come ready to hang, and shipping is included to Canada and the US.</p>
 
     <!-- One set in two parts (2026-12-14, his words: "Night Colours should be one Section with it broken into two,
          Toronto and Vancouver"). Before: two sets, NIGHT COLOURS TORONTO and NIGHT COLOURS VANCOUVER; their ids stay
