@@ -1659,11 +1659,11 @@
 <script>
   // Visit counter (2026-12-21, his "yes"; the retreat's of 2026-12-18): for the shop's own database (POST /api/visit,
   // answered by the payment worker's src/visits.js), which sets a visit stays on for a second or more (half the screen,
-  // or half the set, in view; "top" = the page title and its paragraph), which pictures it opens, which buttons it
+  // or half the set, in view; "top" = the page title and its paragraph), which pictures it stays on for 2 seconds or more, which buttons it
   // presses, and whether it reaches ORDER COMPLETE ("done"). His private page shop.pietsuess.com/visits.html shows the
   // tally. One random id per page load, kept in memory only: no cookies, no storage, nothing that names a person. Robots,
   // copies opened as files and the test copy on this Mac (an address ending in .html) send nothing. The shop's script
-  // below calls shopCount when a picture opens (showProduct: a card, an arrow, a cart line, its own link) and when ORDER
+  // below calls shopCount once a picture has stayed up 2 seconds (showProduct: a card, an arrow, a cart line, its own link) and when ORDER
   // COMPLETE shows (showDone); this one comes first, so a picture's own address opened from outside counts too.
   var shopCount = function () {};
   (function () {
@@ -1896,6 +1896,7 @@
     var pSetName = product.querySelector('.product-set .set-title');
     var pPartName = product.querySelector('.product-set .set-part-title');
     var current = null;
+    var lookTimer = 0, LOOK_MS = 2000;   // the visit counter: a picture counts once someone stays on it this long (2026-12-21; see showProduct)
     var gridScroll = 0;
 
     // Sizes and prices by picture shape, one table for cards, product screen and cart.
@@ -2387,7 +2388,8 @@
       bundleScreen.hidden = true;
       doneScreen.hidden = true;
       product.hidden = false;
-      shopCount('press', inSet ? inSet.id : '', d.title || small.alt);   // the visit counter (2026-12-21): a picture opened, by its set
+      clearTimeout(lookTimer);   // the visit counter (2026-12-21, his "yes"): a picture someone stays on for 2 seconds, by its set
+      lookTimer = setTimeout(function () { if (!product.hidden && current === card) shopCount('press', inSet ? inSet.id : '', d.title || small.alt); }, LOOK_MS);
       showFrame();   // again now that the screen shows: the paper is placed from the picture area, which has no size while hidden
       if (opening) window.scrollTo(0, 0);   // stepping keeps the screen where it is (2026-12-14, Piet's yes)
       if (want && want.toBundle && !pBundle.hidden) {   // the cart's postcards: the screen at the bundle, its top under the bar
