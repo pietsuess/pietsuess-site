@@ -1884,14 +1884,18 @@
     // (841 x 594 mm), even white (2026-12-18 afternoon, the pictures with 3.5" or more of white at 32x24).
     // 'step' (2026-12-21, his "1cm border on the 8x8 then gradual to what it is now on the largest", his "yes", "also fix
     // the other square"): the squares under 28x28, the narrow white in equal steps from 1 cm at 8x8 to the 28x28's.
+    // 'fit' (2026-12-21, his "My main concern is on the smallest sizes.", then "yes" to the spec): the smallest size of
+    // every picture, loose and framed, the picture as big as fits with 1 cm of white on its tight side, the rest on the
+    // other two sides; 'a4fit' = the same on A4 paper.
     var MM = 1 / 25.4;
-    var PLACE = { '4x3': ['a4', 'even', 0.625, 'even', 0.7, 'even', 'a1'], '5x4': ['even', 'even', 'even', 0.75, 'even'],
-                  '3x2-large': ['even', 'even', 'even', 'even', 'even'], '1x1': ['step', 'step', 'step', 'step', 'step', 'square'] };
+    var PLACE = { '4x3': ['a4fit', 'even', 0.625, 'even', 0.7, 'even', 'a1'], '5x4': ['fit', 'even', 'even', 0.75, 'even'],
+                  '3x2-large': ['fit', 'even', 'even', 'even', 'even'], '1x1': ['step', 'step', 'step', 'step', 'step', 'square'] };
     PLACE['3x4'] = PLACE['4x3']; PLACE['4x5'] = PLACE['5x4']; PLACE['1x1-wide'] = PLACE['1x1'];
     // A framed size that holds other paper than its name, by size and paper: [long, short] in mm. The 11x14 frame (28 x
     // 35 cm) holds 4:5 paper with its own even white; with true, the frame holds the picture of the loose size, centred
-    // (Lustre and Photo Rag: 8x10 in the A4 frame, 24x30 in 60 x 80 cm), and the size line names that paper.
-    var FRAME_PAPER = { '5x4': { 0: { 'Lustre': [297, 210, true], 'Photo Rag': [297, 210, true] },
+    // (Lustre and Photo Rag: 8x10 in the A4 frame, 24x30 in 60 x 80 cm), and the size line names that paper; with 'fit'
+    // (2026-12-21, the smallest sizes), the frame's paper holds the picture as big as fits with 1 cm on its tight side.
+    var FRAME_PAPER = { '5x4': { 0: { 'Lustre': [297, 210, 'fit'], 'Photo Rag': [297, 210, 'fit'] },
                                  1: { 'Lustre': [350, 280], 'Photo Rag': [350, 280], 'Watercolour': [350, 280] },
                                  4: { 'Lustre': [800, 600, true], 'Photo Rag': [800, 600, true] } } };
     FRAME_PAPER['4x5'] = FRAME_PAPER['5x4'];
@@ -1903,18 +1907,21 @@
       if (!r || !rule || i < 0 || n.length !== 2) return null;
       var pic = function (how, L, S) {   // the picture's long and short side on paper L x S
         if (how === 'a4') how = (r * S - L) / (2 * (r - 1)) >= 0.5 ? 'even' : 174 * MM / S;
+        if (how === 'a4fit') how = 'fit';
+        if (how === 'fit') { var u = 1 / 2.54; how = Math.min((S - 2 * u) / S, (L - 2 * u) / (r * S)); }
         if (how === 'step') { var t = 1 / 2.54 + (S - 8) / 20 * (28 / (6 * r + 2) - 1 / 2.54); how = (S - 2 * t) / (r * S); }
         if (how === 'square') how = 1 / (r + 1 / 3);
         if (how === 'a1') how = 'even';
         return how === 'even' ? evenPic(r, L, S) : [how * S * r, how * S];
       };
-      var L = rule[i] === 'a4' ? 297 * MM : rule[i] === 'a1' ? 841 * MM : Math.max(n[0], n[1]),
-          S = rule[i] === 'a4' ? 210 * MM : rule[i] === 'a1' ? 594 * MM : Math.min(n[0], n[1]);
+      var a4 = rule[i] === 'a4' || rule[i] === 'a4fit';
+      var L = a4 ? 297 * MM : rule[i] === 'a1' ? 841 * MM : Math.max(n[0], n[1]),
+          S = a4 ? 210 * MM : rule[i] === 'a1' ? 594 * MM : Math.min(n[0], n[1]);
       var p = pic(rule[i], L, S), name = n, up = isTall(card);
       var fp = form === 'Framed' && FRAME_PAPER[shape] && FRAME_PAPER[shape][i] && FRAME_PAPER[shape][i][paper];
       if (fp) {
         L = fp[0] * MM; S = fp[1] * MM;
-        if (fp[2]) { var one = function (x) { return Math.round(x * 10) / 10; }; name = up ? [one(S), one(L)] : [one(L), one(S)]; }
+        if (fp[2]) { var one = function (x) { return Math.round(x * 10) / 10; }; name = up ? [one(S), one(L)] : [one(L), one(S)]; if (fp[2] === 'fit') p = pic('fit', L, S); }
         else p = pic('even', L, S);
       }
       return { paper: up ? [S, L] : [L, S], pic: up ? [p[1], p[0]] : [p[0], p[1]], name: name };
