@@ -94,7 +94,7 @@
       visibility: hidden;
       transition: clip-path 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.3s;
     }
-    .bar-menu.open .bar-sets, .bar-home.open .bar-site {
+    .bar-menu.open .bar-sets, .bar-ps.open .bar-site {
       clip-path: inset(0 0 0 0);
       visibility: visible;
       transition: clip-path 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
@@ -114,9 +114,17 @@
        nav to my main site. SHows the other main site pages, plus instagram link", his "yes" to the spec): the top menu of
        his site's pages (their .main-nav, without Design, hidden there too) and its Instagram icon (the site's 18px) drop
        under the name with the set list's look and motion, the list's left edge under the name's. The name opens it; it no
-       longer leads to the shop's top. */
-    .bar-home { justify-self: start; position: relative; align-self: stretch; display: flex; align-items: center; }
-    .bar-name { padding: 0; background: none; border: 0; cursor: pointer; }
+       longer leads to the shop's top.
+       Since 2026-12-20 (his words "let's lose the menu in the name PIET SUESS, and just have it go back to the main page.
+       put the ps logo to the left and put the menu there", his "yes" to the spec): the PS logo opens the list, its left
+       edge under the logo's; the logo = his site's header logo (images/PS_Icon.png, alt "PS"), in its own colours as on
+       his Photo page, 40px tall (phones 32px) and its hover as css/style.css .logo, 12px left of the name; the name leads
+       to the shop's main page again, the cards from the top. */
+    .bar-home { justify-self: start; align-self: stretch; display: flex; align-items: center; gap: 12px; }
+    .bar-ps { position: relative; align-self: stretch; display: flex; align-items: center; }
+    .bar-logo { display: block; padding: 0; background: none; border: 0; cursor: pointer; }
+    .bar-logo img { display: block; height: 40px; width: auto; transition: opacity 0.2s ease; }
+    .bar-logo:hover img { opacity: 0.7; }
     .bar-site { left: 0; transform: none; }
     .bar-site a { text-transform: uppercase; }
     .bar-site svg { display: block; width: 18px; height: 18px; fill: currentColor; }
@@ -153,6 +161,7 @@
        folded, the paragraph ends at "I had an old…" on every screen (.shop-intro-more hidden, .shop-intro-dots shown);
        a press on those words or the arrow (.shop-intro-lead) opens and folds it, the title still does too. */
     .shop-intro { padding-top: 72px; }
+    .set-title.shop-title { margin-bottom: 12px; }   /* the folded line 12px under the title, phones too (2026-12-20, his "bring the subt title paragraph expand line up closer to the title" + "yes"; was 36px, phones 24px) */
     .shop-title button { position: relative; display: block; width: 100%; margin: 0; padding: 0 0 0 40px; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
     .shop-intro-arrow { position: absolute; top: 0; left: 0; width: 24px; height: 1.5em; transition: transform 0.2s ease; }   /* as high as the paragraph's line: the arrow sits at its middle */
     .shop-intro.open .shop-intro-arrow { transform: rotate(90deg); }
@@ -839,6 +848,7 @@
     @media (max-width: 700px) {
       .bar { height: 64px; padding: 0 5vw; }
       .bar-sets, .bar-site { padding: 16px 24px; }
+      .bar-logo img { height: 32px; }   /* his site's phone size (2026-12-20) */
       .shop { padding: 0 5vw 80px; }
       .set { padding-top: 44px; scroll-margin-top: 72px; }
       .shop-intro { padding-top: 44px; }
@@ -892,17 +902,20 @@
 
 <header class="bar">
   <div class="bar-home">
-    <button class="bar-name" type="button" aria-controls="site-list" aria-expanded="false">Piet Suess</button>
-    <nav class="bar-site" id="site-list">
-      <a href="https://pietsuess.com/direct.html">Direct</a>
-      <a href="https://pietsuess.com/edit.html">Edit</a>
-      <a href="https://pietsuess.com/animate.html">Animate</a>
-      <a href="https://pietsuess.com/photo.html">Photo</a>
-      <a href="https://pietsuess.com/build.html">Build</a>
-      <a href="https://arcade.pietsuess.com/veit/" target="_blank" rel="noopener">Lens Project</a>
-      <a href="https://pietsuess.com/contact.html">Contact</a>
-      <a href="https://www.instagram.com/piet_suess/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405a1.441 1.441 0 11-2.88 0 1.441 1.441 0 012.88 0z"/></svg></a>
-    </nav>
+    <div class="bar-ps">
+      <button class="bar-logo" type="button" aria-controls="site-list" aria-expanded="false"><img src="images/PS_Icon.png" alt="PS"></button>
+      <nav class="bar-site" id="site-list">
+        <a href="https://pietsuess.com/direct.html">Direct</a>
+        <a href="https://pietsuess.com/edit.html">Edit</a>
+        <a href="https://pietsuess.com/animate.html">Animate</a>
+        <a href="https://pietsuess.com/photo.html">Photo</a>
+        <a href="https://pietsuess.com/build.html">Build</a>
+        <a href="https://arcade.pietsuess.com/veit/" target="_blank" rel="noopener">Lens Project</a>
+        <a href="https://pietsuess.com/contact.html">Contact</a>
+        <a href="https://www.instagram.com/piet_suess/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405a1.441 1.441 0 11-2.88 0 1.441 1.441 0 012.88 0z"/></svg></a>
+      </nav>
+    </div>
+    <a class="bar-name" href="/">Piet Suess</a>
   </div>
   <div class="bar-menu">
     <button class="bar-mark" type="button" aria-label="Menu" aria-controls="set-list" aria-expanded="false">
@@ -2282,9 +2295,10 @@
     // Back, Forward and a "#" typed into the address all bring popstate (a "#" change brings hashchange after it, so route
     // listens here only, else it would run twice); showShop puts back a spot keepSpot kept (2026-12-20, picture links).
     window.addEventListener('popstate', route);
-    // The name's list (2026-12-20, his "yes" to the spec): it opens and shuts from the name; a pick, a press anywhere
-    // else or Escape shuts it, as the set list's. The name no longer leads to the shop's top (it did: href "#").
-    var siteMenu = document.querySelector('.bar-home'), siteMark = siteMenu.querySelector('.bar-name');
+    // The site's list (2026-12-20, his "yes" to the spec): it opens and shuts from the PS logo (from the name until his
+    // "put the ps logo to the left and put the menu there" + "yes", 2026-12-20); a pick, a press anywhere else or Escape
+    // shuts it, as the set list's.
+    var siteMenu = document.querySelector('.bar-ps'), siteMark = siteMenu.querySelector('.bar-logo');
     function setSite(on) {
       siteMenu.classList.toggle('open', on);
       siteMark.setAttribute('aria-expanded', on ? 'true' : 'false');
@@ -2297,6 +2311,20 @@
       setSite(false);
     });
     siteMenu.querySelectorAll('.bar-site a').forEach(function (a) { a.addEventListener('click', function () { setSite(false); }); });
+    // The name leads to the shop's main page again, the cards from the top (2026-12-20, his "just have it go back to the
+    // main page" + "yes"; as before the list, when its href was "#" and keepSpot + gridScroll 0 ran on its press): a new
+    // step in the history, so Back comes to the picture it left, or to the cards' spot keepSpot kept.
+    var homeName = document.querySelector('.bar-name');
+    homeName.setAttribute('href', HOME);   // the test copy: its own address
+    homeName.addEventListener('click', function (e) {
+      if (e.button || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;   // those open it somewhere else
+      e.preventDefault();
+      keepSpot();
+      gridScroll = 0;
+      try { history.pushState(null, '', HOME); } catch (err) { location.assign(HOME); return; }
+      route();
+      window.scrollTo(0, 0);
+    });
     // Set names: the list under the bar opens and shuts from the menu mark; a pick, a press anywhere else or Escape shuts it.
     var setsMenu = document.querySelector('.bar-menu'), menuMark = setsMenu.querySelector('.bar-mark');
     function setMenu(on) {
