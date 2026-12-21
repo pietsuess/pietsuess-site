@@ -144,8 +144,16 @@
     .shop { padding: 0 4vw 120px; }
     .set { padding-top: 72px; scroll-margin-top: 56px; }
     /* the opening paragraph above the sets (2026-12-20, his ask "an opening statement at the top, a paragraph"):
-       the look of .product-text, the gap of a set */
-    .shop-intro { margin: 0; padding-top: 72px; font-size: 1rem; color: #555; text-align: justify; text-align-last: left; text-wrap: pretty; }
+       the look of .product-text, the gap of a set. Folded under the page title (2026-12-20, his "can we put it in an
+       expand?", "also need a page title", "yes, but give it the first line visible with a ..."): the title in the set
+       names' letters (.set-title) with the FAQ's arrow before it; folded = the paragraph's first line, then "…"; a press
+       on the title opens it all, a second press folds it back. Text under the title's words, as the FAQ's answers. */
+    .shop-intro { padding-top: 72px; }
+    .shop-title button { position: relative; display: block; width: 100%; margin: 0; padding: 0 0 0 40px; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+    .shop-intro-arrow { position: absolute; top: 0; left: 0; width: 24px; height: 1.1em; transition: transform 0.2s ease; }
+    .shop-intro.open .shop-intro-arrow { transform: rotate(90deg); }
+    .shop-intro-text { margin: 0; padding-left: 40px; font-size: 1rem; color: #555; text-align: justify; text-align-last: left; text-wrap: pretty; }
+    .shop-intro:not(.open) .shop-intro-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; overflow: hidden; }
     .set-title {
       margin: 0 0 36px;
       font-family: 'Urbanist', sans-serif;
@@ -929,8 +937,12 @@
 
     <!-- Opening paragraph (2026-12-20, his "yu" + "yup" to the draft): his words from the Photo page, trimmed and
          reordered; the last sentence is the FAQ's; "That same care ... office wall" is mine, with "rich colour" from his
-         Vancouver story. The sets shuffle in after it (appendChild), so it stays on top. -->
-    <p class="shop-intro">I am inspired by light and in awe of it. When I began taking photos as a teen, I had an old Rolleiflex 35mm camera with a broken light meter. This was a blessing, I learned to see the light and know the exposure. Later I spent hours in the lab refining and obsessing over the prints, fine tuning my tools for dodging and burning. That same care goes into every print here, in rich colour, sized for a living room, a bedroom or an office wall. Each one is made to order by a fine art lab, framed prints come ready to hang, and shipping is included to Canada and the US.</p>
+         Vancouver story. The sets shuffle in after it (appendChild), so it stays on top. Folded under the page title
+         since 2026-12-20 (his "yes, but give it the first line visible with a ..."); the title = the tab's words (his yes). -->
+    <div class="shop-intro">
+      <h1 class="set-title shop-title"><button type="button" aria-expanded="false" aria-controls="shop-intro-text"><svg class="shop-intro-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>FINE ART PHOTOGRAPHY PRINTS</button></h1>
+      <p class="shop-intro-text" id="shop-intro-text">I am inspired by light and in awe of it. When I began taking photos as a teen, I had an old Rolleiflex 35mm camera with a broken light meter. This was a blessing, I learned to see the light and know the exposure. Later I spent hours in the lab refining and obsessing over the prints, fine tuning my tools for dodging and burning. That same care goes into every print here, in rich colour, sized for a living room, a bedroom or an office wall. Each one is made to order by a fine art lab, framed prints come ready to hang, and shipping is included to Canada and the US.</p>
+    </div>
 
     <!-- One set in two parts (2026-12-14, his words: "Night Colours should be one Section with it broken into two,
          Toronto and Vancouver"). Before: two sets, NIGHT COLOURS TORONTO and NIGHT COLOURS VANCOUVER; their ids stay
@@ -1672,6 +1684,16 @@
           var a = list && list.querySelector('a[href="#' + s.id + '"]');
           if (a) list.appendChild(a);
         });
+      });
+    })();
+    // The page title opens his opening paragraph and folds it back to its first line (2026-12-20, his "yes, but give it
+    // the first line visible with a ...").
+    (function () {
+      var intro = document.querySelector('.shop-intro'), btn = intro && intro.querySelector('.shop-title button');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var open = intro.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
     })();
     var cards = {}, sets = {};
