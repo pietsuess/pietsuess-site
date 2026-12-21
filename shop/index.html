@@ -169,6 +169,7 @@
     .shop-intro { padding-top: 72px; }
     .set-title.shop-title { margin-bottom: 12px; }   /* the folded line 12px under the title, phones too (2026-12-20, his "bring the subt title paragraph expand line up closer to the title" + "yes"; was 36px, phones 24px) */
     .shop-title button { position: relative; display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+    @media (min-width: 701px) { .shop-title-break { display: none; } }   /* phones: the title in two lines, FINE ART, then PHOTOGRAPHY PRINTS; computers one line (2026-12-21, his "on mobile, split the headline into two lines" + "that's the break") */
     .shop-intro-end { white-space: nowrap; }
     .shop-intro-arrow { display: inline-block; width: 24px; height: 24px; margin: -6px 0; vertical-align: middle; cursor: pointer; }   /* the line keeps its height */
     .shop-intro-text { margin: 0; font-size: 1rem; color: #555; text-align: justify; text-align-last: left; text-wrap: pretty; }
@@ -959,7 +960,7 @@
          Vancouver story. The sets shuffle in after it (appendChild), so it stays on top. Folded under the page title
          since 2026-12-20 (his "yes, but give it the first line visible with a ..."); the title = the tab's words (his yes). -->
     <div class="shop-intro">
-      <h1 class="set-title shop-title"><button type="button" aria-expanded="false" aria-controls="shop-intro-text">FINE ART PHOTOGRAPHY PRINTS</button></h1>
+      <h1 class="set-title shop-title"><button type="button" aria-expanded="false" aria-controls="shop-intro-text">FINE ART<br class="shop-title-break"> PHOTOGRAPHY PRINTS</button></h1>
       <p class="shop-intro-text" id="shop-intro-text"><span class="shop-intro-lead">I am inspired by light and in awe of it. When I began taking photos as a teen, I had an <span class="shop-intro-end">old<span class="shop-intro-dots">…<svg class="shop-intro-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></span><span class="shop-intro-more"> Rolleiflex 35mm camera with a broken light meter. This was a blessing, I learned to see the light and know the exposure. Later I spent hours in the lab refining and obsessing over the prints, fine tuning my tools for dodging and burning. That same care goes into every print here, in rich colour, sized for a living room, a bedroom or an office wall. Each one is made to order by a fine art lab, framed prints come ready to hang, and shipping is included to Canada and the <span class="shop-intro-end">US.<svg class="shop-intro-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span></span></p>
     </div>
 
@@ -1030,13 +1031,13 @@
           <span class="card-pic"><img src="images/NCV-IMG_6331_POSTCARD_FRONT.jpg" data-print="images/NCV-IMG_6331_EVEN.jpg" alt="BOX CRATES" loading="lazy" decoding="async"></span>
           <span class="card-title">BOX CRATES</span>
         </a>
-        <a class="card" href="/rep-and-dig" data-item="digger" data-shape="5x4" data-title="REP & DIG" data-pic-share="0.7225 0.6531" data-even="1.3830">
-          <span class="card-pic"><img src="images/NCV-IMG_6375_POSTCARD_FRONT.jpg" data-print="images/NCV-IMG_6375_EVEN.jpg" alt="REP & DIG" loading="lazy" decoding="async"></span>
-          <span class="card-title">REP & DIG</span>
+        <a class="card" href="/tomorrow" data-item="digger" data-shape="5x4" data-title="TOMORROW" data-pic-share="0.7225 0.6531" data-even="1.3830">
+          <span class="card-pic"><img src="images/NCV-IMG_6375_POSTCARD_FRONT.jpg" data-print="images/NCV-IMG_6375_EVEN.jpg" alt="TOMORROW" loading="lazy" decoding="async"></span>
+          <span class="card-title">TOMORROW</span>
         </a>
-        <a class="card" href="/splat" data-item="splat" data-shape="5x4" data-title="SPLAT" data-pic-share="0.7225 0.6531" data-even="1.3830">
-          <span class="card-pic"><img src="images/NCV-IMG_6376_POSTCARD_FRONT.jpg" data-print="images/NCV-IMG_6376_EVEN.jpg" alt="SPLAT" loading="lazy" decoding="async"></span>
-          <span class="card-title">SPLAT</span>
+        <a class="card" href="/crossing-the-divide" data-item="splat" data-shape="5x4" data-title="CROSSING THE DIVIDE" data-pic-share="0.7225 0.6531" data-even="1.3830">
+          <span class="card-pic"><img src="images/NCV-IMG_6376_POSTCARD_FRONT.jpg" data-print="images/NCV-IMG_6376_EVEN.jpg" alt="CROSSING THE DIVIDE" loading="lazy" decoding="async"></span>
+          <span class="card-title">CROSSING THE DIVIDE</span>
         </a>
         <a class="card" href="/building-blocks" data-item="grace" data-shape="5x4" data-title="BUILDING BLOCKS" data-pic-share="0.7996 0.7495" data-even="1.3333">
           <span class="card-pic"><img src="images/NCV-IMG_6406_POSTCARD_FRONT.jpg" data-print="images/NCV-IMG_6406_EVEN.jpg" alt="BUILDING BLOCKS" loading="lazy" decoding="async"></span>
