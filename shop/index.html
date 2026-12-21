@@ -1621,6 +1621,73 @@
 </div>
 
 <script>
+  // Visit counter (2026-12-21, his "yes"; the retreat's of 2026-12-18): for the shop's own database (POST /api/visit,
+  // answered by the payment worker's src/visits.js), which sets a visit stays on for a second or more (half the screen,
+  // or half the set, in view; "top" = the page title and its paragraph), which pictures it opens, which buttons it
+  // presses, and whether it reaches ORDER COMPLETE ("done"). His private page shop.pietsuess.com/visits.html shows the
+  // tally. One random id per page load, kept in memory only: no cookies, no storage, nothing that names a person. Robots,
+  // copies opened as files and the test copy on this Mac (an address ending in .html) send nothing. The shop's script
+  // below calls shopCount when a picture opens (showProduct: a card, an arrow, a cart line, its own link) and when ORDER
+  // COMPLETE shows (showDone); this one comes first, so a picture's own address opened from outside counts too.
+  var shopCount = function () {};
+  (function () {
+    if (!/^https?:$/.test(location.protocol) || /\.html$/.test(location.pathname) || navigator.webdriver ||
+        /bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)) return;
+    var id = window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
+    var queue = [], timer = 0;
+    function send() {
+      clearTimeout(timer);
+      while (queue.length) {
+        var body = JSON.stringify({ v: id, s: queue.splice(0, 40) });
+        try { if (navigator.sendBeacon && navigator.sendBeacon('/api/visit', body)) continue; } catch (e) {}
+        try { fetch('/api/visit', { method: 'POST', body: body, keepalive: true }).catch(function () {}); } catch (e) {}
+      }
+    }
+    function add(step) { queue.push(step); clearTimeout(timer); timer = setTimeout(send, 4000); }
+    function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim().slice(0, 80); }
+    shopCount = function (kind, part, name) {
+      if (kind === 'part') add({ k: 'part', p: part });
+      else if (clean(name)) add({ k: 'press', p: part || '', n: clean(name) });
+    };
+    // The parts: the page title and its paragraph, then each set the menu lists.
+    var parts = new Map();
+    var intro = document.querySelector('.shop-intro');
+    if (intro) parts.set(intro, 'top');
+    [].forEach.call(document.querySelectorAll('#set-list a[href^="#"]'), function (a) {
+      var set = document.getElementById(a.getAttribute('href').slice(1));
+      if (set) parts.set(set, set.id);
+    });
+    if (window.IntersectionObserver) {
+      var waits = new Map(), steps = [];
+      for (var i = 0; i <= 20; i++) steps.push(i / 20);
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var part = e.target;
+          var inView = e.isIntersecting && e.intersectionRect.height >= Math.min(window.innerHeight, e.boundingClientRect.height) * 0.5;
+          if (inView && !waits.has(part)) waits.set(part, setTimeout(function () { io.unobserve(part); add({ k: 'part', p: parts.get(part) }); }, 1000));
+          else if (!inView && waits.has(part)) { clearTimeout(waits.get(part)); waits.delete(part); }
+        });
+      }, { threshold: steps });
+      parts.forEach(function (name, part) { io.observe(part); });
+    }
+    // Every other press: buttons, links and the FAQ's questions, by their own words (or the words read out for them); a
+    // card's press counts as the picture it opens (above); the X (Close) left out, as on the retreat's page; the menus'
+    // links read "Menu · <name>", Add to cart "Add to cart · <the picture's title>".
+    document.addEventListener('click', function (ev) {
+      var el = ev.target.closest && ev.target.closest('a, button, summary');
+      if (!el || el.classList.contains('card')) return;
+      var img = el.querySelector('img');
+      var name = clean(el.getAttribute('aria-label') || el.textContent || (img && img.alt));
+      if (!name || name === 'Close') return;
+      if (el.classList.contains('add') && el.closest('#product')) name = clean('Add to cart · ' + document.querySelector('#product .product-title').textContent);
+      if (el.closest('nav')) name = clean('Menu · ' + name);
+      add({ k: 'press', p: '', n: name });
+    }, true);
+    window.addEventListener('pagehide', send);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') send(); });
+  })();
+</script>
+<script>
   // Shop sample. A card's address (#name) opens its product screen; the cart lives in this browser only.
   // Checkout hands the cart to the payment worker (pietsuess-shop-worker), which sends the buyer to Stripe's payment page.
   // Pictures cannot be saved the easy ways: no right-click menu on a picture, no dragging one out (a card holding a picture included).
@@ -2284,6 +2351,7 @@
       bundleScreen.hidden = true;
       doneScreen.hidden = true;
       product.hidden = false;
+      shopCount('press', inSet ? inSet.id : '', d.title || small.alt);   // the visit counter (2026-12-21): a picture opened, by its set
       showFrame();   // again now that the screen shows: the paper is placed from the picture area, which has no size while hidden
       if (opening) window.scrollTo(0, 0);   // stepping keeps the screen where it is (2026-12-14, Piet's yes)
       if (want && want.toBundle && !pBundle.hidden) {   // the cart's postcards: the screen at the bundle, its top under the bar
@@ -2856,6 +2924,7 @@
       faq.hidden = true;
       bundleScreen.hidden = true;
       doneScreen.hidden = false;
+      shopCount('part', 'done');   // the visit counter (2026-12-21): ORDER COMPLETE reached
       window.scrollTo(0, 0);
     }
     function closeDone() {
