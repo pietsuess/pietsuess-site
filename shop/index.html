@@ -626,6 +626,33 @@
     .bundle-tick { position: absolute; top: 6px; right: 6px; display: none; width: 24px; height: 24px; border-radius: 50%; background: #111; color: #fff; }
     .bundle-card[aria-pressed="true"] .bundle-tick { display: block; }
     .bundle-tick svg { display: block; width: 24px; height: 24px; }
+    /* The postcard deck on the cards page (2026-12-21, his words: "make them into a f deck of cards fanned out or stacked?
+       So you're not seeing the whole images, more like a bundle. What if it pops out from the side as we scroll down a
+       little ways. Bit of an indicator after the fact, not up front", then "let's see" to the spec; before it, the same
+       day, a row of six fronts under the opening paragraph, never live). Five postcard fronts fanned up from the lower
+       right corner, 12 degrees apart, turning about a point past the screen's edge: the front card lies level with its
+       right end (30%) off the screen, each card behind shows its upper edge only. A slip of white paper sticks out of the
+       deck at its left with the words. Out of sight until the cards page is scrolled half a window down (.out, set by the
+       script); it slides in from the edge and fans open. Two and a half windows further, about three from the top, it gets
+       small (.small; his "Maybe it could just reduce to "BUNDLE" after 3 screens"): the cards slide off the edge and the
+       slip draws in to the edge, saying BUNDLE, until the top of the page. Under the bar, the cart and the lists (z-index
+       40). Only the cards and the slip take a press, never the empty space around them. --w = a card's width. */
+    .bundle-deck { --w: clamp(130px, 11vw, 180px); position: fixed; right: 0; bottom: 28px; z-index: 40; display: block; width: calc(var(--w) * 0.7); height: calc(var(--w) * 0.671); pointer-events: none; visibility: hidden; transform: translateX(calc(100% + 200px)); transition: transform 0.45s ease, visibility 0s 0.45s; }
+    .bundle-deck.out { visibility: visible; transform: none; transition: transform 0.45s ease; }
+    .deck-cards { position: absolute; inset: 0; transition: transform 0.45s ease; }
+    .deck-cards img { pointer-events: auto; position: absolute; left: 0; bottom: 0; display: block; width: var(--w); max-width: none; aspect-ratio: 152 / 102; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transform-origin: 112% 50%; transition: transform 0.45s ease; }
+    .bundle-deck.out .deck-cards img { transform: rotate(calc(var(--n) * 12deg)); transition: transform 0.5s ease 0.2s; }
+    .deck-words { pointer-events: auto; position: absolute; right: calc(100% - 14px); bottom: 8px; padding: 9px 26px 9px 14px; background: #fff; color: #111; box-shadow: 0 4px 10px rgba(0,0,0,0.2); font-family: 'Urbanist', sans-serif; font-weight: 600; font-size: 0.8rem; line-height: 1.35; white-space: nowrap; transition: right 0.45s ease, padding 0.45s ease; }
+    .deck-name, .deck-price { display: block; }
+    .deck-name { letter-spacing: 0.06em; }
+    .deck-post { display: inline-block; vertical-align: bottom; max-width: 8em; overflow: hidden; white-space: pre; transition: max-width 0.45s ease; }
+    .deck-price { max-width: 12em; max-height: 1.35em; overflow: hidden; color: #555; transition: max-width 0.45s ease, max-height 0.45s ease, opacity 0.3s ease; }
+    .bundle-deck.small .deck-cards { visibility: hidden; transform: translateX(calc(var(--w) * 0.75 + 20px)); transition: transform 0.45s ease, visibility 0s 0.45s; }
+    .bundle-deck.small .deck-words { right: 0; padding-right: 14px; }
+    .bundle-deck.small .deck-post { max-width: 0; }
+    .bundle-deck.small .deck-price { max-width: 0; max-height: 0; opacity: 0; }
+    @media (hover: hover) { .bundle-deck.out:not(.small):hover { transform: translateX(-10px); } }
+    @media (prefers-reduced-motion: reduce) { .bundle-deck, .bundle-deck * { transition: none !important; } }
     /* The bundle's own screen (2026-12-20, his words: "if we click on the bundle in the cart it should open up, a preview
        of all the postcards picked, in full size or in two across on a desktop and, single, row on, mobile With an option
        to, change the quantity of each, remove it or add another and if it's removed then, there should also be the,
@@ -636,7 +663,20 @@
        with the picture's shadow, never taller than the window under the bar; tall ones last, the first of them on a new
        row (as on the cards page). Under each card, centred: minus, its count, plus (in the size buttons' thin line), then
        the cart's X. Under them all, past the bar's thin line: the thumbnails as under Add to cart, as many across as fit. */
-    .bundle-screen { position: relative; padding: 72px 4vw 120px; }
+    .bundle-screen { position: relative; padding: 72px 4vw 120px; overflow-anchor: none; }   /* pressBundleCard holds the pressed thumbnail in its place (2026-12-21) */
+    /* The four bundles under the screen's name, always there (2026-12-21, his words "when we get to the bundle page it
+       should list the bundles", then "can the named bundles on the bundle page be mroe interesting too" and "yes" to the
+       spec): each a fan of as many postcards as it holds, its price line under it; side by side, phones two by two. A
+       fan turns about a point one card's width under its middle and opens each time the screen does; the more cards, the
+       wider it opens (--a, set by the script). A press leads down to the small cards. --w = a card's width: the widest
+       fan, 2.36 of them, fits its column. */
+    .bundle-list { --w: 8.8vw; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 2vw; margin: 32px 0 0; padding: 0; list-style: none; font-size: clamp(1rem, 1.5vw, 1.35rem); font-weight: 500; color: #555; white-space: nowrap; }
+    .bundle-fan { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: center; cursor: pointer; }
+    .fan-cards { position: relative; display: block; height: calc(var(--w) * 1.2); margin-bottom: 14px; transition: transform 0.35s ease; }
+    .fan-cards img { position: absolute; left: calc(50% - var(--w) / 2); bottom: calc(var(--w) * 0.42); display: block; width: var(--w); max-width: none; aspect-ratio: 152 / 102; object-fit: cover; box-shadow: 0 2px 6px rgba(0,0,0,0.2); transform-origin: 50% calc(50% + var(--w)); transform: rotate(var(--a)); animation: fan-open 0.6s ease 0.1s backwards; }
+    @keyframes fan-open { from { transform: rotate(0deg); } }
+    @media (hover: hover) { .bundle-fan:hover .fan-cards { transform: scale(1.035); } }
+    @media (prefers-reduced-motion: reduce) { .fan-cards img { animation: none; } }
     .bundle-big { display: grid; grid-template-columns: repeat(2, 1fr); gap: 56px 4vw; margin-top: 40px; }
     .bundle-big:empty { display: none; }
     .big-card { display: flex; flex-direction: column; align-items: center; min-width: 0; }
@@ -908,6 +948,8 @@
       .shop { padding: 0 5vw 80px; }
       .set { padding-top: 44px; scroll-margin-top: 72px; }
       .shop-intro { padding-top: 44px; }
+      .bundle-deck { --w: 116px; bottom: 20px; }   /* the postcard deck (2026-12-21), smaller */
+      .deck-words { right: calc(100% - 12px); bottom: 6px; padding: 7px 22px 7px 10px; font-size: 0.7rem; }
       .set-title { margin-bottom: 24px; }
       .set-part { scroll-margin-top: 72px; }
       .set-part + .set-part { padding-top: 44px; }
@@ -948,6 +990,7 @@
       .contact-close { top: 18px; right: calc(5vw - 8px); }   /* where the cart's X sits on a phone */
       .faq { padding: 64px 5vw 80px; }
       .faq-close { top: 10px; right: calc(5vw - 10px); }
+      .bundle-list { --w: 17.6vw; grid-template-columns: 1fr 1fr; gap: 24px 4vw; margin-top: 24px; }   /* the four bundles, two by two (2026-12-21) */
       .bundle-screen { padding: 64px 5vw 80px; }   /* the bundle's own screen: the FAQ's edges, one card across */
       .done-screen { padding: 64px 5vw 80px; }   /* ORDER COMPLETE: the FAQ's edges */
       .done-items .line { grid-template-columns: 64px 1fr auto; }   /* the cart's phone line, without its X */
@@ -1014,6 +1057,14 @@
       <h1 class="set-title shop-title"><button type="button" aria-expanded="false" aria-controls="shop-intro-text">FINE ART<br class="shop-title-break"> PHOTOGRAPHY PRINTS</button></h1>
       <p class="shop-intro-text" id="shop-intro-text"><span class="shop-intro-lead">I am inspired by light and in awe of it. When I began taking photos as a teen, I had an <span class="shop-intro-end">old<span class="shop-intro-dots">…<svg class="shop-intro-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></span><span class="shop-intro-more"> Rolleiflex 35mm camera with a broken light meter. This was a blessing, I learned to see the light and know the exposure. Later I spent hours in the lab refining and obsessing over the prints, fine tuning my tools for dodging and burning. That same care goes into every print here, in rich colour, sized for a living room, a bedroom or an office wall. Each one is made to order by a fine art lab, framed prints come ready to hang, and shipping is included to Canada and the <span class="shop-intro-end">US.<svg class="shop-intro-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span></span></p>
     </div>
+
+    <!-- The postcard deck (2026-12-21, his "let's see" to the spec; see .bundle-deck in the style rules): pinned to the
+         screen's lower right corner while the cards show, so its place here plays no part; its price and its five
+         postcards are filled by the script. -->
+    <a class="bundle-deck" href="#bundle">
+      <span class="deck-words"><span class="deck-name"><span class="deck-post">POSTCARD </span>BUNDLE</span> <span class="deck-price"></span></span>
+      <span class="deck-cards"></span>
+    </a>
 
     <!-- One set in two parts (2026-12-14, his words: "Night Colours should be one Section with it broken into two,
          Toronto and Vancouver"). Before: two sets, NIGHT COLOURS TORONTO and NIGHT COLOURS VANCOUVER; their ids stay
@@ -1610,6 +1661,7 @@
   <button class="faq-close bundle-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="bundle-top">
     <h2 class="product-title">Postcard bundle</h2>
+    <ul class="bundle-list"></ul>
     <p class="product-price" hidden></p>
     <p class="product-size" hidden></p>
     <p class="bundle-say" hidden></p>
@@ -1829,6 +1881,12 @@
     var bundleGrid = pBundle.querySelector('.bundle-cards');
     var pickGrid = bundleScreen.querySelector('.bundle-cards');   // the same thumbnails on the bundle's own screen (see drawBundleScreen)
     function printOf(card) { var im = card.querySelector('img'); return im ? im.dataset.print || im.getAttribute('src') : ''; }   // the print's web copy (see .card-pic img)
+    function smallOf(card) { return printOf(card).replace(/_(EVEN|WEB)\.jpg$/, '_SMALL.webp'); }   // its postcard front, 420 px (make-cards.py; 2026-12-21, his "yes": the small cards loaded the 2000 px front)
+    function randomWide(n) {   // n wide postcards by chance, none twice (2026-12-21): the corner's deck, the bundle screen's fans
+      var all = [].filter.call(shop.querySelectorAll('.card'), function (c) { return hasPostcard(c) && !isTall(c); }), picks = [];
+      while (picks.length < n && all.length) picks.push(all.splice(Math.floor(Math.random() * all.length), 1)[0]);
+      return picks;
+    }
     function hasPostcard(card) { return !card.hasAttribute('data-book') && /_(EVEN|WEB)\.jpg$/.test(printOf(card)); }   // showFrame's test
     function buildBundleGrid(grid) {   // once for each grid: at the first postcard shown, at the bundle's own screen (after the sections took their order)
       bundleSizes.textContent = Object.keys(BUNDLES).map(function (n) { return n + ' for $' + BUNDLES[n].toFixed(2) + CUR; }).join(' · ');
@@ -1848,7 +1906,7 @@
           pic.style.aspectRatio = im.naturalWidth + ' / ' + im.naturalHeight;
           pic.classList.toggle('tall', im.naturalHeight > im.naturalWidth);
         });
-        im.src = printOf(c).replace(/_(EVEN|WEB)\.jpg$/, '_POSTCARD_FRONT.jpg');
+        im.src = smallOf(c);
         mark.innerHTML = tick;
         pic.appendChild(im);
         pic.appendChild(mark);
@@ -1884,10 +1942,12 @@
     function pressBundleCard(e) {   // a press puts the card in the cart, a second press takes it out
       var b = e.target.closest('.bundle-card');
       if (!b) return;
-      var id = b.getAttribute('data-item');
+      var id = b.getAttribute('data-item'), at = b.getBoundingClientRect().top;
       if (cartCards().indexOf(id) >= 0) cart = cart.filter(function (l) { return !(l.form === 'Postcard' && l.item === id); });
       else cart.push({ item: id, form: 'Postcard' });
       draw();
+      // on the bundle's own screen a picked card goes in above the thumbnails: the pressed one stays where it was (2026-12-21)
+      if (!bundleScreen.hidden) window.scrollBy({ top: b.getBoundingClientRect().top - at, left: 0, behavior: 'instant' });
     }
     bundleGrid.addEventListener('click', pressBundleCard);
     pickGrid.addEventListener('click', pressBundleCard);
@@ -2639,6 +2699,35 @@
     var bundlePrice = bundleScreen.querySelector('.product-price');
     var bundleCount = bundleScreen.querySelector('.product-size');
     var bundleInvite = bundleScreen.querySelector('.bundle-say');
+    // The four bundles as fans (2026-12-21, his "yes" to the spec; see .bundle-list in the style rules), built the first
+    // time the screen opens: a new random set each page load, no picture twice among the four. The card on top of a fan is
+    // never a FAMOUS one, as in the corner's deck. A press leads down to the small cards.
+    var bundleList = bundleScreen.querySelector('.bundle-list');
+    function buildBundleList() {
+      var sizes = Object.keys(BUNDLES).map(Number), picks = randomWide(sizes.reduce(function (sum, n) { return sum + n; }, 0));
+      sizes.forEach(function (n) {
+        var li = el('li'), b = el('button', 'bundle-fan'), fan = el('span', 'fan-cards'), own = picks.splice(0, n);
+        var span = 24 + 17 * Math.log2(n / 3);   // degrees from its first card to its last: 24 for 3 cards, about 70 for 20
+        b.type = 'button';
+        for (var k = 1; k < own.length && own[own.length - 1].closest('#knaan'); k++) own.unshift(own.pop());
+        own.forEach(function (c, i) {
+          var im = el('img');
+          im.alt = '';
+          im.decoding = 'async';
+          im.style.setProperty('--a', (-span / 2 + i * span / (n - 1)).toFixed(2) + 'deg');
+          im.src = smallOf(c);
+          fan.appendChild(im);
+        });
+        b.appendChild(fan);
+        b.appendChild(el('span', '', n + ' for $' + BUNDLES[n].toFixed(2) + CUR));
+        li.appendChild(b);
+        bundleList.appendChild(li);
+      });
+    }
+    bundleList.addEventListener('click', function (e) {
+      if (!e.target.closest('.bundle-fan')) return;
+      window.scrollTo({ top: pickGrid.getBoundingClientRect().top + window.scrollY - document.querySelector('.bar').offsetHeight, left: 0, behavior: 'smooth' });
+    });
     var bigCards = {};   // a card's id -> its block on the screen, kept while the card is in the bundle
     var bundleBack = false;   // the cards are one step back in the browser's history: the X goes Back
     function bigCard(id) {
@@ -2689,6 +2778,7 @@
       var was = !bundleScreen.hidden;
       if (!shop.hidden) gridScroll = window.scrollY;   // opened from the cards: keep their spot
       if (!pickGrid.firstChild) buildBundleGrid(pickGrid);
+      if (!bundleList.firstChild) buildBundleList();
       drawBundleScreen();
       sayBundle();
       shop.hidden = true;
@@ -2717,6 +2807,52 @@
       draw();
     });
     bundleScreen.querySelector('.bundle-close').addEventListener('click', closeBundleScreen);
+
+    // The postcard deck on the cards page (2026-12-21, his "let's see" to the spec; see .bundle-deck in the style rules):
+    // the smallest bundle's price from BUNDLES and five wide postcard fronts, a new random five each time the page loads
+    // (2026-12-21, his "the fan should randomize what images are there"), put in at the first scroll so they never hold up
+    // the page's own pictures. It comes out half a window down, gets small two and a half windows on from there (up or
+    // down, so a jump to a section shows the fan first), and goes back in at the top, where it starts over. A press opens the bundle's own screen as the cart's line does from the cards: its X, Esc and the browser's
+    // Back lead back to the cards at the same place.
+    (function () {
+      var deck = shop.querySelector('.bundle-deck'), fan = deck.querySelector('.deck-cards'), least = Object.keys(BUNDLES)[0];
+      deck.querySelector('.deck-price').textContent = least + ' for $' + BUNDLES[least].toFixed(2) + CUR;
+      function fill() {
+        var picks = randomWide(5);
+        for (var i = 1; i < picks.length && picks[0].closest('#knaan'); i++) picks.push(picks.shift());   // FAMOUS never first, as for the sections (NEVER_FIRST)
+        picks.forEach(function (c, n) {   // the first lies on top, level; each one after it goes under, turned a step more
+          var im = el('img');
+          im.alt = '';
+          im.decoding = 'async';
+          im.style.setProperty('--n', n);
+          im.src = smallOf(c);
+          fan.insertBefore(im, fan.firstChild);
+        });
+      }
+      var from = 0, shut = 0;   // the height it came out at; the wait for the slide back in
+      function follow() {
+        if (shop.hidden) return;   // another screen shows: the deck stays as it was left
+        if (window.scrollY > 0 && !fan.firstChild) fill();
+        var y = window.scrollY, h = window.innerHeight, isOut = deck.classList.contains('out');
+        if (y > h / 2) {
+          clearTimeout(shut);
+          if (!isOut) { from = y; deck.classList.remove('small'); deck.classList.add('out'); }
+          else if (Math.abs(y - from) > h * 2.5) deck.classList.add('small');
+        }
+        else if (isOut) {
+          deck.classList.remove('out');
+          shut = setTimeout(function () { deck.classList.remove('small'); }, 500);   // whole again once it is out of sight
+        }
+      }
+      window.addEventListener('scroll', follow, { passive: true });
+      window.addEventListener('resize', follow);
+      deck.addEventListener('click', function (e) {
+        if (e.button || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;   // those open it somewhere else
+        e.preventDefault();
+        bundleBack = true;
+        go(HOME + '#bundle');
+      });
+    })();
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape' || e.defaultPrevented || bundleScreen.hidden) return;
       if (panel.classList.contains('on') || setsMenu.classList.contains('open') || siteMenu.classList.contains('open') || contactBox.classList.contains('on')) return;
