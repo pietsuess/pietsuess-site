@@ -636,11 +636,14 @@
        script); it slides in from the edge and fans open. Two and a half windows further, about three from the top, it gets
        small (.small; his "Maybe it could just reduce to "BUNDLE" after 3 screens"): the cards slide off the edge and the
        slip draws in to the edge, saying BUNDLE, until the top of the page. Under the bar, the cart and the lists (z-index
-       40). Only the cards and the slip take a press, never the empty space around them. --w = a card's width. */
+       40). On a picture's own screen a press on Postcard brings it out too (2026-12-21 later, his ask and "yes").
+       Only the cards and the slip take a press, never the empty space around them. --w = a card's width. */
     .bundle-deck { --w: clamp(130px, 11vw, 180px); position: fixed; right: 0; bottom: 28px; z-index: 40; display: block; width: calc(var(--w) * 0.7); height: calc(var(--w) * 0.671); pointer-events: none; visibility: hidden; transform: translateX(calc(100% + 200px)); transition: transform 0.45s ease, visibility 0s 0.45s; }
+    .bundle-deck[hidden] { display: none; }
+    .bundle-deck.still, .bundle-deck.still * { transition: none !important; }   /* set in place without a slide (see render) */
     .bundle-deck.out { visibility: visible; transform: none; transition: transform 0.45s ease; }
     .deck-cards { position: absolute; inset: 0; transition: transform 0.45s ease; }
-    .deck-cards img { pointer-events: auto; position: absolute; left: 0; bottom: 0; display: block; width: var(--w); max-width: none; aspect-ratio: 152 / 102; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transform-origin: 112% 50%; transition: transform 0.45s ease; }
+    .deck-cards img { pointer-events: auto; position: absolute; left: 0; bottom: 0; display: block; width: var(--w); max-width: none; aspect-ratio: 152 / 102; object-fit: cover; background: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transform-origin: 112% 50%; transition: transform 0.45s ease; }
     .bundle-deck.out .deck-cards img { transform: rotate(calc(var(--n) * 12deg)); transition: transform 0.5s ease 0.2s; }
     .deck-words { pointer-events: auto; position: absolute; right: calc(100% - 14px); bottom: 8px; padding: 9px 26px 9px 14px; background: #fff; color: #111; box-shadow: 0 4px 10px rgba(0,0,0,0.2); font-family: 'Urbanist', sans-serif; font-weight: 600; font-size: 0.8rem; line-height: 1.35; white-space: nowrap; transition: right 0.45s ease, padding 0.45s ease; }
     .deck-name, .deck-price { display: block; }
@@ -1057,14 +1060,6 @@
       <h1 class="set-title shop-title"><button type="button" aria-expanded="false" aria-controls="shop-intro-text">FINE ART<br class="shop-title-break"> PHOTOGRAPHY PRINTS</button></h1>
       <p class="shop-intro-text" id="shop-intro-text"><span class="shop-intro-lead">I am inspired by light and in awe of it. When I began taking photos as a teen, I had an <span class="shop-intro-end">old<span class="shop-intro-dots">…<svg class="shop-intro-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></span><span class="shop-intro-more"> Rolleiflex 35mm camera with a broken light meter. This was a blessing, I learned to see the light and know the exposure. Later I spent hours in the lab refining and obsessing over the prints, fine tuning my tools for dodging and burning. That same care goes into every print here, in rich colour, sized for a living room, a bedroom or an office wall. Each one is made to order by a fine art lab, framed prints come ready to hang, and shipping is included to Canada and the <span class="shop-intro-end">US.<svg class="shop-intro-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span></span></p>
     </div>
-
-    <!-- The postcard deck (2026-12-21, his "let's see" to the spec; see .bundle-deck in the style rules): pinned to the
-         screen's lower right corner while the cards show, so its place here plays no part; its price and its five
-         postcards are filled by the script. -->
-    <a class="bundle-deck" href="#bundle">
-      <span class="deck-words"><span class="deck-name"><span class="deck-post">POSTCARD </span>BUNDLE</span> <span class="deck-price"></span></span>
-      <span class="deck-cards"></span>
-    </a>
 
     <!-- One set in two parts (2026-12-14, his words: "Night Colours should be one Section with it broken into two,
          Toronto and Vancouver"). Before: two sets, NIGHT COLOURS TORONTO and NIGHT COLOURS VANCOUVER; their ids stay
@@ -1670,6 +1665,14 @@
   <div class="bundle-cards bundle-pick"></div>
 </section>
 
+<!-- The postcard deck (2026-12-21, his "let's see" to the spec; see .bundle-deck in the style rules): pinned to the
+     screen's lower right corner while the cards show, and on a picture's screen once Postcard is pressed; its price and
+     its five postcards are filled by the script. -->
+<a class="bundle-deck" href="#bundle">
+  <span class="deck-words"><span class="deck-name"><span class="deck-post">POSTCARD </span>BUNDLE</span> <span class="deck-price"></span></span>
+  <span class="deck-cards"></span>
+</a>
+
 <!-- ORDER COMPLETE (2026-12-21, his "yes" to the spec; see .done-screen in the style rules): back from a finished payment,
      the lines bought and their Total, filled by the script (showDone). -->
 <section id="done" class="done-screen" aria-labelledby="done-title" hidden>
@@ -1914,11 +1917,14 @@
         grid.appendChild(b);
       });
     }
+    var followDeck = null;   // the postcard deck's own look at what shows (set further down, with the deck)
+    var deckFrom = null;   // the picture the deck was pressed on: Back from the bundle's screen opens it with Postcard picked
     function showBundle(on) {
       if (on && !bundleGrid.firstChild) buildBundleGrid(bundleGrid);
       pBundle.hidden = !on;
       product.classList.toggle('bundling', on);   // the buying column's rows on a wider screen (see .product.bundling)
       if (on) sayBundle();
+      if (followDeck) followDeck();   // Postcard picked or left: the deck in the corner
     }
     // The count words: "3 cards, $22.00 CAD. Add 2 more and save: 5 for $29.00 CAD." at a size, "4 cards. Add 1 more: 5
     // for $29.00 CAD." between sizes (the spec's two drafts, with CAD as every price); the largest size alone at 20, and
@@ -2504,7 +2510,7 @@
     var shopTitle = (titleTag && titleTag.getAttribute('data-shop')) || document.title;   // on a picture's address the worker keeps the shop's title there
     var wantLine = null;   // a cart line pressed, for the screen it opens (see openLine); used once
     function route() {
-      var name = '', want = wantLine, card = HOME === '/' ? byLink[location.pathname] : null;
+      var name = '', want = wantLine || deckFrom, card = HOME === '/' ? byLink[location.pathname] : null;
       wantLine = null;
       hideGlass();   // another picture, or back to the cards
       if (!card) {   // the address after "#": an old picture address, the FAQ, the bundle's screen or a set
@@ -2513,11 +2519,12 @@
       }
       document.title = card && card.getAttribute('data-title') ? card.getAttribute('data-title') + ' by Piet Suess' : shopTitle;   // as the worker's (src/seo.js)
       if (name !== 'faq') viaFaqMark = false;
-      if (name !== 'bundle') bundleBack = false;
+      if (name !== 'bundle') { bundleBack = false; deckFrom = null; }
       if (card) showProduct(card, want);
       else if (name === 'faq') showFaq();   // the FAQ's screen (2026-12-20)
       else if (name === 'bundle') showBundleScreen();   // the bundle's own screen (2026-12-20)
       else showShop(name);
+      if (followDeck) followDeck();   // the deck belongs to the cards and the pictures' screens
     }
     // The browser no longer puts the height back by itself (see the end of this script), so a jump from the cards to a set
     // or to the top keeps the spot it leaves with its address, and Back comes back to it as before (2026-12-18).
@@ -2812,10 +2819,15 @@
     // the smallest bundle's price from BUNDLES and five wide postcard fronts, a new random five each time the page loads
     // (2026-12-21, his "the fan should randomize what images are there"), put in at the first scroll so they never hold up
     // the page's own pictures. It comes out half a window down, gets small two and a half windows on from there (up or
-    // down, so a jump to a section shows the fan first), and goes back in at the top, where it starts over. A press opens the bundle's own screen as the cart's line does from the cards: its X, Esc and the browser's
-    // Back lead back to the cards at the same place.
+    // down, so a jump to a section shows the fan first), and goes back in at the top, where it starts over.
+    // On a picture's screen (2026-12-21 later, his "Can we have the postcard bundle fan on the side come up if somebody
+    // clicks postcard in any one of the photos?" + "yes" to the spec): a press on Postcard brings it out, Unframed or
+    // Framed sends it back in. It stays there, whole, while Postcard is picked, scrolled or not and from picture to picture
+    // (his "It should stay there"; for a while it got small at the first scroll, never live). Each of the two places
+    // keeps its own state. A press opens the bundle's own screen: its X, Esc and the browser's Back lead back to the cards
+    // at the same place, or to the picture, Postcard picked.
     (function () {
-      var deck = shop.querySelector('.bundle-deck'), fan = deck.querySelector('.deck-cards'), least = Object.keys(BUNDLES)[0];
+      var deck = document.querySelector('.bundle-deck'), fan = deck.querySelector('.deck-cards'), least = Object.keys(BUNDLES)[0];
       deck.querySelector('.deck-price').textContent = least + ' for $' + BUNDLES[least].toFixed(2) + CUR;
       function fill() {
         var picks = randomWide(5);
@@ -2829,27 +2841,46 @@
           fan.insertBefore(im, fan.firstChild);
         });
       }
-      var from = 0, shut = 0;   // the height it came out at; the wait for the slide back in
-      function follow() {
-        if (shop.hidden) return;   // another screen shows: the deck stays as it was left
-        if (window.scrollY > 0 && !fan.firstChild) fill();
-        var y = window.scrollY, h = window.innerHeight, isOut = deck.classList.contains('out');
-        if (y > h / 2) {
-          clearTimeout(shut);
-          if (!isOut) { from = y; deck.classList.remove('small'); deck.classList.add('out'); }
-          else if (Math.abs(y - from) > h * 2.5) deck.classList.add('small');
+      // out: it shows; small: only BUNDLE; from: the height it came out at; pressed: Postcard was pressed on a picture
+      var onCards = { out: false, small: false, from: 0 }, onPicture = { out: false, small: false, pressed: false }, last = onCards;
+      function render(at) {
+        var moved = at !== last, out = !!at && at.out;
+        last = at;
+        deck.hidden = !at;
+        if (moved || (out && !deck.classList.contains('out'))) {   // another screen, or not yet in sight: set in place first, no slide
+          deck.classList.add('still');
+          if (moved) deck.classList.toggle('out', out);
+          deck.classList.toggle('small', out && at.small);
+          void deck.offsetWidth;   // the browser takes it in
+          deck.classList.remove('still');
         }
-        else if (isOut) {
-          deck.classList.remove('out');
-          shut = setTimeout(function () { deck.classList.remove('small'); }, 500);   // whole again once it is out of sight
-        }
+        deck.classList.toggle('out', out);
+        if (out) deck.classList.toggle('small', at.small);
       }
+      function follow() {
+        var y = window.scrollY, h = window.innerHeight, at = !shop.hidden ? onCards : !product.hidden ? onPicture : null;   // null: the FAQ, the bundle's own screen, ORDER COMPLETE
+        if (at === onCards) {
+          onPicture.pressed = false;
+          if (y <= h / 2) at.out = false;
+          else if (!at.out) { at.out = true; at.small = false; at.from = y; }
+          else if (Math.abs(y - at.from) > h * 2.5) at.small = true;
+        }
+        else if (at) at.out = at.pressed && !pBundle.hidden;   // Postcard pressed and still picked (a book has no postcard); it stays, whole, however far the page is scrolled
+        if ((y > 0 || (at && at.out)) && !fan.firstChild) fill();
+        render(at);
+      }
+      followDeck = follow;
+      forms.addEventListener('click', function (e) {   // before the row's own listener, which shows the pick and calls follow
+        var b = e.target.closest('button');
+        if (b) onPicture.pressed = b.textContent === 'Postcard';
+      }, true);
       window.addEventListener('scroll', follow, { passive: true });
       window.addEventListener('resize', follow);
       deck.addEventListener('click', function (e) {
         if (e.button || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;   // those open it somewhere else
         e.preventDefault();
         bundleBack = true;
+        deckFrom = !product.hidden && current ? { item: current.getAttribute('data-item'), form: 'Postcard' } : null;
         go(HOME + '#bundle');
       });
     })();
