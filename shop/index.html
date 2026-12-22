@@ -674,6 +674,29 @@
     .bundle-deck.small .deck-price { max-width: 0; max-height: 0; opacity: 0; }
     @media (hover: hover) { .bundle-deck.out:not(.small):hover { transform: translateX(-10px); } }
     @media (prefers-reduced-motion: reduce) { .bundle-deck, .bundle-deck * { transition: none !important; } }
+    /* Their own fan (2026-12-22, his "I don't even know what is in my bundle, and I'm just clicking and adding" + "yes" to
+       the spec): on the bundle's own screen the deck holds the cards they picked, the newest on top; each pick lands on it
+       and its slip keeps count. Up to five cards 12 degrees apart as the deck, more of them closer, the same height. The
+       screen's end leaves room for it and PAY NOW, so the last small cards can be reached. */
+    .own-deck .deck-price { max-width: none; }
+    .own-deck .deck-cards img.lands { animation: deck-land 0.45s ease; }
+    @keyframes deck-land { from { opacity: 0; transform: translate(-40px, -90px) rotate(-10deg); } }
+    @media (prefers-reduced-motion: reduce) { .own-deck .deck-cards img.lands { animation: none; } }
+    /* PAY NOW (2026-12-22, his "When we reach one of the thresholds, there should be a pay now", "it should come in from the
+       right wherever they are. like the bundle" + "yes" to the spec): a black slip that slides in from the right edge, on
+       every screen, each time the cart's postcards reach a bundle's size (3, 5, 10 or 20), and stays while there are 3 or
+       more, the cart's total under its words (showPay). It stands
+       right above the postcard deck when that is out (above its fan, or above BUNDLE), else in the deck's corner.
+       --w = the deck's card width, --tall = its fan's height in card widths (their own fan is lower with few cards). */
+    .pay-slip { --w: clamp(130px, 11vw, 180px); position: fixed; right: 0; bottom: 28px; z-index: 40; display: block; margin: 0; padding: 10px 18px 10px 16px; border: 0; background: #111; color: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.2); font-family: 'Urbanist', sans-serif; font-weight: 600; text-align: left; white-space: nowrap; cursor: pointer; visibility: hidden; transform: translateX(calc(100% + 20px)); transition: transform 0.45s ease, bottom 0.45s ease, visibility 0s 0.45s; }
+    .pay-slip.out { visibility: visible; transform: none; transition: transform 0.45s ease, bottom 0.45s ease; }
+    .bundle-deck.out ~ .pay-slip { bottom: calc(40px + var(--w) * var(--tall, 1.3925)); }
+    .bundle-deck.out.small ~ .pay-slip { bottom: 82px; }
+    .pay-word, .pay-total { display: block; }
+    .pay-word { font-size: 1rem; line-height: 1.25; letter-spacing: 0.06em; }
+    .pay-total { font-size: 0.85rem; line-height: 1.35; }
+    @media (hover: hover) { .pay-slip:hover { background: #333; } }
+    @media (prefers-reduced-motion: reduce) { .pay-slip, .pay-slip.out { transition: none; } }
     /* The bundle's own screen (2026-12-20, his words: "if we click on the bundle in the cart it should open up, a preview
        of all the postcards picked, in full size or in two across on a desktop and, single, row on, mobile With an option
        to, change the quantity of each, remove it or add another and if it's removed then, there should also be the,
@@ -684,7 +707,7 @@
        with the picture's shadow, never taller than the window under the bar; tall ones last, the first of them on a new
        row (as on the cards page). Under each card, centred: minus, its count, plus (in the size buttons' thin line), then
        the cart's X. Under them all, past the bar's thin line: the thumbnails as under Add to cart, as many across as fit. */
-    .bundle-screen { position: relative; padding: 72px 4vw 120px; overflow-anchor: none; }   /* pressBundleCard holds the pressed thumbnail in its place (2026-12-21) */
+    .bundle-screen { position: relative; padding: 72px 4vw 340px; overflow-anchor: none; }   /* pressBundleCard holds the pressed thumbnail in its place (2026-12-21) */
     /* The four bundles under the screen's name, always there (2026-12-21, his words "when we get to the bundle page it
        should list the bundles", then "can the named bundles on the bundle page be mroe interesting too" and "yes" to the
        spec): each a fan of as many postcards as it holds, its price line under it; side by side, phones two by two. A
@@ -972,6 +995,9 @@
       .set { padding-top: 44px; scroll-margin-top: 72px; }
       .shop-intro { padding-top: 44px; }
       .bundle-deck { --w: 116px; bottom: 20px; }   /* the postcard deck (2026-12-21), smaller */
+      .pay-slip { --w: 116px; bottom: 20px; }   /* PAY NOW (2026-12-22): above the smaller deck */
+      .bundle-deck.out ~ .pay-slip { bottom: calc(32px + var(--w) * var(--tall, 1.3925)); }
+      .bundle-deck.out.small ~ .pay-slip { bottom: 66px; }
       .deck-words { right: calc(100% - 12px); bottom: 6px; padding: 7px 22px 7px 10px; font-size: 0.7rem; }
       .set-title { margin-bottom: 24px; }
       .set-part { scroll-margin-top: 72px; }
@@ -1014,7 +1040,7 @@
       .faq { padding: 64px 5vw 80px; }
       .faq-close { top: 10px; right: calc(5vw - 10px); }
       .bundle-list { --w: 17.6vw; grid-template-columns: 1fr 1fr; gap: 24px 4vw; margin-top: 24px; }   /* the four bundles, two by two (2026-12-21) */
-      .bundle-screen { padding: 64px 5vw 80px; }   /* the bundle's own screen: the FAQ's edges, one card across */
+      .bundle-screen { padding: 64px 5vw 270px; }   /* the bundle's own screen: the FAQ's edges, one card across */
       .done-screen { padding: 64px 5vw 80px; }   /* ORDER COMPLETE: the FAQ's edges */
       .done-items .line { grid-template-columns: 64px 1fr auto; }   /* the cart's phone line, without its X */
       .bundle-big { grid-template-columns: 1fr; gap: 44px; }
@@ -1692,6 +1718,17 @@
   <span class="deck-words"><span class="deck-name"><span class="deck-post">POSTCARD </span>BUNDLE</span> <span class="deck-price"></span></span>
   <span class="deck-cards"></span>
 </a>
+
+<!-- Their own fan (2026-12-22, his "yes" to the spec; see .own-deck in the style rules): on the bundle's own screen, the
+     picked cards and their count, filled by the script (followOwn). A press leads up to the cards shown large. -->
+<a class="bundle-deck own-deck" href="#bundle" hidden>
+  <span class="deck-words"><span class="deck-name"></span> <span class="deck-price"></span></span>
+  <span class="deck-cards"></span>
+</a>
+
+<!-- PAY NOW (2026-12-22, his "yes" to the spec; see .pay-slip in the style rules): right after the deck, whose place sets
+     its own. The script (draw) brings it out and writes the total; a press is a press on the cart's Checkout. -->
+<button class="pay-slip" type="button"><span class="pay-word">PAY NOW</span> <span class="pay-total"></span></button>
 
 <!-- ORDER COMPLETE (2026-12-21, his "yes" to the spec; see .done-screen in the style rules): back from a finished payment,
      the lines bought and their Total, filled by the script (showDone). -->
@@ -2579,6 +2616,7 @@
       else if (name === 'bundle') showBundleScreen();   // the bundle's own screen (2026-12-20)
       else showShop(name);
       if (followDeck) followDeck();   // the deck belongs to the cards and the pictures' screens
+      followOwn();   // their own fan to the bundle's own screen
     }
     // The browser no longer puts the height back by itself (see the end of this script), so a jump from the cards to a set
     // or to the top keeps the spot it leaves with its address, and Back comes back to it as before (2026-12-18).
@@ -2938,6 +2976,47 @@
         go(HOME + '#bundle');
       });
     })();
+    // Their own fan on the bundle's own screen (2026-12-22, his "yes" to the spec; see .own-deck in the style rules): one
+    // card for each postcard in the cart, the newest level on top, the older ones fanned up behind it; the slip = the count
+    // words. draw calls it at every change, route at every other screen. A press leads up to the cards shown large.
+    var ownDeck = document.querySelector('.own-deck');
+    var followOwn = (function () {
+      var fan = ownDeck.querySelector('.deck-cards'), have = ownDeck.querySelector('.deck-name'), more = ownDeck.querySelector('.deck-price'), held = [];
+      return function () {
+        if (bundleScreen.hidden) {
+          ownDeck.classList.remove('out');
+          ownDeck.hidden = true;
+          paySlip.style.removeProperty('--tall');
+          return;
+        }
+        var ids = cartCards(), n = ids.length, isOut = ownDeck.classList.contains('out'), before = held.slice();
+        held = ids.map(function (id) {   // a card already in the fan stays the same one, so it turns to its new place
+          for (var i = 0; i < before.length; i++) if (before[i] && before[i].id === id) { var h = before[i]; before[i] = null; return h; }
+          var im = el('img', isOut ? 'lands' : '');
+          im.alt = '';
+          im.decoding = 'async';
+          im.src = smallOf(cards[id]);
+          im.addEventListener('animationend', function () { im.classList.remove('lands'); });
+          fan.appendChild(im);
+          return { id: id, im: im };
+        });
+        before.forEach(function (h) { if (h) h.im.remove(); });
+        if (!n) { ownDeck.classList.remove('out'); return; }
+        var step = n > 5 ? 4 / (n - 1) : 1, turn = (n - 1) * step * 12 * Math.PI / 180;   // step in 12 degrees; turn = the last card's
+        held.forEach(function (h, i) { h.im.style.setProperty('--n', ((n - 1 - i) * step).toFixed(3)); });
+        var c = countParts(n);
+        have.textContent = c.have;
+        setText(more, c.more);
+        paySlip.style.setProperty('--tall', (0.3355 + 1.12 * Math.sin(turn) + 0.3355 * Math.cos(turn)).toFixed(4));   // the fan's top, for PAY NOW above it
+        if (ownDeck.hidden) { ownDeck.hidden = false; void ownDeck.offsetWidth; }   // in sight only after this, so it slides
+        ownDeck.classList.add('out');
+      };
+    })();
+    ownDeck.addEventListener('click', function (e) {
+      if (e.button || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+    });
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape' || e.defaultPrevented || bundleScreen.hidden) return;
       if (panel.classList.contains('on') || setsMenu.classList.contains('open') || siteMenu.classList.contains('open') || contactBox.classList.contains('on')) return;
@@ -3107,6 +3186,7 @@
     var list = panel.querySelector('.cart-items');
     var sum = panel.querySelector('.cart-sum');
     var checkout = panel.querySelector('.checkout');
+    var paySlip = document.querySelector('.pay-slip');   // PAY NOW, in from the right (2026-12-22)
     var cartBtn = document.querySelector('.bar-cart');
     var closeBtn = panel.querySelector('.cart-close');
     var xIcon = closeBtn.querySelector('svg');
@@ -3185,14 +3265,32 @@
       });
       return { total: total, shown: shown };
     }
+    // PAY NOW (2026-12-22; see .pay-slip in the style rules): it slides in from the right each time the postcards in the cart
+    // reach a bundle's size, 3, 5, 10 or 20, with the new total; already out, it slides out first and comes in again (his
+    // "It worked initially, now it doesn't": the cart is kept, so after the first time it was out already and never slid
+    // in again). Between the sizes it stays and its total follows; under 3 cards it goes. A kept cart: in, a moment after
+    // the page shows. The total = the whole cart, as Checkout takes it.
+    var payCount = -1, payWait = 0;   // the postcards at the last look (-1: none yet); the wait before it comes in
+    function showPay() {
+      var n = cartCards().length, was = payCount, isOut = paySlip.classList.contains('out');
+      function total() { paySlip.querySelector('.pay-total').textContent = sum.textContent; }
+      payCount = n;
+      if (n < Number(Object.keys(BUNDLES)[0])) { clearTimeout(payWait); payWait = 0; paySlip.classList.remove('out'); return; }
+      if (payWait) return;   // on its way in: it takes the newest total when it comes
+      if (n === was || (isOut && !BUNDLES[n])) { total(); return; }
+      paySlip.classList.remove('out');
+      payWait = setTimeout(function () { payWait = 0; total(); paySlip.classList.add('out'); }, was < 0 ? 700 : isOut ? 480 : 0);
+    }
     function draw() {
       var got = drawLines(cart, list, false);
       sum.textContent = money(got.total);
       checkout.disabled = cart.length === 0;
+      showPay();
       document.querySelectorAll('.count').forEach(function (n) { n.textContent = got.shown; });   // the lines the cart shows
       try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (err) {}
       if (bundleGrid.firstChild || pickGrid.firstChild) sayBundle();   // a picture's bundle: its ticks and count line follow the cart
       if (!bundleScreen.hidden) drawBundleScreen();   // the bundle's own screen too (2026-12-20)
+      followOwn();   // and their own fan on it (2026-12-22)
     }
     function openCart() {
       panel.classList.add('on');
@@ -3361,6 +3459,7 @@
     // between the two shows up; it is never what gets charged. A framed line goes with its frame colour; the worker
     // turns away one whose colour is not on its own list.
     var PAY = 'https://pay.pietsuess.com/checkout';   // the worker in Piet's Cloudflare
+    paySlip.addEventListener('click', function () { checkout.click(); });   // the same way to the payment page
     checkout.addEventListener('click', function () {
       if (!cart.length) return;
       var lines = payLines();   // the postcards as packCards groups them (2026-12-20)
