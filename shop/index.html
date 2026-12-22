@@ -609,10 +609,28 @@
        never pushes the card's back away from the front (the rows of the picture and the back keep their own heights).
        Phones: as built first, after the buying options and before his Vancouver words, the cards 3 or more across. */
     .product-bundle { margin-top: 20px; }
-    .bundle-head { position: sticky; top: 56px; z-index: 2; padding: 16px 0; background: #fff; }
+    .bundle-head { position: sticky; top: 56px; z-index: 2; padding: 10px 0; background: #fff; }
     .bundle-sizes, .bundle-say { margin: 0; font-size: 1rem; }
-    .bundle-sizes { color: #555; }
-    .bundle-say { margin-top: 6px; color: #111; font-weight: 500; }
+    /* The four sizes (2026-12-21, his "make ... text look better", this line, + "yes" to the spec; before: one line with
+       dots that broke in the middle of a size on phones): four equal columns, in line with the small cards under them on a
+       computer, the count in the buttons' letters over its price; two by two where the buying column is too narrow. */
+    .bundle-sizes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px 10px; white-space: nowrap; }
+    .size-count, .size-price { display: block; }
+    .size-count { font-family: 'Urbanist', sans-serif; font-weight: 600; font-size: 1.1rem; line-height: 1.25; color: #111; }
+    .size-price { font-size: 0.75rem; line-height: 1.35; color: #555; }
+    @media (min-width: 701px) and (max-width: 1080px) { .bundle-sizes { grid-template-columns: repeat(2, 1fr); } }
+    /* The count words (2026-12-21, his "let's make the add more and save text look better", "let's see it" to the spec and
+       "can't take up a bunch of space"): a small fan of the next bundle, the picked cards in it and the missing ones blank
+       white, beside three short lines: what is picked, "Add 2 more and save" in the titles' letters, the next bundle's
+       price. No taller with its smaller edges than the one long sentence it was. The cart shows the last two lines only. */
+    .bundle-say { display: flex; align-items: center; gap: 12px; margin-top: 8px; color: #111; }
+    .bundle-say[hidden] { display: none; }
+    .say-fan { --w: 40px; position: relative; flex: none; width: calc(var(--w) * 2.54); height: calc(var(--w) * 1.12); }
+    .say-fan > * { position: absolute; left: calc(50% - var(--w) / 2); bottom: calc(var(--w) * 0.375); display: block; width: var(--w); max-width: none; aspect-ratio: 152 / 102; object-fit: cover; background: #fff; box-shadow: 0 0 0 1px #dcdcd7, 0 1px 3px rgba(0,0,0,0.25); transform-origin: 50% calc(50% + var(--w) * 1.4); transform: rotate(var(--a)); }
+    .say-have, .say-more, .say-price { display: block; }
+    .say-have { font-size: 0.8rem; line-height: 1.25; color: #555; }
+    .say-more { font-family: 'Urbanist', sans-serif; font-weight: 600; font-size: 1.1rem; line-height: 1.25; letter-spacing: 0.02em; }
+    .say-price { font-size: 0.9rem; line-height: 1.3; }
     @media (min-width: 701px) {
       .product.bundling .product-info { grid-column: 2; grid-row: 2 / span 4; }
       .product.tall.bundling { grid-template-rows: auto auto; }
@@ -805,7 +823,9 @@
     .line-pic, .line-words { cursor: pointer; }
     .line-fronts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .line-fronts img { display: block; width: auto; height: 24px; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.2)); }
-    .line-invite { display: block; margin-top: 6px; font-size: 0.82rem; font-weight: 500; color: #111; }
+    .line-invite { display: block; margin-top: 6px; color: #111; }
+    .line-invite .say-more { font-size: 0.92rem; }
+    .line-invite .say-price { font-size: 0.8rem; }
     .cart-foot {
       flex: none;
       padding: 22px 28px 28px;
@@ -1892,7 +1912,14 @@
     }
     function hasPostcard(card) { return !card.hasAttribute('data-book') && /_(EVEN|WEB)\.jpg$/.test(printOf(card)); }   // showFrame's test
     function buildBundleGrid(grid) {   // once for each grid: at the first postcard shown, at the bundle's own screen (after the sections took their order)
-      bundleSizes.textContent = Object.keys(BUNDLES).map(function (n) { return n + ' for $' + BUNDLES[n].toFixed(2) + CUR; }).join(' · ');
+      bundleSizes.textContent = '';
+      Object.keys(BUNDLES).forEach(function (n) {
+        var one = el('span');
+        one.appendChild(el('span', 'size-count', n + ' for'));
+        one.appendChild(document.createTextNode(' '));
+        one.appendChild(el('span', 'size-price', '$' + BUNDLES[n].toFixed(2) + CUR));
+        bundleSizes.appendChild(one);
+      });
       var tick = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
       document.querySelectorAll('.card').forEach(function (c) {
         if (!hasPostcard(c)) return;
@@ -1926,16 +1953,43 @@
       if (on) sayBundle();
       if (followDeck) followDeck();   // Postcard picked or left: the deck in the corner
     }
-    // The count words: "3 cards, $22.00 CAD. Add 2 more and save: 5 for $29.00 CAD." at a size, "4 cards. Add 1 more: 5
-    // for $29.00 CAD." between sizes (the spec's two drafts, with CAD as every price); the largest size alone at 20, and
-    // past it the count alone. whole = false: only the words after the count, the cart's invitation (2026-12-20, his
-    // "yes" to the cart spec: "Add 2 more: 3 for $22.00 CAD."); '' where no size is left.
-    function countWords(n, whole) {
+    // The count words, in parts (2026-12-21, see .bundle-say in the style rules): have "3 cards, $22.00 CAD" at a size, "4
+    // cards" between sizes; more "Add 2 more and save" at a size, "Add 1 more" between; price "5 for $29.00 CAD"; next = the
+    // next size. From 20 cards on only have: no size is left.
+    function countParts(n) {
       var at = BUNDLES[n];
       var next = Object.keys(BUNDLES).map(Number).filter(function (k) { return k > n; })[0];
-      var more = next ? 'Add ' + (next - n) + ' more' + (at ? ' and save' : '') + ': ' + next + ' for $' + BUNDLES[next].toFixed(2) + CUR + '.' : '';
-      if (!whole) return more;
-      return n + (n === 1 ? ' card' : ' cards') + (at ? ', $' + at.toFixed(2) + CUR + '.' : '.') + (more ? ' ' + more : '');
+      return {
+        have: n + (n === 1 ? ' card' : ' cards') + (at ? ', $' + at.toFixed(2) + CUR : ''),
+        more: next ? 'Add ' + (next - n) + ' more' + (at ? ' and save' : '') : '',
+        price: next ? next + ' for $' + BUNDLES[next].toFixed(2) + CUR : '',
+        next: next
+      };
+    }
+    // The next bundle as a small fan: the picked cards in the order they went in, then blank ones, the first on top.
+    function sayFan(ids, next) {
+      var fan = el('span', 'say-fan'), span = 22 + 13 * Math.log2(next / 3);
+      for (var i = next - 1; i >= 0; i--) {
+        var one = el(ids[i] ? 'img' : 'span');
+        if (ids[i]) { one.alt = ''; one.src = smallOf(cards[ids[i]]); }
+        one.style.setProperty('--a', (-span / 2 + i * span / (next - 1)).toFixed(2) + 'deg');
+        fan.appendChild(one);
+      }
+      return fan;
+    }
+    // whole: with what is picked on top (a picture's screen); else only the invitation (the bundle's own screen has it above)
+    function fillSay(node, ids, whole) {
+      var c = countParts(ids.length), words = el('span', 'say-words');
+      node.textContent = '';
+      node.hidden = !ids.length || (!whole && !c.more);
+      if (node.hidden) return;
+      if (whole) words.appendChild(el('span', 'say-have', c.have));
+      if (c.more) {
+        node.appendChild(sayFan(ids, c.next));
+        words.appendChild(el('span', 'say-more', c.more));
+        words.appendChild(el('span', 'say-price', c.price));
+      }
+      node.appendChild(words);
     }
     // The ticks (both grids) and the count line from the cart's postcards (draw calls it at every change); none: no count line.
     function sayBundle() {
@@ -1943,7 +1997,7 @@
       [bundleGrid, pickGrid].forEach(function (g) {
         [].forEach.call(g.children, function (b) { b.setAttribute('aria-pressed', ids.indexOf(b.getAttribute('data-item')) >= 0 ? 'true' : 'false'); });
       });
-      setText(bundleSay, ids.length ? countWords(ids.length, true) : '');
+      fillSay(bundleSay, ids, true);
     }
     function pressBundleCard(e) {   // a press puts the card in the cart, a second press takes it out
       var b = e.target.closest('.bundle-card');
@@ -2779,7 +2833,7 @@
       });
       setText(bundlePrice, n ? '$' + (packCards(ids).cents / 100).toFixed(2) + CUR : '');   // the cart line's price
       setText(bundleCount, n ? n + (n === 1 ? ' card' : ' cards') : '');
-      setText(bundleInvite, n ? countWords(n, false) : '');   // the cart line's invitation
+      fillSay(bundleInvite, ids, false);   // the cart line's invitation, with its fan
     }
     function showBundleScreen() {
       var was = !bundleScreen.hidden;
@@ -3106,9 +3160,13 @@
         // a framed line names its frame colour: "Framed, Black"
         if (l.paper) words.appendChild(el('span', 'line-form', l.paper + ', ' + (l.form === 'Framed' ? l.form + ', ' + l.colour : l.form)));   // the book has no paper
         else if (postcards && !many) words.appendChild(el('span', 'line-form', l.form));   // one postcard: its one word
-        if (postcards && !paid) {   // the bundle's count words ask for more (countWords); none past the largest size
-          var invite = countWords(ids.length, false);
-          if (invite) words.appendChild(el('span', 'line-invite', invite));
+        if (postcards && !paid) {   // the bundle's count words ask for more (countParts), in two lines; none past the largest size
+          var invite = countParts(ids.length), ask = el('span', 'line-invite');
+          if (invite.more) {
+            ask.appendChild(el('span', 'say-more', invite.more));
+            ask.appendChild(el('span', 'say-price', invite.price));
+            words.appendChild(ask);
+          }
         }
         li.appendChild(pic);
         li.appendChild(words);
