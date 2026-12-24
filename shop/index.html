@@ -557,7 +557,7 @@
     .choices.sizes button { text-transform: none; letter-spacing: 0.04em; white-space: nowrap; }
     .product-title[hidden] + .product-price { margin-top: 0; }
     /* "Shipping included" under the price (2026-12-19, his "yes do that"): the look of the lines under Add to cart; gone with the price */
-    .product-price[hidden] + .product-ship { display: none; }
+    .product-price[hidden] ~ .product-ship { display: none; }
     .choices button {
       height: 50px;
       padding: 0;
@@ -1045,6 +1045,88 @@
       .done-items .line { grid-template-columns: 64px 1fr auto; }   /* the cart's phone line, without its X */
       .bundle-big { grid-template-columns: 1fr; gap: 44px; }
       .big-pic { max-height: calc(100vh - 64px - 140px); }
+    }
+    /* THE NEW PRINTS (2026-12-23, his "so let's get my canada / us version up and running", the spec, his "right."): an
+       opened photo's right side as on the samples page he approved, and the photo in the new lab's frames and papers. Only
+       while the worker has put the new prints in the page (NEW in the script): .product.new; else the page is as before.
+       Letters, sizes, colours and surfaces are the samples page's own (samples-page.js in the worker folder). */
+    .product-price s { margin-right: 6px; color: #6a6a66; font-weight: 400; }
+    .product-price small { margin-left: 6px; font-size: 1rem; }
+    .product.new .pick-group { margin-top: 28px; padding-top: 22px; border-top: 1px solid #dededa; }
+    .product.new .pick-group[hidden] { display: none; }
+    .pick-name { margin: 0 0 14px; font-family: 'Urbanist', sans-serif; font-weight: 600; font-size: 1.05rem; letter-spacing: 0.1em; line-height: 1; }
+    .product.new .pick-group .choices { margin-top: 0; }
+    .product.new .pick-group .sizes { grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
+    .product.new .pick-group button { padding: 0 4px; color: #111; letter-spacing: 0.06em; text-transform: none; }
+    .product.new .pick-group button[aria-pressed="true"] { background: #111; border-color: #111; box-shadow: none; color: #fff; }
+    .product.new .pick-group .papers { grid-template-columns: repeat(var(--n, 6), 1fr); gap: 14px; }   /* as many as there are: a picture without canvas shows five papers */
+    .product.new .pick-group .colours { grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }   /* nine frames: three full rows */
+    .product.new .pick-group .looks button, .product.new .pick-group .looks button[aria-pressed="true"] { display: flex; flex-direction: column; align-items: stretch; gap: 10px; height: auto; padding: 0; border: 0; background: none; box-shadow: none; color: #6a6a66; font-size: 0.78rem; letter-spacing: 0.03em; line-height: 1.15; text-align: center; }
+    .product.new .pick-group .looks button:hover, .product.new .pick-group .looks button[aria-pressed="true"] { color: #111; }
+    .product.new .pick-group .looks button[aria-pressed="true"] > :first-child { outline: 2px solid #111; outline-offset: 3px; }
+    .product.new .pick-group .looks button:disabled { color: #b5b5b0; }
+    .product.new .pick-group .looks button:disabled > :first-child { opacity: 0.3; }
+    .product.new.choosing .add { margin-top: 28px; }
+    /* the frames: the lab's own colours and shapes; .mini = a frame's small picture, .frame = around the photo and in the cart */
+    .mini { --face: 18px; box-sizing: border-box; display: block; position: relative; width: 100%; aspect-ratio: 1; border: var(--face) solid; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.3), inset 0 1px 4px rgba(0,0,0,0.3); }
+    .mini.in-wide-white { --face: 26px; }   /* as much wider as the real one */
+    .frame[class*="in-"] { --face: var(--band); }
+    .in-black.in-black { border-color: #232323 #1d1d1d #171717 #1a1a1a; }
+    .in-white.in-white, .in-wide-white.in-wide-white { border-color: #f7f7f7 #f1f1f1 #e9e9e8 #efefee; }
+    .in-natural.in-natural { border-color: #e6d3c2 #e3cebb #d8c2ae #dfcab7; }
+    .in-silver.in-silver { border-color: #cbcdcd #d3d5d5 #e7e9e8 #e1e3e2; }   /* the slope down to the print, and its thin rim */
+    .in-silver::before { content: ""; position: absolute; inset: calc(var(--face) * -1); border: calc(var(--face) * 0.2857) solid; border-color: #eceded #e7e8e8 #d9dada #dfe0e0; }
+    .in-silver-wood.in-silver-wood { border-color: #ebebeb #e4e4e4 #d9d9d9 #dfdfdf; }
+    .in-dark-brown.in-dark-brown { border-color: #3c302a #362b26 #2c231f #312723; }
+    .in-pale-grain.in-pale-grain { border-color: #dfccaf #dbc8ab #d1bea1 #d7c4a7; }   /* the two wood boxes: the grain runs along each side */
+    .in-brown-grain.in-brown-grain { border-color: #a68f82 #a28b7e #978073 #9d8679; }
+    .in-pale-grain::before, .in-brown-grain::before, .in-pale-grain::after, .in-brown-grain::after { content: ""; position: absolute; inset: calc(var(--face) * -1); --far: calc(100% - var(--face)); }
+    .in-pale-grain::before, .in-brown-grain::before { background: url(images/surface-grain.webp) 0 0 / calc(var(--face) * 12) calc(var(--face) * 2); clip-path: polygon(0 0, 100% 0, var(--far) var(--face), var(--face) var(--face), 0 0, 0 100%, 100% 100%, var(--far) var(--far), var(--face) var(--far), 0 100%); }
+    .in-pale-grain::after, .in-brown-grain::after { background: url(images/surface-grain-up.webp) 0 0 / calc(var(--face) * 2) calc(var(--face) * 12); clip-path: polygon(0 0, 0 100%, var(--face) var(--far), var(--face) var(--face), 0 0, 100% 0, 100% 100%, var(--far) var(--far), var(--far) var(--face), 100% 0); }
+    .in-pale-grain::before, .in-pale-grain::after { opacity: 0.45; }
+    .in-brown-grain::before, .in-brown-grain::after { opacity: 0.8; }
+    /* the papers: .new-paper = the sheet's own white under the photo, .surface = its surface over it; .look = a paper's small picture */
+    .product.new .product-pic { isolation: isolate; }
+    .new-paper, .new-top, .surface { position: absolute; pointer-events: none; }
+    .new-paper[hidden], .new-top[hidden] { display: none; }
+    .surface { inset: 0; }
+    .look { display: block; position: relative; aspect-ratio: 1; overflow: hidden; isolation: isolate; box-shadow: 0 0 0 1px #d6d6d1; --near: 1.7; }
+    .look .ink { position: absolute; inset: 0; background: center / 900% auto no-repeat; mix-blend-mode: multiply; }
+    :is(.look, .new-paper).on-cotton { background: #fffcf6; }
+    :is(.look, .new-paper).on-matte { background: #fefefd; }
+    :is(.look, .new-paper).on-satin { background: #fdfdfd; }
+    :is(.look, .new-paper).on-glossy { background: #fcfdff; }
+    :is(.look, .new-paper).on-pearl { background: #f7f8fa; }
+    :is(.look, .new-paper).on-canvas { background: #fdfcf9; }
+    .on-cotton .surface { background: url(images/surface-cotton.png) 0 0 / calc(128px * var(--near, 1)), rgba(255,255,255,0.03); }
+    .on-matte .surface { background: rgba(255,255,255,0.05); }
+    .on-satin .surface { background: linear-gradient(112deg, rgba(255,255,255,0) 12%, rgba(255,255,255,0.24) 40%, rgba(255,255,255,0.1) 58%, rgba(255,255,255,0) 86%); }
+    .on-glossy .ink, .on-pearl .ink { filter: contrast(1.07) saturate(1.08); }
+    .on-glossy .surface { background: linear-gradient(112deg, rgba(255,255,255,0) 33%, rgba(255,255,255,0.3) 33.4%, rgba(255,255,255,0.13) 47%, rgba(255,255,255,0) 47.4%, rgba(255,255,255,0) 50%, rgba(255,255,255,0.22) 50.4%, rgba(255,255,255,0.12) 56%, rgba(255,255,255,0) 56.4%); }
+    .on-pearl .surface { background: url(images/surface-pearl.png) 0 0 / calc(64px * var(--near, 1)), linear-gradient(104deg, rgba(255,205,235,0.2), rgba(200,235,255,0.24) 30%, rgba(255,255,255,0.34) 42%, rgba(255,244,205,0.2) 47%, rgba(215,205,255,0.2) 70%, rgba(205,255,235,0.18)); }
+    .on-canvas .surface { background: url(images/surface-canvas.webp) 0 0 / calc(400px * var(--near, 1)); mix-blend-mode: hard-light; opacity: 0.5; }
+    /* The photo stays put while the choices go by (his ask on the samples page, computers and phones). Not with a postcard's
+       back or other pictures under it. His Vancouver words stay under the photo. */
+    /* The price again right under the photo while the one beside it has scrolled out of sight (2026-12-23, his "can we put
+       the price under the preview if we scroll it off frame?"): --under = the drawn print's lower edge (showFrame). On a
+       phone it sits between the two arrows. It takes no presses. */
+    .new-under { position: absolute; left: 0; right: 0; top: calc(var(--under, 100%) + 30px); z-index: 2; margin: 0; font-size: 1.35rem; font-weight: 500; line-height: 1.2; text-align: center; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+    .new-under.on { opacity: 1; }
+    .new-under s { margin-right: 6px; color: #6a6a66; font-weight: 400; }
+    .new-under small { margin-left: 6px; font-size: 0.75em; }
+    .product.tall .new-under { top: calc(var(--under, 100%) + 14px); }   /* an upright photo fills the window's height: less room under it */
+    @media (min-width: 701px) {
+      .product.new.choosing .product-pic { position: sticky; top: 106px; }   /* the middle of the window under the bar */
+      .product.new.choosing.tall .product-pic { top: 72px; }
+      .product.new.choosing:not(.tall) { grid-template-rows: auto 1fr; }
+    }
+    @media (max-width: 700px) {
+      .product.new.choosing { display: block; }   /* in a one-column grid it could not leave its own row */
+      .product.new.choosing .product-pic { position: sticky; top: 64px; z-index: 3; margin: 0 0 68px; }
+      .product.new.choosing .product-pic::before { content: ""; position: absolute; inset: 0 -5vw -44px; z-index: -1; background: #fff; }   /* the two arrows sit under the photo */
+      .product.new.choosing.tall .product-pic { aspect-ratio: auto; height: 45vh; height: 45svh; }
+      .product.new.choosing .product-text { margin-top: 24px; }
+      .new-under, .product.tall .new-under { top: 100%; font-size: 0.95rem; line-height: 44px; }
     }
   </style>
 </head>
@@ -2145,6 +2227,104 @@
                         'Lustre':      { Unframed: [61, 87, 97, 103, 142, 143], Framed: [289, 352, 427, 527, 570, 634] },
                         'Watercolour': { Unframed: [66, 94, 112, 129, 196, 210], Framed: [296, 363, 469, 509, 604, 673] } } }
     };
+    // THE NEW PRINTS (2026-12-23, see the style rules): null = the shop as it was. The worker puts the second lab's papers,
+    // frames and prices here (src/new-prints.js) for the visitors who get them. Sizes stay the cards' own.
+    var NEW = /*NEW PRINTS*/null;
+    var pFrom = null, pPaper = null, pTop = null, pUnder = null;   // "Now printed in Canada"; the sheet under the photo and its surface over it; the price under the photo
+    if (NEW) {
+      product.classList.add('new');
+      [['SIZE', [sizes]], ['PAPER', [papers]], ['FRAME', [forms, colours]]].forEach(function (g) {
+        var box = el('div', 'pick-group'), name = el('h3', 'pick-name', g[0]);
+        name.id = 'pick-' + g[0].toLowerCase();
+        box.setAttribute('role', 'group');
+        box.setAttribute('aria-labelledby', name.id);
+        g[1][0].parentNode.insertBefore(box, g[1][0]);
+        box.appendChild(name);
+        g[1].forEach(function (row) { box.appendChild(row); });
+      });
+      papers.classList.add('looks');
+      papers.textContent = '';   // filled for each picture (newPapers)
+      colours.classList.add('looks');
+      colours.textContent = '';
+      NEW.colours.forEach(function (c) { colours.appendChild(newTile(el('span', 'mini ' + inFrame(c)), c)); });
+      pick(colours, colours.firstChild);
+      pFrom = el('p', 'product-ship', 'Now printed in Canada');
+      pPrice.parentNode.insertBefore(pFrom, pPrice.nextSibling);
+      pPaper = el('div', 'new-paper');
+      pTop = el('div', 'new-top');
+      pTop.appendChild(el('div', 'surface'));
+      pPaper.hidden = pTop.hidden = true;
+      pImg.parentNode.insertBefore(pPaper, pImg);
+      pImg.parentNode.insertBefore(pTop, pImg.nextSibling);
+      pUnder = el('p', 'new-under');
+      pUnder.setAttribute('aria-hidden', 'true');   // the price beside the photo is the one read out
+      pImg.parentNode.appendChild(pUnder);
+      window.addEventListener('scroll', underPrice, { passive: true });
+      // three answers describe the first lab's papers, frames and parcels: the new lab's in their place (my drafts, his "yes" 2026-12-23)
+      var answers = {
+        'Which papers can I choose?': 'Cotton rag, 300 gsm, with an etching texture. Fine art matte, 230 gsm, with a smooth face. Satin photo paper, 240 gsm, with a soft sheen. Glossy photo paper. Metallic pearl photo paper, 255 gsm. Some pictures also come on fine art canvas, 410 gsm.',
+        'How do the frames look?': 'Nine frames, 7/8” to 1 1/4” wide, with acrylic glazing. The print sits inside with its white edge around the picture and comes ready to hang.',
+        'How do unframed prints arrive?': 'Rolled in a tube, as a loose sheet with white paper around the picture, ready for your own frame. 8” x 10” and smaller come flat.'
+      };
+      [].forEach.call(document.querySelectorAll('.faq-item'), function (d) {
+        var a = answers[d.querySelector('.faq-q').textContent];
+        if (a) d.querySelector('.faq-a').textContent = a;
+      });
+    }
+    function inFrame(colour) { return 'in-' + colour.toLowerCase().replace(' ', '-'); }
+    function newTile(look, label) {   // a paper or a frame to press: its small picture, its name
+      var b = el('button');
+      b.type = 'button';
+      b.appendChild(look);
+      b.appendChild(el('span', '', label));
+      return b;
+    }
+    function newPapers(card) {   // the picture close up on each paper; canvas only on the pictures he ticked
+      papers.textContent = '';
+      NEW.papers.forEach(function (p) {
+        if (p === 'Canvas' && NEW.canvas.indexOf(card.getAttribute('data-item')) < 0) return;
+        var look = el('span', 'look on-' + p.toLowerCase()), ink = el('span', 'ink');
+        ink.style.backgroundImage = 'url("' + printOf(card) + '")';
+        look.appendChild(ink);
+        look.appendChild(el('span', 'surface'));
+        papers.appendChild(newTile(look, p));
+      });
+      papers.style.setProperty('--n', papers.children.length);
+    }
+    function newMatte() { return [].filter.call(papers.children, function (b) { return b.textContent === NEW.framed[0]; })[0]; }   // the paper a photo opens with, and the one a pick falls back to
+    function isPrint() { return !!current && !current.hasAttribute('data-book') && pressed(forms) !== 'Postcard'; }
+    function newCents(card, size, paper, form, colour) {   // cents; 0 = not for sale
+      if (paper === 'Canvas' && NEW.canvas.indexOf(card.getAttribute('data-item')) < 0) return 0;
+      var row = NEW.prices[size] && NEW.prices[size][paper];
+      return (row && row[form === 'Framed' ? colour : 'Unframed']) || 0;
+    }
+    function newPrice() {   // the old price crossed out before the new one, "Reduced" after it; prints only, none on canvas (the shop sold none)
+      var print = isPrint(), size = pressed(sizes), paper = pressed(papers), form = pressed(forms);
+      pFrom.hidden = !print;
+      var was = print && paper !== 'Canvas' && NEW.was[size] ? NEW.was[size][form] : 0;
+      if (!was || was <= newCents(current, size, paper, form, pressed(colours))) return;
+      pPrice.prepend(el('s', '', '$' + (was / 100).toFixed(2)), ' ');
+      pPrice.append(' ', el('small', '', 'Reduced'));
+    }
+    function underPrice() {   // out of sight = behind the bar, or on a phone behind the photo and its arrows
+      var on = !product.hidden && product.classList.contains('choosing') && !pPrice.hidden;
+      if (on) on = pPrice.getBoundingClientRect().bottom < (WIDE_SCREEN.matches ? document.querySelector('.bar').offsetHeight : pImg.parentNode.getBoundingClientRect().bottom + 44);
+      if (on) pUnder.innerHTML = pPrice.innerHTML;
+      pUnder.classList.toggle('on', on);
+    }
+    // A frame's numbers in inches: face = how wide it is; seat = how far outside the paper it begins (the rest of it covers
+    // the paper's edge); room = the space kept for it, so the photo keeps its size from frame to frame.
+    function frameOf(colour) {
+      if (!NEW) return { face: FRAME_MM / 25.4, seat: FRAME_MM / 25.4, room: FRAME_MM / 25.4 };
+      return { face: NEW.faces[colour], seat: NEW.seats[colour], room: Math.max(NEW.face, NEW.seats[colour]) };
+    }
+    function newLook(w, h, aw, ah, framed) {   // the sheet and its surface where the paper lies; the frame picked
+      var at = 'left:' + (aw - w) / 2 + 'px;top:' + (ah - h) / 2 + 'px;width:' + w + 'px;height:' + h + 'px', on = ' on-' + pressed(papers).toLowerCase();
+      pPaper.className = 'new-paper' + on;
+      pTop.className = 'new-top' + on;
+      pPaper.style.cssText = pTop.style.cssText = at;
+      pFrame.className = 'frame ' + (framed ? inFrame(pressed(colours)) : 'sheet');
+    }
     function shapeOf(card) { return SHAPES[card.getAttribute('data-shape')] || null; }
     // A card with data-max stops at that size: the larger sizes of its shape are not offered for it (its print sheet
     // is made for that size). Without one, or with one that is no size of its shape: every size of the shape.
@@ -2224,7 +2404,7 @@
       var L = a4 ? 297 * MM : rule[i] === 'a1' ? 841 * MM : Math.max(n[0], n[1]),
           S = a4 ? 210 * MM : rule[i] === 'a1' ? 594 * MM : Math.min(n[0], n[1]);
       var p = pic(rule[i], L, S), name = n, up = isTall(card);
-      var fp = form === 'Framed' && FRAME_PAPER[shape] && FRAME_PAPER[shape][i] && FRAME_PAPER[shape][i][paper];
+      var fp = !NEW && form === 'Framed' && FRAME_PAPER[shape] && FRAME_PAPER[shape][i] && FRAME_PAPER[shape][i][paper];
       if (fp) {
         L = fp[0] * MM; S = fp[1] * MM;
         if (fp[2]) { var one = function (x) { return Math.round(x * 10) / 10; }; name = up ? [one(S), one(L)] : [one(L), one(S)]; if (fp[2] === 'fit') p = pic('fit', L, S); }
@@ -2244,11 +2424,13 @@
     // "$121.00 CAD", the same font and size): here for the cards, the picture's screen and the cart lines; money() for
     // the cart total. No price = '' as before (no CAD alone). cents() keeps only the digits, so the sums are unchanged.
     var CUR = ' CAD';
-    function priceOf(card, size, paper, form) {
+    function priceOf(card, size, paper, form, colour) {   // colour: only the new prints ask for it (NEW)
       if (form === 'Postcard') return card.hasAttribute('data-book') ? '' : '$' + POSTCARD.toFixed(2) + CUR;
       var s = shapeOf(card);
       if (!s) return card.dataset.price ? card.dataset.price + CUR : '';
-      var i = sizesOf(card).indexOf(size), row = s.price[paper] && s.price[paper][form];
+      var i = sizesOf(card).indexOf(size);
+      if (NEW) { var n = i < 0 ? 0 : newCents(card, size, paper, form, colour); return n ? '$' + (n / 100).toFixed(2) + CUR : ''; }
+      var row = s.price[paper] && s.price[paper][form];
       return (i < 0 || !row || !row[i]) ? '' : '$' + row[i].toFixed(2) + CUR;
     }
     // A bundle line ({ item, form: 'Bundle', cards }) holds 3, 5, 10 or 20 cards of pictures that have a postcard, the
@@ -2262,7 +2444,7 @@
     }
     function linePrice(l) {
       if (l.form === 'Bundle') return okBundle(l) ? '$' + BUNDLES[l.cards.length].toFixed(2) + CUR : '';
-      return priceOf(cards[l.item], l.size, l.paper, l.form);
+      return priceOf(cards[l.item], l.size, l.paper, l.form, l.colour);
     }
     // The cart's postcards as the checkout gets them (2026-12-20, his "yes" to the cart spec: "the cheapest mix of 3 for
     // $22, 5 for $29, 10 for $49 and 20 for $86, with any extras at $14 each"): the cheapest mix for that many cards,
@@ -2309,7 +2491,8 @@
       return b ? b.textContent : '';
     }
     function showPrice() {
-      if (current) setText(pPrice, priceOf(current, pressed(sizes), pressed(papers), pressed(forms)));
+      if (current) setText(pPrice, priceOf(current, pressed(sizes), pressed(papers), pressed(forms), pressed(colours)));
+      if (NEW) newPrice();
       showAbout();
     }
     // Under Add to cart: for the picked size, paper and form, a line of what it is and one or two sentences on how it
@@ -2357,10 +2540,45 @@
     // chosen as an option"): the picked colour's one shows under the colour row while Framed is picked.
     var FRAME_CORNER = { 'Black': 'classic-black.png', 'White': 'classic-white.png', 'Natural': 'classic-natural.png',
                          'Silver': 'classic-antique-silver.png', 'Dark Brown': 'classic-brown.png' };
+    // THE NEW PRINTS' LINES (2026-12-23, his "where are the descriptions of the products?"): my drafts, his "yes" the same day. Facts
+    // from the lab's own pages (fineart-print, canvas-print, mainframe, read 2026-12-23); the lines on how a paper feels are
+    // his approved ones of 2026-12-12 where they hold. Glossy's weight left out: the lab's page gives two.
+    var NEW_ABOUT = {
+      'Cotton': ['100% cotton rag, 300 gsm, natural white, with an etching texture.', 'A heavy art paper with a texture you can feel under your fingertips. The picture takes on a painted, tactile quality.'],
+      'Matte': ['Fine art matte paper, 230 gsm, neutral white.', 'A smooth paper with a quiet matte face. Colours sit deep in the sheet.'],
+      'Satin': ['Satin photo paper, 240 gsm, with a soft sheen.', 'A photo paper with a gentle sheen. It holds up well under glass or bare on the wall.'],
+      'Glossy': ['Glossy photo paper, acid-free.', 'A photo paper with a glossy face that keeps the dark deep and the colours bright.'],
+      'Pearl': ['Metallic pearl photo paper, 255 gsm, high gloss.', 'A pearl shimmer that moves with the light and gives the picture depth.'],
+      'Canvas': ['Fine art canvas, 410 gsm.', 'A heavy canvas with a weave you can see and feel through the picture.']
+    };
+    var NEW_FRAMES = {
+      'Black': 'Wood frame with a satin black finish, 7/8” wide.',
+      'White': 'Wood frame with a satin white finish, 7/8” wide.',
+      'Wide White': 'Wood frame with a satin white finish, 1 1/4” wide.',
+      'Natural': 'Natural wood frame, 7/8” wide.',
+      'Silver': 'Polystyrene frame with a silver finish, 7/8” wide.',
+      'Silver Wood': 'Wood frame with a silver finish, 1” wide.',
+      'Dark Brown': 'Wood frame with a dark brown finish, 7/8” wide.',
+      'Pale Grain': 'Wood box frame with a pale grain, 1” wide and 2” deep.',
+      'Brown Grain': 'Wood box frame with a brown grain, 1” wide and 2” deep.'
+    };
+    function newAbout(add, n) {   // n = the size's two numbers: the lab sends up to 8 x 10 flat, larger ones in a tube
+      var about = NEW_ABOUT[pressed(papers)];
+      if (about) add(about[0], about[1]);
+      if (pressed(forms) === 'Framed') { add(NEW_FRAMES[pressed(colours)], 'The print comes framed behind acrylic, ready to hang.'); return; }
+      var flat = n.length === 2 && Math.min(n[0], n[1]) <= 8 && Math.max(n[0], n[1]) <= 10;
+      add('Printed with a white border. Ships ' + (flat ? 'flat.' : 'rolled in a tube.'),
+          pressed(papers) === 'Canvas' ? 'The print arrives as a loose canvas with white around the picture, ready for your own frame.'
+            : 'The print arrives as a loose sheet with white paper around the picture, ready for your own frame or a clip on the wall.');
+    }
     function showAbout() {
       pAbout.textContent = '';
       if (!current) return;
       var add = function (a, b) { pAbout.appendChild(el('p', 'product-size', a)); if (b) pAbout.appendChild(el('p', 'product-size', b)); };
+      if (NEW && isPrint() && pressed(papers) === 'Canvas') {   // the lines that say paper say canvas
+        var plain = add, cloth = function (t) { return t && t.replace(/^Paper/, 'Canvas').replace('white paper', 'white').replace('is the paper', 'is the canvas'); };
+        add = function (a, b) { plain(cloth(a), cloth(b)); };
+      }
       if (current.hasAttribute('data-book')) { (BOOK_ABOUT[current.getAttribute('data-item')] || []).forEach(function (p) { add(p[0], p[1]); }); return; }   // a book: its own three pairs (see BOOK_ABOUT)
       if (pressed(forms) === 'Postcard') { add(POSTCARD_ABOUT); return; }   // a postcard: its one line (see POSTCARD_ABOUT)
       var size = shapeOf(current) ? pressed(sizes) : '';
@@ -2375,11 +2593,19 @@
           add('Paper ' + pl.name[0] + '” x ' + pl.name[1] + '”. Picture ' + one(pl.pic[0]) + '” x ' + one(pl.pic[1]) + '”, with white paper around it.', SIZE_ABOUT);
         } else add('Paper ' + n[0] + '” x ' + n[1] + '”. Picture ' + pic(n[0], up ? 1 : 0) + '” x ' + pic(n[1], up ? 0 : 1) + '”, with white paper around it.', SIZE_ABOUT);
       }
+      if (NEW) { newAbout(add, n); return; }   // the new prints' own lines
       [pressed(papers), pressed(forms)].forEach(function (k) { if (ABOUT[k]) add(ABOUT[k][0], ABOUT[k][1]); });
       if (pressed(forms) === 'Framed' && FRAME_ABOUT[pressed(colours)]) add(FRAME_ABOUT[pressed(colours)]);
     }
     // Framed is greyed out where the lab makes no frame for the picked paper and size; a Framed pick there goes to Unframed.
     function allowFramed() {
+      if (NEW) {   // a paper the picked size or frame does not come in is greyed out; a pick there goes to Matte
+        if (!isPrint()) return;
+        [].forEach.call(papers.children, function (b) { b.disabled = !newCents(current, pressed(sizes), b.textContent, pressed(forms), pressed(colours)); });
+        var on = papers.querySelector('button[aria-pressed="true"]');
+        if (!on || on.disabled) pick(papers, newMatte());
+        return;
+      }
       var fb = forms.querySelectorAll('button')[1], s = current && shapeOf(current);
       var ok = !s || !!priceOf(current, pressed(sizes), pressed(papers), 'Framed');
       fb.disabled = !ok;
@@ -2395,6 +2621,7 @@
     var WIDE_SCREEN = window.matchMedia('(min-width: 701px)');
     function showFrame() {
       var form = current ? pressed(forms) : '';
+      if (NEW) product.classList.toggle('choosing', isPrint() && !ownPages);   // the photo stays put while the choices go by; set here, before its box is read
       // Postcard picked (2026-12-19, his "Yes"): the real card in the grey box and its back in a second box under it,
       // both read from the card's lab file by make-postcards.swift (<name>_POSTCARD_FRONT.jpg / _BACK.jpg beside the
       // card's web copy). The glass has no zoom copy for them, so it stays away while Postcard is picked.
@@ -2418,11 +2645,11 @@
           var wide = pImg.naturalWidth >= pImg.naturalHeight;
           var longIn = sized ? Math.max(inches[0], inches[1]) : Math.max(pImg.naturalWidth, pImg.naturalHeight);
           var shortIn = sized ? Math.min(inches[0], inches[1]) : Math.min(pImg.naturalWidth, pImg.naturalHeight);
-          var paperW = wide ? longIn : shortIn, paperH = wide ? shortIn : longIn, bandIn = framed ? FRAME_MM / 25.4 : 0;
+          var paperW = wide ? longIn : shortIn, paperH = wide ? shortIn : longIn, fr = framed ? frameOf(pressed(colours)) : { face: 0, seat: 0, room: 0 };
           if (pl) { paperW = pl.paper[0]; paperH = pl.paper[1]; }   // each size's own paper (a framed 8x10, 11x14 or 24x30 can hold the frame's own)
           var fill = !WIDE_SCREEN.matches ? 1 : product.classList.contains('tall') ? PIC_BOX_TALL : PIC_BOX;   // a phone: the print fills the width (2026-12-19, his "yes")
-          var perInch = Math.min(aw * fill / (paperW + 2 * bandIn), ah * fill / (paperH + 2 * bandIn));
-          var fw = (paperW + 2 * bandIn) * perInch, fh = (paperH + 2 * bandIn) * perInch;
+          var perInch = Math.min(aw * fill / (paperW + 2 * fr.room), ah * fill / (paperH + 2 * fr.room));
+          var fw = (paperW + 2 * fr.seat) * perInch, fh = (paperH + 2 * fr.seat) * perInch;
           var share = sheetOf(current) ? 1 : PRINT_SHARE;
           var pw = paperW * perInch * share, ph = paperH * perInch * share, clip = '', pad = '', gx = 0, gy = 0;
           if (pl) {   // each size's own white (2026-12-18): the web copy sits so its picture has the size and place the print file gives it; white it carries past the paper is cut at the paper's edge, white it lacks is filled in
@@ -2435,22 +2662,26 @@
             if (gx > 0.5 || gy > 0.5) pad = ';box-sizing:content-box;background:#fff;padding:' + gy + 'px ' + gx + 'px'; else gx = gy = 0;
           }
           pFrame.style.cssText = 'left:' + (aw - fw) / 2 + 'px;top:' + (ah - fh) / 2 + 'px;width:' + fw + 'px;height:' + fh + 'px;' +
-            '--band:' + bandIn * perInch + 'px;--fl:' + Math.max(fw, fh) + 'px';
-          pImg.style.cssText = 'left:' + ((aw - pw) / 2 - gx) + 'px;top:' + ((ah - ph) / 2 - gy) + 'px;width:' + pw + 'px;height:' + ph + 'px' + clip + pad;
+            '--band:' + fr.face * perInch + 'px;--fl:' + Math.max(fw, fh) + 'px';
+          pImg.style.cssText = 'left:' + ((aw - pw) / 2 - gx) + 'px;top:' + ((ah - ph) / 2 - gy) + 'px;width:' + pw + 'px;height:' + ph + 'px' + clip + pad +
+            (NEW ? ';mix-blend-mode:multiply' + (/^(Glossy|Pearl)$/.test(pressed(papers)) ? ';filter:contrast(1.07) saturate(1.08)' : '') : '');   // on its paper's own white
           pFrame.classList.toggle('sheet', sheet);
           ['White', 'Natural', 'Silver', 'Dark Brown'].forEach(function (c) { pFrame.classList.toggle(c.toLowerCase().replace(' ', '-'), framed && pressed(colours) === c); });
+          if (NEW) { newLook(paperW * perInch, paperH * perInch, aw, ah, framed); pUnder.style.setProperty('--under', (ah + fh) / 2 + 'px'); }
           on = true;
         }
       }
       if (!on) pImg.style.cssText = '';
       pFrame.hidden = !on;
+      if (NEW) pPaper.hidden = pTop.hidden = !on;
       colours.hidden = !framed;
       if (current && !current.hasAttribute('data-book')) {   // Postcard picked: no size or paper to pick, so those two rows hide
         papers.hidden = form === 'Postcard';
         sizes.hidden = form === 'Postcard' || !shapeOf(current);
       }
-      pCorner.hidden = !framed;
-      if (framed) pCorner.src = 'images/' + FRAME_CORNER[pressed(colours)];
+      if (NEW) { [sizes, papers, forms].forEach(function (row) { row.parentNode.hidden = row.hidden; }); underPrice(); }   // each row's heading goes with it
+      pCorner.hidden = !framed || !!NEW;
+      if (framed && !NEW) pCorner.src = 'images/' + FRAME_CORNER[pressed(colours)];
       product.classList.toggle('framed', on && framed);
       product.classList.toggle('sheeted', on && sheet);
       product.classList.toggle('whole', on && !!sheetOf(current));
@@ -2474,10 +2705,10 @@
         var own = sheetOf(card), pl = own ? placeOf(card, l.size, l.paper, 'Framed') : null;
         var aw = LINE_BOX[0], ah = LINE_BOX[1], wide = im.naturalWidth >= im.naturalHeight;
         var longIn = Math.max(inches[0], inches[1]), shortIn = Math.min(inches[0], inches[1]);
-        var paperW = wide ? longIn : shortIn, paperH = wide ? shortIn : longIn, bandIn = FRAME_MM / 25.4;
+        var paperW = wide ? longIn : shortIn, paperH = wide ? shortIn : longIn, fr = frameOf(l.colour);
         if (pl) { paperW = pl.paper[0]; paperH = pl.paper[1]; }
-        var perInch = Math.min(aw * LINE_FILL / (paperW + 2 * bandIn), ah * LINE_FILL / (paperH + 2 * bandIn));
-        var fw = (paperW + 2 * bandIn) * perInch, fh = (paperH + 2 * bandIn) * perInch;
+        var perInch = Math.min(aw * LINE_FILL / (paperW + 2 * fr.room), ah * LINE_FILL / (paperH + 2 * fr.room));
+        var fw = (paperW + 2 * fr.seat) * perInch, fh = (paperH + 2 * fr.seat) * perInch;
         var pw = paperW * perInch * (own ? 1 : PRINT_SHARE), ph = paperH * perInch * (own ? 1 : PRINT_SHARE);
         var clip = '', pad = '', gx = 0, gy = 0;
         if (pl) {   // each size's own white, as showFrame
@@ -2489,9 +2720,9 @@
           if (cx > 0.05 || cy > 0.05) clip = ';clip-path:inset(' + cy + 'px ' + cx + 'px)';
           if (gx > 0.05 || gy > 0.05) pad = ';box-sizing:content-box;background:#fff;padding:' + gy + 'px ' + gx + 'px'; else gx = gy = 0;
         }
-        frame.className = 'frame' + (l.colour && l.colour !== 'Black' ? ' ' + l.colour.toLowerCase().replace(' ', '-') : '');
+        frame.className = 'frame' + (NEW ? ' ' + inFrame(l.colour) : l.colour && l.colour !== 'Black' ? ' ' + l.colour.toLowerCase().replace(' ', '-') : '');
         frame.style.cssText = 'left:' + (aw - fw) / 2 + 'px;top:' + (ah - fh) / 2 + 'px;width:' + fw + 'px;height:' + fh + 'px;' +
-          '--band:' + bandIn * perInch + 'px;--fl:' + Math.max(fw, fh) + 'px' + (own ? ';background:none;z-index:1' : '');   // own sheet: as .whole
+          '--band:' + fr.face * perInch + 'px;--fl:' + Math.max(fw, fh) + 'px' + (own ? ';background:none;z-index:1' : '');   // own sheet: as .whole
         im.style.cssText = 'inset:auto;left:' + ((aw - pw) / 2 - gx) + 'px;top:' + ((ah - ph) / 2 - gy) + 'px;width:' + pw + 'px;height:' + ph + 'px' + clip + pad;
         frame.hidden = false;
       };
@@ -2532,7 +2763,8 @@
         b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
         sizes.appendChild(b);
       });
-      pick(papers, book ? null : papers.querySelector('button'));   // the book: nothing picked, so no paper sheet, no paper words, no paper in its cart line
+      if (NEW && !book) newPapers(card);
+      pick(papers, book ? null : NEW ? newMatte() : papers.querySelector('button'));   // the book: nothing picked, so no paper sheet, no paper words, no paper in its cart line
       pick(forms, book ? null : forms.querySelector('button'));
       pick(colours, colours.querySelector('button'));
       if (want && want.item === card.getAttribute('data-item')) {   // opened from a cart line: that line's picks
@@ -3147,7 +3379,7 @@
       if (l.form === 'Framed' && frameColours.indexOf(l.colour) < 0) l.colour = frameColours[0];
     });
     // A line carries its paper. One saved before the paper row was here, or one the shop can no longer price, comes out.
-    var paperNames = [].map.call(papers.querySelectorAll('button'), function (b) { return b.textContent; });
+    var paperNames = NEW ? NEW.papers : [].map.call(papers.querySelectorAll('button'), function (b) { return b.textContent; });
     cart = cart.filter(function (l) {
       return (l.form === 'Postcard' || l.form === 'Bundle' || paperNames.indexOf(l.paper) >= 0) && !!linePrice(l);   // a postcard and a bundle have no paper
     });
