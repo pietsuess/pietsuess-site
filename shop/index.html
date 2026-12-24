@@ -3381,7 +3381,8 @@
     // A line carries its paper. One saved before the paper row was here, or one the shop can no longer price, comes out.
     var paperNames = NEW ? NEW.papers : [].map.call(papers.querySelectorAll('button'), function (b) { return b.textContent; });
     cart = cart.filter(function (l) {
-      return (l.form === 'Postcard' || l.form === 'Bundle' || paperNames.indexOf(l.paper) >= 0) && !!linePrice(l);   // a postcard and a bundle have no paper
+      var book = cards[l.item].hasAttribute('data-book') && !l.paper && !l.form;   // a book: no paper, no form
+      return (book || l.form === 'Postcard' || l.form === 'Bundle' || paperNames.indexOf(l.paper) >= 0) && !!linePrice(l);   // a postcard and a bundle have no paper
     });
     // A bundle line kept from before the cart's postcards were one bundle (2026-12-20): its cards, each a postcard line.
     cart = [].concat.apply([], cart.map(function (l) {
