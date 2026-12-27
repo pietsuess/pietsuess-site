@@ -110,6 +110,9 @@
       transition: border-color 0.2s ease;
     }
     .bar-sets a:hover, .bar-site a:hover { border-bottom-color: #111; }
+    /* The line in the three-line menu, and under it the way to the main site (2026-12-27, his words "or we could also add
+       a pietsuess.com in the main menu under a line?", then his "yes to the second idea of in the menu under a line"). */
+    .bar-sets .bar-line { align-self: stretch; height: 1px; background: #e7e7e4; margin: 4px 0; }
     /* The name's list (2026-12-20, his words "let's also have piet suess in the upper left corner open a menu which is a
        nav to my main site. SHows the other main site pages, plus instagram link", his "yes" to the spec): the top menu of
        his site's pages (their .main-nav, without Design, hidden there too) and its Instagram icon (the site's 18px) drop
@@ -1162,6 +1165,8 @@
       <a href="#destinations">DESTINATIONS</a>
       <a href="#abstract">ABSTRACT</a>
       <a href="#figure">FIGURE</a>
+      <span class="bar-line" aria-hidden="true"></span>
+      <a class="bar-out" href="https://pietsuess.com/index.html">PIETSUESS.COM</a>
     </nav>
   </div>
   <div class="bar-end">
@@ -1967,6 +1972,8 @@
           if (a) list.appendChild(a);
         });
       });
+      // The line and the entry under it stay last in the list, whatever the order (2026-12-27).
+      if (list) [].forEach.call(list.querySelectorAll('.bar-line, .bar-out'), function (n) { list.appendChild(n); });
     })();
     // The page title opens his opening paragraph and folds it back to its first line (2026-12-20, his "yes, but give it
     // the first line visible with a ..."). Since his later "yes" the words up to "old…" and their arrow do the same
@@ -2893,7 +2900,10 @@
       if (setsMenu.contains(document.activeElement)) menuMark.focus();
       setMenu(false);
     });
-    document.querySelectorAll('.bar-sets a').forEach(function (a) {
+    // The entry under the line (the main site) is a plain link: it only shuts the list (2026-12-27).
+    var barOut = document.querySelector('.bar-sets .bar-out');
+    if (barOut) barOut.addEventListener('click', function () { setMenu(false); });
+    document.querySelectorAll('.bar-sets a[href^="#"]').forEach(function (a) {
       var id = a.getAttribute('href').slice(1);
       a.setAttribute('href', HOME + '#' + id);   // the shop's own address with the set's name, also from a picture's address
       a.addEventListener('click', function (e) {
