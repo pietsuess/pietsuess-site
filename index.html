@@ -22,7 +22,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=2026-10-28">
-  <link rel="prefetch" href="build.html">
   <style>
     html, body { height: 100%; overflow: hidden; }
     body { cursor: pointer; }
@@ -218,12 +217,29 @@
      behind the one in front, so it twists and fans out, then
      each dot of every layer rises, streaks and shoots out the
      top (Chasm, f56 to f75) as the crack fades, then it cuts
-     to Build on Build's own ground.
+     to the drawn page (TARGET below), still on Build's own ground.
      The grow curve is Unveil's (CLIENTS/Unveil/scripts/
      unveil.html, variation 6).
-     Click: the way out starts now. Click again: straight to Build.
+     Click: the way out starts now. Click again: straight to the drawn page.
      ------------------------------------------------------- */
-  const TARGET = 'build.html';
+  // The page the intro cuts to: one of the five work pages, drawn fresh on every visit, never the one drawn last time
+  // (remembered in this browser only). 2026-12-27, his words: "let's also randomize what page comes up when you go to my
+  // main site. right now it's set to build", then his "yes" to this draw.
+  const PAGES = ['direct.html', 'edit.html', 'animate.html', 'photo.html', 'build.html'];
+  const LAST_KEY = 'intro-last-page';
+  const TARGET = (function () {
+    let last = null;
+    try { last = localStorage.getItem(LAST_KEY); } catch (err) { last = null; }
+    const pool = PAGES.filter(function (p) { return p !== last; });
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    try { localStorage.setItem(LAST_KEY, pick); } catch (err) { /* a private window: no memory, still a fresh draw */ }
+    return pick;
+  })();
+  // the drawn page is fetched ahead while the intro plays, so the cut is quick (the head named Build for this before)
+  const ahead = document.createElement('link');
+  ahead.rel = 'prefetch';
+  ahead.href = TARGET;
+  document.head.appendChild(ahead);
   const NAME = 'Piet Suess';
 
   // ?role= framing, same labels as js/main.js
@@ -316,17 +332,17 @@
   }
   const roleSpans = Array.from(rolesEl.children);
 
-  // the cut to Build, at the end or on a click. replace, so Back does not land on the intro again
+  // the cut to the drawn page, at the end or on a click. replace, so Back does not land on the intro again
   let gone = false;
   function go() {
     if (gone) return;
     gone = true;
     location.replace(TARGET + location.search + location.hash);
   }
-  // reduced motion: straight to Build
+  // reduced motion: straight to the drawn page
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { go(); return; }
 
-  // anything that breaks goes straight to Build
+  // anything that breaks goes straight to the drawn page
   function fail(err) {
     console.error(err);
     go();
@@ -721,7 +737,7 @@
     } catch (err) { fail(err); }
   }
 
-  // click: the way out starts now. a second click goes straight to Build
+  // click: the way out starts now. a second click goes straight to the drawn page
   function skip(e) {
     if (!started) { go(); return; }
     const t = (performance.now() - t0) / 1000;
