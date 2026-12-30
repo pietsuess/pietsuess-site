@@ -241,6 +241,19 @@
       font-size: 0.9rem;
       letter-spacing: 0.06em;
     }
+    /* On a city's own page each of that city's pictures says its place line under its name (2026-12-30, his "yes"): the
+       grey of the line on the picture's own screen (.product-place), a size smaller, justified with the last line left.
+       The main page has none. */
+    .card-place {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      color: #555;
+      text-align: justify;
+      text-align-last: left;
+      text-wrap: pretty;
+    }
     /* No price under the cards on the main page (2026-12-20, his words "I think we take teh prices off the main page"
        + his "yes"): prices show on a picture's own screen and in the cart only. */
 
@@ -2000,6 +2013,11 @@
       books.parentNode.insertBefore(rest, books.nextSibling);
       var book = books.querySelector('.card[data-item="night-colours-' + city + '-book"]');
       book.parentNode.insertBefore(book, book.parentNode.firstElementChild);
+      // That city's pictures say their place line under their name (2026-12-30, his "yes"): online the worker has written
+      // them into the page already (src/seo.js, tellCity); on the test copy they are put in here.
+      [].forEach.call(night.querySelectorAll('.card[data-place]'), function (c) {
+        if (!c.querySelector('.card-place')) c.appendChild(el('span', 'card-place', c.getAttribute('data-place')));
+      });
     })();
     // The page title opens his opening paragraph and folds it back to its first line (2026-12-20, his "yes, but give it
     // the first line visible with a ..."). Since his later "yes" the words up to "old…" and their arrow do the same
