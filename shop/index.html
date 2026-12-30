@@ -1929,6 +1929,14 @@
     var faq = document.getElementById('faq');   // the FAQ's screen (2026-12-20)
     var bundleScreen = document.getElementById('bundle');   // the bundle's own screen (2026-12-20, his "yep")
     var doneScreen = document.getElementById('done');   // ORDER COMPLETE, back from a finished payment (2026-12-21, his "yes"; showDone)
+    // A city's own page (2026-12-30, his "yes" to the spec: "same look as the shop. Heading TORONTO PHOTOGRAPHY PRINTS,
+    // that city's pictures first, its book next, then the rest of the shop. Vancouver gets the same. The main page stays
+    // as it is."): online this page at /toronto or /vancouver (the worker hands it out there with that title, src/seo.js
+    // CITIES: keep the two lists the same); on the test copy, its own address with ?city=toronto after it.
+    var ONLINE = !/\.html$/.test(location.pathname);
+    var CITIES = { toronto: 'TORONTO', vancouver: 'VANCOUVER' };
+    var city = ONLINE ? location.pathname.slice(1) : (location.search.match(/[?&]city=([a-z]+)/) || [])[1];
+    if (!Object.prototype.hasOwnProperty.call(CITIES, city)) city = '';
     // The sections in a new order on every visit (2026-12-18, Piet's words: "I want to add a randomizer, so everytime you
     // come to the site, it randomizes what sections are where, and so you'll see a different selection first", then his
     // "Yes." to: a new random order each time the shop opens, so a different section shows first; the cards inside each
@@ -1946,14 +1954,15 @@
         if (lead) lead.push(s); else groups.push([s]);
       });
       for (var i = groups.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = groups[i]; groups[i] = groups[j]; groups[j] = t; }
+      if (city) groups.sort(function (a, b) { return (b[0].id === 'night-colours') - (a[0].id === 'night-colours'); });   // a city's page: NIGHT COLOURS, then BOOKS, then the rest in its new order; what came first is not remembered
       var FIRST_KEY = 'shop-first-set', last = null;
       try { last = localStorage.getItem(FIRST_KEY); } catch (err) { last = null; }
       var NEVER_FIRST = ['knaan'];   // FAMOUS, was CELEBRITIES (its set id stays knaan)
       var mayLead = function (g) { return g[0].id !== last && NEVER_FIRST.indexOf(g[0].id) < 0; };
-      if (!mayLead(groups[0])) {   // the first one further down that may lead comes to the front: still a random pick among those
+      if (!city && !mayLead(groups[0])) {   // the first one further down that may lead comes to the front: still a random pick among those
         for (var k = 1; k < groups.length; k++) if (mayLead(groups[k])) { var g0 = groups[0]; groups[0] = groups[k]; groups[k] = g0; break; }
       }
-      try { localStorage.setItem(FIRST_KEY, groups[0][0].id); } catch (err) { /* private window: no memory, still random */ }
+      if (!city) try { localStorage.setItem(FIRST_KEY, groups[0][0].id); } catch (err) { /* private window: no memory, still random */ }
       var list = document.getElementById('set-list');
       groups.forEach(function (g) {
         g.forEach(function (s) {
@@ -1964,6 +1973,21 @@
       });
       // The line and the entry under it stay last in the list, whatever the order (2026-12-27).
       if (list) [].forEach.call(list.querySelectorAll('.bar-line, .bar-out'), function (n) { list.appendChild(n); });
+    })();
+    // A city's page (see CITIES): its heading, its pictures first, its book next. The other city's pictures come after the
+    // books, under the same set name; a press there still counts for NIGHT COLOURS (data-of, read in showProduct).
+    if (city) (function () {
+      var night = document.getElementById('night-colours'), books = document.getElementById('books');
+      document.querySelector('.shop-title button').firstChild.nodeValue = CITIES[city];
+      var rest = document.createElement('section');
+      rest.className = 'set';
+      rest.id = 'night-colours-rest';
+      rest.setAttribute('data-of', night.id);
+      rest.appendChild(night.querySelector('.set-title').cloneNode(true));
+      [].forEach.call(night.querySelectorAll('.set-part'), function (p) { if (p.id !== 'night-colours-' + city) rest.appendChild(p); });
+      books.parentNode.insertBefore(rest, books.nextSibling);
+      var book = books.querySelector('.card[data-item="night-colours-' + city + '-book"]');
+      book.parentNode.insertBefore(book, book.parentNode.firstElementChild);
     })();
     // The page title opens his opening paragraph and folds it back to its first line (2026-12-20, his "yes, but give it
     // the first line visible with a ..."). Since his later "yes" the words up to "old…" and their arrow do the same
@@ -2774,7 +2798,7 @@
       doneScreen.hidden = true;
       product.hidden = false;
       clearTimeout(lookTimer);   // the visit counter (2026-12-21, his "yes"): a picture someone stays on for 2 seconds, by its set
-      lookTimer = setTimeout(function () { if (!product.hidden && current === card) shopCount('press', inSet ? inSet.id : '', d.title || small.alt); }, LOOK_MS);
+      lookTimer = setTimeout(function () { if (!product.hidden && current === card) shopCount('press', inSet ? inSet.getAttribute('data-of') || inSet.id : '', d.title || small.alt); }, LOOK_MS);
       showFrame();   // again now that the screen shows: the paper is placed from the picture area, which has no size while hidden
       if (opening) window.scrollTo(0, 0);   // stepping keeps the screen where it is (2026-12-14, Piet's yes)
       if (want && want.toBundle && !pBundle.hidden) {   // the cart's postcards: the screen at the bundle, its top under the bar
@@ -2817,16 +2841,16 @@
     // a set's name after "#" as before. The test copy on this Mac (an address ending in .html) has no such addresses:
     // there a picture keeps its old one, the page's own address with "#" and the picture's id. An old "#<id>" address
     // still opens its picture, under its link (see the end of this script). The tab reads the open picture's title.
-    var HOME = /\.html$/.test(location.pathname) ? location.pathname : '/';
+    var HOME = !ONLINE ? location.pathname : city ? '/' + city : '/';   // on a city's page the X, the FAQ and the sets stay on that page (2026-12-30)
     var byLink = {};   // online: a link -> its card
     Object.keys(cards).forEach(function (id) {
       var c = cards[id], h = c.getAttribute('href') || '';
       if (h.charAt(0) === '/') byLink[h] = c;
-      if (HOME !== '/') c.setAttribute('href', HOME + '#' + id);   // the test copy: a card opened in a new tab opens there too
+      if (!ONLINE) c.setAttribute('href', HOME + '#' + id);   // the test copy: a card opened in a new tab opens there too
     });
     function addressOf(card) {   // where a picture shows
       var h = card.getAttribute('href') || '';
-      return HOME === '/' && h.charAt(0) === '/' ? h : HOME + '#' + card.getAttribute('data-item');
+      return ONLINE && h.charAt(0) === '/' ? h : HOME + '#' + card.getAttribute('data-item');
     }
     function go(to, swap) {   // to another address in this page (no new load), then what it names shows; swap: no new step in the history
       if (to === location.pathname + location.search + location.hash) swap = true;   // the same address again
@@ -2837,7 +2861,7 @@
     var shopTitle = (titleTag && titleTag.getAttribute('data-shop')) || document.title;   // on a picture's address the worker keeps the shop's title there
     var wantLine = null;   // a cart line pressed, for the screen it opens (see openLine); used once
     function route() {
-      var name = '', want = wantLine || deckFrom, card = HOME === '/' ? byLink[location.pathname] : null;
+      var name = '', want = wantLine || deckFrom, card = ONLINE ? byLink[location.pathname] : null;
       wantLine = null;
       hideGlass();   // another picture, or back to the cards
       if (!card) {   // the address after "#": an old picture address, the FAQ, the bundle's screen or a set
@@ -2883,7 +2907,7 @@
     // loads it fresh, as a reload does: the sections in a new order, the page at the top, from a picture too (2026-12-20,
     // his "Pressing the name should randomize again so if I'm sitting at the top and then press the name it randomizes
     // just like a shift reload" + "yes"). A plain link: the shuffle above runs on every load.
-    document.querySelector('.bar-name').setAttribute('href', HOME);   // the test copy: its own address
+    document.querySelector('.bar-name').setAttribute('href', ONLINE ? '/' : HOME);   // the test copy: its own address; from a city's page too, the main page (2026-12-30)
     // Set names: the list under the bar opens and shuts from the menu mark; a pick, a press anywhere else or Escape shuts it.
     var setsMenu = document.querySelector('.bar-menu'), menuMark = setsMenu.querySelector('.bar-mark');
     function setMenu(on) {
@@ -3732,8 +3756,8 @@
     history.scrollRestoration = 'manual';
     var arrived = '', keep = null;
     try { arrived = decodeURIComponent(location.hash.slice(1)); } catch (err) {}
-    if (HOME === '/' && byLink[location.pathname]) { if (location.hash) keep = location.pathname + location.search; }   // a picture's own address stays, without anything after "#" (2026-12-20)
-    else if (cards[arrived]) { if (HOME === '/') keep = addressOf(cards[arrived]); }   // an old "#<id>" address: online its link in its place (2026-12-20)
+    if (ONLINE && byLink[location.pathname]) { if (location.hash) keep = location.pathname + location.search; }   // a picture's own address stays, without anything after "#" (2026-12-20)
+    else if (cards[arrived]) { if (ONLINE) keep = addressOf(cards[arrived]); }   // an old "#<id>" address: online its link in its place (2026-12-20)
     else if (arrived !== 'faq' && arrived !== 'bundle') keep = HOME + location.search;   // the FAQ's and the bundle screen's addresses stay, as a picture's (2026-12-20)
     if (keep) { try { history.replaceState(null, '', keep); } catch (err) {} }
     window.scrollTo(0, 0);
