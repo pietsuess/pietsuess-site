@@ -1849,9 +1849,14 @@
   // copies opened as files and the test copy on this Mac (an address ending in .html) send nothing. The shop's script
   // below calls shopCount once a picture has stayed up 2 seconds (showProduct: a card, an arrow, a cart line, its own link) and when ORDER
   // COMPLETE shows (showDone); this one comes first, so a picture's own address opened from outside counts too.
+  // 2026-12-30, his "build both" (his words: "can we filter out my visits?"): his own looks stay out. A browser that holds
+  // the key of his private page (kept there by visits.html under 'shop-visits-key'; this page only reads it, and writes
+  // nothing) sends nothing; the worker drops what comes from an address his private page was opened from.
   var shopCount = function () {};
   (function () {
-    if (!/^https?:$/.test(location.protocol) || /\.html$/.test(location.pathname) || navigator.webdriver ||
+    var mine = false;
+    try { mine = !!localStorage.getItem('shop-visits-key'); } catch (e) {}
+    if (mine || !/^https?:$/.test(location.protocol) || /\.html$/.test(location.pathname) || navigator.webdriver ||
         /bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)) return;
     var id = window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
     var queue = [], timer = 0;
@@ -2776,10 +2781,22 @@
         window.scrollTo(0, pBundle.getBoundingClientRect().top + window.scrollY - document.querySelector('.bar').offsetHeight);
       }
     }
-    // A set name clicked in the list under the bar jumps to that set. Coming back from a product returns to the same spot.
+    // A set name clicked in the list under the bar jumps to that set. Coming back from the FAQ or the bundle's screen returns
+    // to the same spot. Coming back from a picture (2026-12-30, his words: "if we x out of any image, we should land on it
+    // in the full page", then "yes" to the spec): the cards open with that picture's card in the middle of the screen (of
+    // the part of it under the bar), however the picture was reached: a card, the arrows, a cart line, its own address.
+    // The X, Esc and the browser's Back all come through here. Its card not shown = the kept spot, as before.
     var jumpTo = null;
+    function landOn(card) {
+      var r = card.getBoundingClientRect();
+      if (!r.height) return false;
+      var bar = document.querySelector('.bar'), under = bar ? bar.offsetHeight : 0;
+      window.scrollTo(0, Math.max(0, r.top + window.scrollY + r.height / 2 - (window.innerHeight + under) / 2));
+      return true;
+    }
     function showShop(setId) {
       var wasProduct = !product.hidden || !faq.hidden || !bundleScreen.hidden;   // back from a picture, the FAQ or the bundle's screen (2026-12-20): the cards' spot
+      var left = product.hidden ? null : current;   // the picture just left, if any (2026-12-30)
       product.hidden = true;
       faq.hidden = true;
       bundleScreen.hidden = true;
@@ -2788,6 +2805,7 @@
       current = null;
       viaCard = false;   // the cards show: no picture is open by a card's press any more (see "Back to the cards" below)
       if (jumpTo && jumpTo === setId && sets[setId]) sets[setId].scrollIntoView();
+      else if (left && landOn(left)) { /* the cards open on the picture just left (2026-12-30) */ }
       else if (wasProduct) window.scrollTo(0, gridScroll);
       else if (history.state && history.state.y >= 0) window.scrollTo(0, history.state.y);   // Back to a spot keepSpot kept
       else if (sets[setId]) sets[setId].scrollIntoView();   // Back or Forward to a set's address
@@ -2940,8 +2958,8 @@
     product.querySelector('.step.next').addEventListener('click', function () { step(1); });
 
     // Back to the cards from inside a picture (2026-12-13, Piet's yes): Esc and the X in the corner of the picture's grey
-    // box lead back to the cards at the place they were left, also after stepping through several pictures (showShop puts
-    // the height back). A picture opened by a press on its card has the cards one step back in the browser's history, and
+    // box lead back to the cards; since 2026-12-30 the cards open on the picture just left, also after stepping through
+    // several pictures (showShop, landOn; before that, at the place they were left). A picture opened by a press on its card has the cards one step back in the browser's history, and
     // stepping only swaps the address, so there the way back is the browser's own Back. A picture reached any other way
     // (its own address opened, a reload, the browser's Forward) has no such step: its address is swapped for the cards'.
     var viaCard = false;
