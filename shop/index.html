@@ -486,11 +486,14 @@
       font-size: 1.35rem;
       font-weight: 500;
     }
-    .product-size, .product-ship {
+    .product-size, .product-ship, .product-place {
       margin: 6px 0 0;
       font-size: 1rem;
       color: #555;
     }
+    /* The place line under the name (2026-12-30, his "good all of that" to the 13 lines): the card's data-place, in the
+       size line's look, justified with the last line left like the lines under Add to cart. No line = nothing there. */
+    .product-place { text-align: justify; text-align-last: left; text-wrap: pretty; }
     /* His words under the picture (2026-12-14, his "do it"): only on a VANCOUVER picture's own screen. Under the grey
        box, across the picture's column, in the size line's grey, justified with the last line left. There the buying
        column runs down beside both rows, so the words sit right under the box whatever its height. Phones: one column,
@@ -558,7 +561,7 @@
     .frame-corner { display: block; width: 150px; height: 250px; margin: 24px auto 0; }
     .frame-corner[hidden] { display: none; }
     .choices.sizes button { text-transform: none; letter-spacing: 0.04em; white-space: nowrap; }
-    .product-title[hidden] + .product-price { margin-top: 0; }
+    .product-title[hidden] + .product-place[hidden] + .product-price { margin-top: 0; }
     /* "Shipping included" under the price (2026-12-19, his "yes do that"): the look of the lines under Add to cart; gone with the price */
     .product-price[hidden] ~ .product-ship { display: none; }
     .choices button {
@@ -1203,11 +1206,11 @@
       <div class="set-part" id="night-colours-toronto">
       <h3 class="set-part-title">TORONTO</h3>
       <div class="cards">
-        <a class="card" href="/tina-coffee-breakfast" data-item="tina-coffee-breakfast" data-shape="4x3" data-title="TINA COFFEE - BREAKFAST" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.7001 0.6003" data-even="1.5547">
+        <a class="card" href="/tina-coffee-breakfast" data-item="tina-coffee-breakfast" data-shape="4x3" data-title="TINA COFFEE - BREAKFAST" data-place="Tina Coffee at 1975 Dundas Street West, Toronto, with the traffic drawn out in pink." data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.7001 0.6003" data-even="1.5547">
           <span class="card-pic"><img src="images/NCT-TinaCoffee_DSC00050_POSTCARD_FRONT.jpg" data-print="images/NCT-TinaCoffee_DSC00050_EVEN.jpg" alt="TINA COFFEE - BREAKFAST" loading="lazy" decoding="async" srcset="images/NCT-TinaCoffee_DSC00050_CARD.webp 1190w, images/NCT-TinaCoffee_DSC00050_POSTCARD_FRONT.jpg 2000w" sizes="(max-width: 700px) 90.0vw, 21.5vw"></span>
           <span class="card-title">TINA COFFEE - BREAKFAST</span>
         </a>
-        <a class="card" href="/spray-can-corner" data-item="spray-can-corner" data-shape="4x3" data-title="SPRAY CAN CORNER" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.7181 0.6243" data-even="1.5335">
+        <a class="card" href="/spray-can-corner" data-item="spray-can-corner" data-shape="4x3" data-title="SPRAY CAN CORNER" data-place="A painted corner on Dundas Street West, Toronto, beside a vegetarian restaurant’s green sign." data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.7181 0.6243" data-even="1.5335">
           <span class="card-pic"><img src="images/NCT-SprayCanCorner_DSC00074_POSTCARD_FRONT.jpg" data-print="images/NCT-SprayCanCorner_DSC00074_EVEN.jpg" alt="SPRAY CAN CORNER" loading="lazy" decoding="async" srcset="images/NCT-SprayCanCorner_DSC00074_CARD.webp 1190w, images/NCT-SprayCanCorner_DSC00074_POSTCARD_FRONT.jpg 2000w" sizes="(max-width: 700px) 90.0vw, 21.5vw"></span>
           <span class="card-title">SPRAY CAN CORNER</span>
         </a>
@@ -1219,19 +1222,19 @@
           <span class="card-pic"><img src="images/NCT-LittleCrossOfTheArch_DSC00017_POSTCARD_FRONT.jpg" data-print="images/NCT-LittleCrossOfTheArch_DSC00017_EVEN.jpg" alt="LITTLE CROSS OF THE ARCH" loading="lazy" decoding="async" srcset="images/NCT-LittleCrossOfTheArch_DSC00017_CARD.webp 1190w, images/NCT-LittleCrossOfTheArch_DSC00017_POSTCARD_FRONT.jpg 2000w" sizes="(max-width: 700px) 90.0vw, 21.5vw"></span>
           <span class="card-title">LITTLE CROSS OF THE ARCH</span>
         </a>
-        <a class="card" href="/future-moca" data-item="future-moca" data-shape="4x3" data-title="FUTURE MOCA" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.7760 0.7013" data-even="1.4755">
+        <a class="card" href="/future-moca" data-item="future-moca" data-shape="4x3" data-title="FUTURE MOCA" data-place="The Tower Automotive Building on Sterling Road, Toronto, before the Museum of Contemporary Art moved in." data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.7760 0.7013" data-even="1.4755">
           <span class="card-pic"><img src="images/NCT-FutureMOCA_DSC00037_POSTCARD_FRONT.jpg" data-print="images/NCT-FutureMOCA_DSC00037_EVEN.jpg" alt="FUTURE MOCA" loading="lazy" decoding="async" srcset="images/NCT-FutureMOCA_DSC00037_CARD.webp 1190w, images/NCT-FutureMOCA_DSC00037_POSTCARD_FRONT.jpg 2000w" sizes="(max-width: 700px) 90.0vw, 21.5vw"></span>
           <span class="card-title">FUTURE MOCA</span>
         </a>
-        <a class="card" href="/colt-paper" data-item="colt-paper" data-shape="4x3" data-title="COLT PAPER" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.7080 0.6107" data-even="1.5456">
+        <a class="card" href="/colt-paper" data-item="colt-paper" data-shape="4x3" data-title="COLT PAPER" data-place="A corner of 151 Sterling Road, Toronto, one wall pink and one turquoise." data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.7080 0.6107" data-even="1.5456">
           <span class="card-pic"><img src="images/NCT-ColtPaper_DSC00042_POSTCARD_FRONT.jpg" data-print="images/NCT-ColtPaper_DSC00042_EVEN.jpg" alt="COLT PAPER" loading="lazy" decoding="async" srcset="images/NCT-ColtPaper_DSC00042_CARD.webp 1190w, images/NCT-ColtPaper_DSC00042_POSTCARD_FRONT.jpg 2000w" sizes="(max-width: 700px) 90.0vw, 21.5vw"></span>
           <span class="card-title">COLT PAPER</span>
         </a>
-        <a class="card" href="/adaptation" data-item="adaptation" data-shape="4x3" data-title="ADAPTATION" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.6952 0.5936" data-even="1.5610">
+        <a class="card" href="/adaptation" data-item="adaptation" data-shape="4x3" data-title="ADAPTATION" data-place="A chimney and its satellite dishes under the stars, Dundas Street West, Toronto." data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.6952 0.5936" data-even="1.5610">
           <span class="card-pic"><img src="images/NCT-Adaptation_DSC00071_POSTCARD_FRONT.jpg" data-print="images/NCT-Adaptation_DSC00071_EVEN.jpg" alt="ADAPTATION" loading="lazy" decoding="async" srcset="images/NCT-Adaptation_DSC00071_CARD.webp 1190w, images/NCT-Adaptation_DSC00071_POSTCARD_FRONT.jpg 2000w" sizes="(max-width: 700px) 90.0vw, 21.5vw"></span>
           <span class="card-title">ADAPTATION</span>
         </a>
-        <a class="card" href="/46-years-of-trust" data-item="46-years-of-trust" data-shape="4x3" data-title="46 YEARS OF TRUST" data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.7161 0.6216" data-even="1.5359">
+        <a class="card" href="/46-years-of-trust" data-item="46-years-of-trust" data-shape="4x3" data-title="46 YEARS OF TRUST" data-place="Neon in the window of Bento’s, an auto shop at 2000 Dundas Street West, Toronto." data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.7161 0.6216" data-even="1.5359">
           <span class="card-pic"><img src="images/NCT-46Years_DSC00076_POSTCARD_FRONT.jpg" data-print="images/NCT-46Years_DSC00076_EVEN.jpg" alt="46 YEARS OF TRUST" loading="lazy" decoding="async" srcset="images/NCT-46Years_DSC00076_CARD.webp 1190w, images/NCT-46Years_DSC00076_POSTCARD_FRONT.jpg 2000w" sizes="(max-width: 700px) 90.0vw, 21.5vw"></span>
           <span class="card-title">46 YEARS OF TRUST</span>
         </a>
@@ -1257,7 +1260,7 @@
           <span class="card-pic"><img src="images/NCV-IMG_6313_POSTCARD_FRONT.jpg" data-print="images/NCV-IMG_6313_EVEN.jpg" alt="AFTERLIFE" loading="lazy" decoding="async" srcset="images/NCV-IMG_6313_CARD.webp 1190w, images/NCV-IMG_6313_POSTCARD_FRONT.jpg 2000w" sizes="(max-width: 700px) 90.0vw, 21.5vw"></span>
           <span class="card-title">AFTERLIFE</span>
         </a>
-        <a class="card" href="/box-crates" data-item="shipping-receiving" data-shape="5x4" data-title="BOX CRATES" data-pic-share="0.7996 0.7495" data-even="1.3333">
+        <a class="card" href="/box-crates" data-item="shipping-receiving" data-shape="5x4" data-title="BOX CRATES" data-place="The loading dock at 1771 East Hastings Street, Vancouver, with snow on the ground." data-pic-share="0.7996 0.7495" data-even="1.3333">
           <span class="card-pic"><img src="images/NCV-IMG_6331_POSTCARD_FRONT.jpg" data-print="images/NCV-IMG_6331_EVEN.jpg" alt="BOX CRATES" loading="lazy" decoding="async" srcset="images/NCV-IMG_6331_CARD.webp 1190w, images/NCV-IMG_6331_POSTCARD_FRONT.jpg 2000w" sizes="(max-width: 700px) 90.0vw, 21.5vw"></span>
           <span class="card-title">BOX CRATES</span>
         </a>
@@ -1269,11 +1272,11 @@
           <span class="card-pic"><img src="images/NCV-IMG_6376_POSTCARD_FRONT.jpg" data-print="images/NCV-IMG_6376_EVEN.jpg" alt="CROSSING THE DIVIDE" loading="lazy" decoding="async" srcset="images/NCV-IMG_6376_CARD.webp 1190w, images/NCV-IMG_6376_POSTCARD_FRONT.jpg 2000w" sizes="(max-width: 700px) 90.0vw, 21.5vw"></span>
           <span class="card-title">CROSSING THE DIVIDE</span>
         </a>
-        <a class="card" href="/building-blocks" data-item="grace" data-shape="5x4" data-title="BUILDING BLOCKS" data-pic-share="0.7996 0.7495" data-even="1.3333">
+        <a class="card" href="/building-blocks" data-item="grace" data-shape="5x4" data-title="BUILDING BLOCKS" data-place="The Grace building on Industrial Avenue, Vancouver, with snow along the road." data-pic-share="0.7996 0.7495" data-even="1.3333">
           <span class="card-pic"><img src="images/NCV-IMG_6406_POSTCARD_FRONT.jpg" data-print="images/NCV-IMG_6406_EVEN.jpg" alt="BUILDING BLOCKS" loading="lazy" decoding="async" srcset="images/NCV-IMG_6406_CARD.webp 1190w, images/NCV-IMG_6406_POSTCARD_FRONT.jpg 2000w" sizes="(max-width: 700px) 90.0vw, 21.5vw"></span>
           <span class="card-title">BUILDING BLOCKS</span>
         </a>
-        <a class="card" href="/stacked-stoicism" data-item="guard-rail" data-shape="5x4" data-title="STACKED STOICISM" data-pic-share="0.7996 0.7495" data-even="1.3333">
+        <a class="card" href="/stacked-stoicism" data-item="guard-rail" data-shape="5x4" data-title="STACKED STOICISM" data-place="The rooftop tower of the Grace building on Industrial Avenue, Vancouver." data-pic-share="0.7996 0.7495" data-even="1.3333">
           <span class="card-pic"><img src="images/NCV-IMG_6411_POSTCARD_FRONT.jpg" data-print="images/NCV-IMG_6411_EVEN.jpg" alt="STACKED STOICISM" loading="lazy" decoding="async" srcset="images/NCV-IMG_6411_CARD.webp 1190w, images/NCV-IMG_6411_POSTCARD_FRONT.jpg 2000w" sizes="(max-width: 700px) 90.0vw, 21.5vw"></span>
           <span class="card-title">STACKED STOICISM</span>
         </a>
@@ -1281,17 +1284,17 @@
           <span class="card-pic"><img src="images/NCV-IMG_6404_POSTCARD_FRONT.jpg" data-print="images/NCV-IMG_6404_EVEN.jpg" alt="FLAGS OF JUSTICE" loading="lazy" decoding="async" srcset="images/NCV-IMG_6404_CARD.webp 1190w, images/NCV-IMG_6404_POSTCARD_FRONT.jpg 2000w" sizes="(max-width: 700px) 90.0vw, 21.5vw"></span>
           <span class="card-title">FLAGS OF JUSTICE</span>
         </a>
-        <a class="card" href="/were-looking" data-item="kids" data-shape="5x4" data-title="WE’RE LOOKING" data-pic-share="0.7996 0.7495" data-even="1.3333">
+        <a class="card" href="/were-looking" data-item="kids" data-shape="5x4" data-title="WE’RE LOOKING" data-place="Rusted sheds and painted walls on Southern Street, Vancouver." data-pic-share="0.7996 0.7495" data-even="1.3333">
           <span class="card-pic"><img src="images/NCV-IMG_6424_POSTCARD_FRONT.jpg" data-print="images/NCV-IMG_6424_EVEN.jpg" alt="WE’RE LOOKING" loading="lazy" decoding="async" srcset="images/NCV-IMG_6424_CARD.webp 1190w, images/NCV-IMG_6424_POSTCARD_FRONT.jpg 2000w" sizes="(max-width: 700px) 90.0vw, 21.5vw"></span>
           <span class="card-title">WE’RE LOOKING</span>
         </a>
         <!-- Added 2026-12-13 on Piet's "add the other folders I have in the shop folder": the one sheet in his folder
              NCV. The card shows his own print sheet (10800 x 7200). Title: waiting on Piet's words -->
-        <a class="card" href="/eight-of-hearts" data-item="ncv-6463" data-shape="5x4" data-title="EIGHT OF HEARTS" data-pic-share="0.7996 0.7495" data-even="1.3333">
+        <a class="card" href="/eight-of-hearts" data-item="ncv-6463" data-shape="5x4" data-title="EIGHT OF HEARTS" data-place="1220 Glen Drive, Vancouver, with headlights streaking past." data-pic-share="0.7996 0.7495" data-even="1.3333">
           <span class="card-pic"><img src="images/NCV-IMG_6463_POSTCARD_FRONT.jpg" data-print="images/NCV-IMG_6463_EVEN.jpg" alt="EIGHT OF HEARTS" loading="lazy" decoding="async" srcset="images/NCV-IMG_6463_CARD.webp 1190w, images/NCV-IMG_6463_POSTCARD_FRONT.jpg 2000w" sizes="(max-width: 700px) 90.0vw, 21.5vw"></span>
           <span class="card-title">EIGHT OF HEARTS</span>
         </a>
-        <a class="card" href="/parked-in-yellow" data-item="ncv-6328" data-shape="5x4" data-title="PARKED IN YELLOW" data-pic-share="0.7996 0.7495" data-even="1.3333">
+        <a class="card" href="/parked-in-yellow" data-item="ncv-6328" data-shape="5x4" data-title="PARKED IN YELLOW" data-place="A yellow van below the port’s grain elevators, East Vancouver." data-pic-share="0.7996 0.7495" data-even="1.3333">
           <span class="card-pic"><img src="images/NCV-IMG_6328_POSTCARD_FRONT.jpg" data-print="images/NCV-IMG_6328_EVEN.jpg" alt="PARKED IN YELLOW" loading="lazy" decoding="async" srcset="images/NCV-IMG_6328_CARD.webp 1190w, images/NCV-IMG_6328_POSTCARD_FRONT.jpg 2000w" sizes="(max-width: 700px) 90.0vw, 21.5vw"></span>
           <span class="card-title">PARKED IN YELLOW</span>
         </a>
@@ -1303,7 +1306,7 @@
           <span class="card-pic"><img src="images/NCV-IMG_6389_POSTCARD_FRONT.jpg" data-print="images/NCV-IMG_6389_EVEN.jpg" alt="CRUCIFIX OVERHEAD" loading="lazy" decoding="async" srcset="images/NCV-IMG_6389_CARD.webp 1070w, images/NCV-IMG_6389_POSTCARD_FRONT.jpg 1342w" sizes="(max-width: 700px) 80.5vw, 19.2vw"></span>
           <span class="card-title">CRUCIFIX OVERHEAD</span>
         </a>
-        <a class="card" href="/crossing-in-purple" data-item="east-van" data-shape="1x1" data-title="CROSSING IN PURPLE" data-max="28” x 28”" data-pic-share="0.7593 0.7213" data-even="1.0530">
+        <a class="card" href="/crossing-in-purple" data-item="east-van" data-shape="1x1" data-title="CROSSING IN PURPLE" data-place="The East Van Cross at Clark Drive and East 6th Avenue, Vancouver, in fog, from the railway tracks." data-max="28” x 28”" data-pic-share="0.7593 0.7213" data-even="1.0530">
           <span class="card-pic"><img src="images/NCV-IMG_5311_POSTCARD_FRONT.jpg" data-print="images/NCV-IMG_5311_EVEN.jpg" alt="CROSSING IN PURPLE" loading="lazy" decoding="async" srcset="images/NCV-IMG_5311_CARD.webp 1070w, images/NCV-IMG_5311_POSTCARD_FRONT.jpg 1342w" sizes="(max-width: 700px) 80.5vw, 19.2vw"></span>
           <span class="card-title">CROSSING IN PURPLE</span>
         </a>
@@ -1632,6 +1635,7 @@
   </div>
   <div class="product-info">
     <h1 class="product-title"></h1>
+    <p class="product-place" hidden></p>
     <p class="product-price"></p>
     <p class="product-ship">Shipping included</p>
     <p class="product-size"></p>
@@ -1929,6 +1933,14 @@
     var faq = document.getElementById('faq');   // the FAQ's screen (2026-12-20)
     var bundleScreen = document.getElementById('bundle');   // the bundle's own screen (2026-12-20, his "yep")
     var doneScreen = document.getElementById('done');   // ORDER COMPLETE, back from a finished payment (2026-12-21, his "yes"; showDone)
+    // On a picture's own address the worker hands this page out opening with that picture (2026-12-30, his "good all of
+    // that" to "each page start with its picture, its name and its place line"; src/seo.js, tell): the cards put away, the
+    // picture's screen out. Both are put back here as the file has them, before anything reads which one shows, so the
+    // script opens the picture as before. A picture that has already come is asked for again (the browser's own copy), so
+    // its "load" still comes after the script listens for it.
+    product.hidden = true;
+    shop.hidden = false;
+    (function (im) { if (im.complete && im.naturalWidth) im.removeAttribute('src'); })(product.querySelector('.product-pic img'));
     // A city's own page (2026-12-30, his "yes" to the spec: "same look as the shop. Heading TORONTO PHOTOGRAPHY PRINTS,
     // that city's pictures first, its book next, then the rest of the shop. Vancouver gets the same. The main page stays
     // as it is."): online this page at /toronto or /vancouver (the worker hands it out there with that title, src/seo.js
@@ -2013,6 +2025,7 @@
     var pImg = product.querySelector('.product-pic img');
     var pInfo = product.querySelector('.product-info');
     var pTitle = product.querySelector('.product-title');
+    var pPlace = product.querySelector('.product-place');   // the place line under the name (2026-12-30)
     var pPrice = product.querySelector('.product-price');
     var pSize = product.querySelector('.product-size');
     var sizes = product.querySelector('.choices.sizes');
@@ -2769,6 +2782,7 @@
       pImg.alt = small.alt;
       var shape = shapeOf(card);
       setText(pTitle, d.title);
+      setText(pPlace, d.place);
       setText(pSize, shape ? '' : d.size);
       sizes.textContent = '';
       sizes.hidden = !shape;
