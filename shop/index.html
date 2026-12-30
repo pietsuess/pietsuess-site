@@ -1319,22 +1319,14 @@
       <div class="cards">
         <!-- The book (2026-12-15, his words: "can we build the place for the book in the site though just use the image you
              have for now as a placeholder I also want the inner pages shown below so that you can scroll through and then
-             the back cover as well"). Title: the one on its cover and spine (his "you already know the title"). Price (his
-             "you can work out from the Prodigy site based on our other formulas"): the prints' formula on his Prodigi cart of
-             2026-12-10 for the A4 layflat, item 23.77 + shipping 39.18 USD: (3 x 23.77 + 39.18) x RATE = 157.87, so 158;
-             + 0.30, / 0.963 = 164.38, so 165. A different page count in his A4 file changes it. Picture: the front mockup
+             the back cover as well"). Title: the one on its cover and spine (his "you already know the title"). Picture: the front mockup
              (his "front and back images are good"; on the page by his "put them all up on the page anyway"). No data-shape:
              no size to pick, and the price shows as written here. data-book: no paper or frame to pick, and its pages show
              under the picture (see .product-pages). The payment worker has no line for it yet, so checkout can't take it
              (his "we can wait on linking the book up to real payments").
-             PRICE NOW $155 (2026-12-20, his words "let's bring the prices of those down a little, make my CA take 75 and my
-             US take 90 on Toronto and 90 in CA and 100 for US"; one price shows to everyone, so it is set by the Canada take;
-             his "yes" to $155): on the lab's quotes of 2026-12-16 for 20 pages (Canada 23.47 + 29.01, US 29.56 + 8.00 USD,
-             x RATE) and Stripe's fee (2.9% + 0.30 Canadian card, 3.7% + 0.30 card from abroad), he keeps about $75 on an
-             order to Canada and $95 on one to the US.
-             PRICE NOW $140 (2026-12-20, his words "let's lower the book prices again by $15"): he keeps about $61 on an order
-             to Canada and $81 on one to the US, worked as above. The card's price is written with CAD (his "yes" 2026-12-20
-             to CAD after every price); data-price stays bare, priceOf adds the CAD. -->
+             The card's price is written with CAD (his "yes" 2026-12-20
+             to CAD after every price); data-price stays bare, priceOf adds the CAD.
+             2026-12-29 (audit, his "fix all of them"): how the price was worked out is no longer written on this page. -->
         <a class="card" href="/night-colours-toronto-lay-flat-book" data-item="night-colours-toronto-book" data-title="NIGHT COLOURS TORONTO LAY FLAT BOOK" data-price="$140.00" data-book>
           <span class="card-pic"><img src="images/NCT-Book_Front_WEB.jpg" alt="NIGHT COLOURS TORONTO" loading="lazy" decoding="async" srcset="images/NCT-Book_Front_CARD.webp 1168w, images/NCT-Book_Front_WEB.jpg 1168w" sizes="(max-width: 700px) 89.6vw, 21.4vw"></span>
           <span class="card-title">NIGHT COLOURS TORONTO LAY FLAT BOOK</span>
@@ -1343,16 +1335,9 @@
              Toronto's: the same open-book photos with his Vancouver pages put in (front, the 7 picture spreads, back);
              Toronto's three description lines with Vancouver and 24 pages; the price worked out like Toronto's, for 26
              pages; checkout waiting like Toronto's). His file: Drive Photos/SHOP/NCV/NIGHTCOLOURS-Van-BOOKFull.pdf, 26 pages.
-             Title: his cover's title + his "lay flat book", as Toronto's. Price (his "get it", 2026-12-16): the prints' formula
-             on the lab's own quotes of 2026-12-16 for the A4 layflat at 26 pages (USD, Vancouver City Hall / 233 South Wacker
-             Drive, Chicago): item 26.22 to Canada, 32.74 to the US; Budget shipping 29.06 / 8.00; the higher item and the higher
-             shipping: (3 x 32.74 + 29.06) x RATE = 181.86, so 182; + 0.30, / 0.963 = 189.30, so 190.
+             Title: his cover's title + his "lay flat book", as Toronto's.
              No data-shape, data-book: as Toronto's (see its card). Its pages: the .product-pages block for this item.
-             PRICE NOW $175 (2026-12-20, his words "90 in CA and 100 for US" for this book, set by the Canada take as
-             Toronto's; his "yes" to $175): on the quotes above and Stripe's fee (2.9% + 0.30 Canadian card, 3.7% + 0.30 card
-             from abroad), he keeps about $91 on an order to Canada and $110 on one to the US.
-             PRICE NOW $160 (2026-12-20, his words "let's lower the book prices again by $15"): he keeps about $76 on an order
-             to Canada and $96 on one to the US. Card price with CAD as Toronto's. -->
+             Card price with CAD as Toronto's. -->
         <a class="card" href="/night-colours-vancouver-lay-flat-book" data-item="night-colours-vancouver-book" data-title="NIGHT COLOURS VANCOUVER LAY FLAT BOOK" data-price="$160.00" data-book>
           <span class="card-pic"><img src="images/NCV-Book_Front_WEB.jpg" alt="NIGHT COLOURS VANCOUVER" loading="lazy" decoding="async" srcset="images/NCV-Book_Front_CARD.webp 1168w, images/NCV-Book_Front_WEB.jpg 1168w" sizes="(max-width: 700px) 89.6vw, 21.4vw"></span>
           <span class="card-title">NIGHT COLOURS VANCOUVER LAY FLAT BOOK</span>
@@ -2146,20 +2131,16 @@
     var gridScroll = 0;
 
     // Sizes and prices by picture shape, one table for cards, product screen and cart.
-    // Price in Canadian dollars, as written in the table (2026-12-12): (m x the lab's charge for the item + the lab's shipping charge),
-    // m = 3, 2.5, 2, 1.75 from the smallest size up; x RATE, rounded up; + 30 cents, / 0.963 for Stripe's foreign-card fee, rounded up;
-    // a size at or under the one below = that one + $10. Unframed: raised where needed so at least this is kept after lab + Stripe:
-    // 3x2 $35, 50, 70, 90, 110; 4x3 and 1x1 $35, 50, 80, 110. Framed 3x2 and 2x3 (2026-12-14), the same way: $150, 190, 230, 270, 310. Prodigi quoted 2026-12-10/11; shipping = the higher of Canada and US. Tax is not in it.
+    // Prices in Canadian dollars, as written in the table. Tax is not in them.
+    // 2026-12-29 (audit, his "fix all of them"): how the prices were worked out is no longer written on this page.
     // A card without data-shape keeps the size and price written on it.
     var RATE = 1.4288;   // one US dollar in Canadian dollars, Bank of Canada daily average for 2026-12-09
     // price[paper][form][size]: null = the lab makes no frame for that paper and size (Framed is greyed out there).
     // Papers and frames quoted 2026-12-11 (frames: classic, no mount, acrylic). canvas: Canvas is off; its old prices, kept
     // for the four sizes from the smallest before 12” x 8” came in.
-    // 2026-12-21, his "let me keep $20 at the lowest price", then "Yes swap those in": the smallest unframed size of
-    // each shape (the first number of each Unframed row) sells at the lowest whole dollar that keeps at least $20 on an
-    // order to Canada or the US after the lab and Stripe: (20 + 0.30 + the lab's charge in CAD) / 0.963, rounded up; lab
-    // quotes of 2026-12-18 (8x12: the 2026-12-11 items with the 2026-12-18 shipping to Canada). A4 65 / 66 / 68, 8x10
-    // 62 / 64 / 68, 8x8 61 / 64 / 66, 8x12 65 / 66 / 68 (Lustre / Photo Rag / Watercolour); every other price as it was.
+    // 2026-12-21, his "Yes swap those in": new prices for the smallest unframed size of each shape (the first number of
+    // each Unframed row): A4 65 / 66 / 68, 8x10 62 / 64 / 68, 8x8 61 / 64 / 66, 8x12 65 / 66 / 68 (Lustre / Photo Rag /
+    // Watercolour); every other price as it was.
     var SHAPES = {
       '3x2': { sizes: ['12” x 8”', '18” x 12”', '24” x 16”', '30” x 20”', '36” x 24”'],
                price: { 'Photo Rag':   { Unframed: [66, 109, 137, 173, 235], Framed: [335, 470, 546, 714, 796] },
@@ -2175,16 +2156,14 @@
                canvas: [112, 145, 186, 260] },
       // 2026-12-18, Piet's yes to the sizes, to the prices ("yes do it put them up") and to the change: even white. Each
       // picture sells on paper of its group's shape, the picture in the middle with the same white on all four sides (its
-      // print files: make-prints.py). Prices by the rule above from the lab's quotes of 2026-12-18, m = 3, 2.5, 2; floors
-      // kept: unframed 3:2 group $35, 50, 70 and 4:3 group $35, 50, 80; framed 3:2 group $150, 190, 230.
+      // print files: make-prints.py).
       // The 3:2 group (the 3:2 pictures and those near 3:2) on 3:4 paper; frames 30X40, 45X60, 60X80 cm.
       // 2026-12-18 evening, his yes to more sizes ("the most sizes we can get", "allow for uneven borders if it means it can
       // be framed") and his "yes" to their prices: A4 (297 x 210 mm, the A4 frame), 20” x 16” (40X50 cm), 28” x 20” (50X70
-      // cm) added. Same rule, two sizes per step from the smallest up: m = 3, 3, 2.5, 2.5, 2, 2; floors the same way,
-      // unframed $35, 35, 50, 50, 70, 70, framed $150, 150, 190, 190, 230, 230. Today's prices unchanged.
+      // cm) added. Today's prices unchanged.
       // 2026-12-18 afternoon, A1 (33.1” x 23.4”, 841 x 594 mm) after 32” x 24”, his words "anything that is too big of a
-      // white border at the large size add the a1" and "yes, do it"; prices his pick: worked like the 32” x 24” (m = 2,
-      // floors unframed $70, framed $230). Only on pictures with no max of their own (those with an A1 print file).
+      // white border at the large size add the a1" and "yes, do it"; prices his pick.
+      // Only on pictures with no max of their own (those with an A1 print file).
       '4x3': { sizes: ['11.7” x 8.3”', '16” x 12”', '20” x 16”', '24” x 18”', '28” x 20”', '32” x 24”', '33.1” x 23.4”'],
                price: { 'Photo Rag':   { Unframed: [66, 99, 114, 132, 148, 187, 197], Framed: [358, 448, 551, 651, 652, 677, 700] },
                         'Lustre':      { Unframed: [65, 87, 100, 103, 126, 133, 143], Framed: [329, 404, 475, 547, 611, 632, 643] },
@@ -2197,7 +2176,7 @@
       // The 4:3 group (the 4:3 pictures and those near 4:3) on 11x14 and 4:5 paper; frames 28X35 and 40X50 cm.
       // 2026-12-18 evening, the same yes as the 3:2 group: 10” x 8” (framed: Watercolour 20X25 cm, Lustre and Photo Rag the
       // A4 frame) and 24” x 18” (3:4 paper, 45X60 cm) added; 30” x 24” framed on Lustre and Photo Rag now in the 60X80 cm
-      // frame, the picture as on its loose 30” x 24”. m = 3, 3, 2.5, 2.5, 2; floors unframed $35, 35, 50, 50, 80.
+      // frame, the picture as on its loose 30” x 24”.
       '5x4': { sizes: ['10” x 8”', '14” x 11”', '20” x 16”', '24” x 18”', '30” x 24”'],
                price: { 'Photo Rag':   { Unframed: [64, 89, 114, 132, 194], Framed: [358, 427, 551, 651, 677] },
                         'Lustre':      { Unframed: [62, 87, 100, 103, 173], Framed: [329, 375, 475, 547, 597] },
@@ -2220,8 +2199,8 @@
                         'Watercolour': { Unframed: [163], Framed: [null] } },
                canvas: [224] },
       // East Van on square paper (2026-12-18 evening, his yes to the squares and to their prices): the whole picture, top
-      // and bottom white = its short side / 6; frames 20X20 to 70X70 cm. m = 3, 3, 2.5, 2.5, 2, 2; floors unframed $35, 35,
-      // 50, 50, 80, 80. The old 1x1 sizes and their canvas prices are gone.
+      // and bottom white = its short side / 6; frames 20X20 to 70X70 cm.
+      // The old 1x1 sizes and their canvas prices are gone.
       '1x1': { sizes: ['8” x 8”', '12” x 12”', '16” x 16”', '20” x 20”', '24” x 24”', '28” x 28”'],
                price: { 'Photo Rag':   { Unframed: [64, 86, 110, 126, 189, 200], Framed: [307, 404, 473, 623, 657, 714] },
                         'Lustre':      { Unframed: [61, 87, 97, 103, 142, 143], Framed: [289, 352, 427, 527, 570, 634] },
@@ -3312,25 +3291,28 @@
     // no glass (was 10px in either direction: a phone's browser starts its own scroll at about 8px, and once it has, the
     // page went on moving under the glass); while the glass is up, every move is kept from the page, and the page is put
     // back at once if it moves anyway (see the scroll listener below).
-    var hold = 0, held = false, holdX = 0, holdY = 0, heldY = 0;
+    // 2026-12-29 (audit, his "fix all of them"): the flag has a name of its own, glassHeld. It was "held", the very name
+    // of the picks an arrow carries (see step): after an arrow press the scroll listener below took the picks for a
+    // finger on the glass and put the page back at the top at every scroll while the glass was up.
+    var hold = 0, glassHeld = false, holdX = 0, holdY = 0, heldY = 0;
     pArea.addEventListener('touchstart', function (e) {
       clearTimeout(hold);
-      held = false;
+      glassHeld = false;
       if (e.touches.length !== 1 || e.target.closest('button')) return;
       holdX = e.touches[0].clientX; holdY = e.touches[0].clientY;
-      hold = setTimeout(function () { held = true; heldY = window.scrollY; showGlass(holdX, holdY, LIFT); }, HOLD_MS);
+      hold = setTimeout(function () { glassHeld = true; heldY = window.scrollY; showGlass(holdX, holdY, LIFT); }, HOLD_MS);
     }, { passive: true });
     pArea.addEventListener('touchmove', function (e) {
       var t = e.touches[0];
-      if (held) { e.preventDefault(); showGlass(t.clientX, t.clientY, LIFT); return; }   // held: the finger moves the glass, the page stays put
+      if (glassHeld) { e.preventDefault(); showGlass(t.clientX, t.clientY, LIFT); return; }   // held: the finger moves the glass, the page stays put
       if (Math.hypot(t.clientX - holdX, t.clientY - holdY) > 6) clearTimeout(hold);   // moving at once: a scroll, no glass
     }, { passive: false });
-    function letGo() { clearTimeout(hold); held = false; hideGlass(); }
+    function letGo() { clearTimeout(hold); glassHeld = false; hideGlass(); }
     pArea.addEventListener('touchend', letGo);
     pArea.addEventListener('touchcancel', letGo);
     window.addEventListener('resize', hideGlass);
     window.addEventListener('scroll', function () {
-      if (!held) hideGlass();
+      if (!glassHeld) hideGlass();
       else if (!glass.hidden && window.scrollY !== heldY) window.scrollTo(window.scrollX, heldY);   // the glass is up: the page back where it was
     }, { passive: true });
     // The glass's hint (2026-12-21, his words: "on mobile we need a hint for the magnifying glass", "a little speech
