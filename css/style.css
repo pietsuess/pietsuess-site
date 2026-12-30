@@ -484,6 +484,7 @@ button {
 }
 
 .social-icons {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -491,6 +492,7 @@ button {
 }
 
 .header-utils {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -621,6 +623,47 @@ button {
 
 .social-icons .resume-social-icon:hover img {
   opacity: 1;
+}
+
+/* The small word left of the icon row: the name of the icon the mouse is on (its aria-label), in the menu's lettering.
+   Only where a mouse is used and the window has room for it beside the menu. */
+@media (hover: hover) and (min-width: 1160px) {
+  .social-icons a::before,
+  .fullscreen-btn::before {
+    content: attr(aria-label);
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    margin-right: 16px;
+    transform: translateY(-50%);
+    font-family: 'Urbanist', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--cream);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* the fullscreen button stands right of the row: past the 16px between them and the row's 120px (four icons) */
+  .fullscreen-btn::before {
+    right: calc(100% + 136px);
+  }
+
+  .social-icons a:hover::before,
+  .fullscreen-btn:hover::before {
+    opacity: 1;
+    transition: opacity 0.2s ease;
+  }
+
+  .photo-page .social-icons a::before,
+  .photo-page .fullscreen-btn::before,
+  .design-page .social-icons a::before,
+  .design-page .fullscreen-btn::before {
+    color: var(--ink);
+  }
 }
 
 .contact-resume-link {
@@ -2625,13 +2668,29 @@ body.menu-open .mobile-nav-overlay {
 
   /* Header */
   .main-nav,
-  .social-icons,
   .header-utils {
     display: none;
   }
 
   .hamburger {
     display: flex;
+  }
+
+  /* The shop's bag: the one icon of the row that stays on a phone, beside the menu button */
+  .social-icons {
+    position: fixed;
+    top: 18px;
+    right: 62px;
+    height: 28px;
+  }
+
+  .social-icons a:not(.shop-bag) {
+    display: none;
+  }
+
+  .social-icons .shop-bag {
+    padding: 12px;
+    color: var(--cream);
   }
 
   .header-inner {
