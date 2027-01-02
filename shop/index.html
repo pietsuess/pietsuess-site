@@ -583,6 +583,20 @@
     .frame-corner { display: block; width: 150px; height: 250px; margin: 24px auto 0; }
     .frame-corner[hidden] { display: none; }
     .choices.sizes button { text-transform: none; letter-spacing: 0.04em; white-space: nowrap; }
+    .choices.sizes button::after { content: attr(data-inches); display: block; height: 0; overflow: hidden; visibility: hidden; }   /* its name in inches, unseen: the button keeps that width when the centimetres show, so nothing beside it moves */
+    /* IN / CM (2027-01-02, his "and what about a CM / in conversion option?", then his "push this then build it" to the spec):
+       the unit the sizes show in. Two words with a slash between them, in the size buttons' letters: the one that shows is
+       black and underlined, the other grey; a press reaches well past the letters. Beside the word SIZE where the new prints
+       are (.pick-head); without them there is no such word, so above the sizes, at the right, inside the space that was
+       there: nothing moves. Made by the script (see IN / CM there). An id, so the new prints' rules for buttons stay off it. */
+    #units { display: flex; justify-content: flex-end; margin-top: 10px; }
+    #units[hidden] { display: none; }
+    #units:not([hidden]) + .choices.sizes { margin-top: 14px; }
+    #units button { position: relative; margin: -16px 0 -14px; padding: 16px 10px 14px; background: none; border: 0; font-family: 'Urbanist', sans-serif; font-weight: 600; font-size: 0.82rem; letter-spacing: 0.1em; line-height: 12px; color: #6a6a66; cursor: pointer; }
+    #units button:last-child { margin-right: -11px; }   /* its letters end where the sizes end */
+    #units button + button::before { content: '/'; position: absolute; left: -3px; color: #b5b5b0; }
+    #units button:hover, #units button[aria-pressed="true"] { color: #111; }
+    #units button[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
     .product-title[hidden] + .product-place[hidden] + .product-price { margin-top: 0; }
     /* "Shipping included" under the price (2026-12-19, his "yes do that"): the look of the lines under Add to cart; gone with the price */
     .product-price[hidden] ~ .product-ship { display: none; }
@@ -1097,6 +1111,9 @@
     .product.new .pick-group { margin-top: 28px; padding-top: 22px; border-top: 1px solid #dededa; }
     .product.new .pick-group[hidden] { display: none; }
     .pick-name { margin: 0 0 14px; font-family: 'Urbanist', sans-serif; font-weight: 600; font-size: 1.05rem; letter-spacing: 0.1em; line-height: 1; }
+    .pick-head { display: flex; align-items: baseline; margin: 0 0 14px; }   /* the word SIZE with IN / CM beside it (2027-01-02, see #units) */
+    .pick-head .pick-name { margin: 0; }
+    .pick-head #units { margin: 0 0 0 10px; }
     .product.new .pick-group .choices { margin-top: 0; }
     .product.new .pick-group .sizes { grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
     .product.new .pick-group button { padding: 0 4px; color: #111; letter-spacing: 0.06em; text-transform: none; }
@@ -1984,7 +2001,7 @@
       var el = ev.target.closest && ev.target.closest('a, button, summary');
       if (!el || el.classList.contains('card')) return;
       var img = el.querySelector('img');
-      var name = clean(el.getAttribute('aria-label') || el.textContent || (img && img.alt));
+      var name = clean(el.getAttribute('data-inches') || el.getAttribute('aria-label') || el.textContent || (img && img.alt));   // a size by its name in inches, whichever unit shows (IN / CM)
       if (!name || name === 'Close') return;
       if (el.classList.contains('add') && el.closest('#product')) name = clean('Add to cart · ' + document.querySelector('#product .product-title').textContent);
       if (el.closest('nav')) name = clean('Menu · ' + name);
@@ -2372,6 +2389,48 @@
         if (a) d.querySelector('.faq-a').textContent = a;
       });
     }
+    // IN / CM (2027-01-02, his "and what about a CM / in conversion option?", then his "push this then build it" to the spec;
+    // see #units in the style rules): the unit the sizes show in, on their buttons, in the paper line under Add to cart and
+    // in the cart. Inches until CM is pressed; the last press is kept in this browser. Only what shows changes: a size's name
+    // stays its name in inches (data-inches on its button, see nameOf), for the prices, the cart's lines and the worker.
+    // Whole centimetres on the buttons and in the cart, A4 and A1 by their own numbers; the paper line to one decimal.
+    var UNIT_KEY = 'shop-unit', unit = 'in', units = el('div');
+    var SHEET_CM = { '11.7': 29.7, '8.3': 21, '33.1': 84.1, '23.4': 59.4 };   // A4 and A1
+    try { if (localStorage.getItem(UNIT_KEY) === 'cm') unit = 'cm'; } catch (err) {}
+    units.id = 'units';
+    units.setAttribute('role', 'group');
+    ['in', 'cm'].forEach(function (u) {
+      var b = el('button', '', u.toUpperCase());
+      b.type = 'button';
+      b.setAttribute('data-unit', u);
+      b.setAttribute('aria-pressed', u === unit ? 'true' : 'false');
+      units.appendChild(b);
+    });
+    (function () {   // its place: beside the word SIZE; without the new prints there is no such word, so above the sizes
+      var word = document.getElementById('pick-size'), head = el('div', 'pick-head');
+      if (!word) { sizes.parentNode.insertBefore(units, sizes); return; }
+      word.parentNode.insertBefore(head, word);
+      head.appendChild(word);
+      head.appendChild(units);
+    })();
+    units.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      unit = b.getAttribute('data-unit');
+      try { localStorage.setItem(UNIT_KEY, unit); } catch (err) {}
+      pick(units, b);
+      [].forEach.call(sizes.children, function (s) { s.textContent = sizeSays(nameOf(s)); });
+      showAbout();
+      draw();
+    });
+    function sizeSays(size, alone) {   // a size as it shows; alone = away from the switch (the cart), so with its "cm"
+      var n = unit === 'cm' && String(size).match(/[0-9.]+/g);
+      return n ? n.map(function (x) { return SHEET_CM[x] || Math.round(x * 2.54); }).join(' x ') + (alone ? ' cm' : '') : size;
+    }
+    function measured(two) {   // two lengths in inches as the paper line names them: 12” x 8”, or 30.5 x 20.3 cm
+      var cm = unit === 'cm', said = two.map(function (x) { return String(Math.round(x * (cm ? 25.4 : 10)) / 10); });
+      return cm ? said.join(' x ') + ' cm' : said[0] + '” x ' + said[1] + '”';
+    }
     function inFrame(colour) { return 'in-' + colour.toLowerCase().replace(' ', '-'); }
     function newTile(look, label) {   // a paper or a frame to press: its small picture, its name
       var b = el('button');
@@ -2581,9 +2640,10 @@
         b.setAttribute('aria-pressed', b === button ? 'true' : 'false');
       });
     }
+    function nameOf(b) { return b.getAttribute('data-inches') || b.textContent; }   // a size's button by its name in inches, whichever unit shows (IN / CM)
     function pressed(group) {
       var b = group.querySelector('button[aria-pressed="true"]');
-      return b ? b.textContent : '';
+      return b ? nameOf(b) : '';
     }
     // The line under the price (2027-01-02, his "fix:"): in the US, about what the price is in US dollars; where the new
     // prints go (Canada), when a print arrives, the same words for every print (the same day, his "typically arrives in 7 -
@@ -2704,12 +2764,9 @@
       if (n.length === 2) {
         var own = sheetOf(current, size);   // his own sheet: the picture's real share of the paper, long side then short side
         var up = n[0] < n[1];         // an upright size names its short side first, so the two shares swap places
-        var pic = function (x, i) { return String(Math.round(x * (own ? own[i] : PRINT_SHARE) * 10) / 10); };
-        var pl = placeOf(current, size, pressed(papers), pressed(forms));
-        if (pl) {   // even white and each size's own white (2026-12-18): the paper and the picture as the print file has them
-          var one = function (x) { return String(Math.round(x * 10) / 10); };
-          add('Paper ' + pl.name[0] + '” x ' + pl.name[1] + '”. Picture ' + one(pl.pic[0]) + '” x ' + one(pl.pic[1]) + '”, with white paper around it.', SIZE_ABOUT);
-        } else add('Paper ' + n[0] + '” x ' + n[1] + '”. Picture ' + pic(n[0], up ? 1 : 0) + '” x ' + pic(n[1], up ? 0 : 1) + '”, with white paper around it.', SIZE_ABOUT);
+        var pic = function (x, i) { return x * (own ? own[i] : PRINT_SHARE); };
+        var pl = placeOf(current, size, pressed(papers), pressed(forms));   // even white and each size's own white (2026-12-18): the paper and the picture as the print file has them
+        add('Paper ' + measured(!pl ? n : unit === 'cm' ? pl.paper : pl.name) + '. Picture ' + measured(pl ? pl.pic : [pic(n[0], up ? 1 : 0), pic(n[1], up ? 0 : 1)]) + ', with white paper around it.', SIZE_ABOUT);
       }
       if (NEW) { newAbout(add, n); addAsks(); return; }   // the new prints' own lines
       [pressed(papers), pressed(forms)].forEach(function (k) { if (ABOUT[k]) add(ABOUT[k][0], ABOUT[k][1]); });
@@ -2798,6 +2855,7 @@
         papers.hidden = form === 'Postcard';
         sizes.hidden = form === 'Postcard' || !shapeOf(current);
       }
+      units.hidden = sizes.hidden;   // IN / CM goes with the sizes (2027-01-02)
       if (NEW) { [sizes, papers, forms].forEach(function (row) { row.parentNode.hidden = row.hidden; }); underPrice(); }   // each row's heading goes with it
       pCorner.hidden = !framed || !!NEW;
       if (framed && !NEW) pCorner.src = 'images/' + FRAME_CORNER[pressed(colours)];
@@ -2930,8 +2988,9 @@
       sizes.textContent = '';
       sizes.hidden = !shape;
       if (shape) sizesOf(card).forEach(function (label, i) {
-        var b = el('button', '', label);
+        var b = el('button', '', sizeSays(label));
         b.type = 'button';
+        b.setAttribute('data-inches', label);   // its name, whichever unit shows (IN / CM)
         b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
         sizes.appendChild(b);
       });
@@ -2941,7 +3000,7 @@
       pick(colours, colours.querySelector('button'));
       if (want && want.item === card.getAttribute('data-item')) {   // opened from a cart line: that line's picks
         [[forms, want.form], [papers, want.paper], [sizes, want.size], [colours, want.colour]].forEach(function (g) {
-          var b = g[1] && [].filter.call(g[0].querySelectorAll('button'), function (x) { return x.textContent === g[1]; })[0];
+          var b = g[1] && [].filter.call(g[0].querySelectorAll('button'), function (x) { return nameOf(x) === g[1]; })[0];
           if (b) pick(g[0], b);
         });
       }
@@ -3712,7 +3771,7 @@
           words.appendChild(fronts);
         }
         else if (d.title) words.appendChild(el('span', 'line-title', d.title));
-        if (l.size) words.appendChild(el('span', 'line-form', l.size));
+        if (l.size) words.appendChild(el('span', 'line-form', sizeSays(l.size, true)));   // in the unit picked (IN / CM)
         // a framed line names its frame colour: "Framed, Black"
         if (l.paper) words.appendChild(el('span', 'line-form', l.paper + ', ' + (l.form === 'Framed' ? l.form + ', ' + l.colour : l.form)));   // the book has no paper
         else if (postcards && !many) words.appendChild(el('span', 'line-form', l.form));   // one postcard: its one word
