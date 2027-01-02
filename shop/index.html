@@ -1125,7 +1125,7 @@
     .on-pearl .surface { background: url(images/surface-pearl.png) 0 0 / calc(64px * var(--near, 1)), linear-gradient(104deg, rgba(255,205,235,0.2), rgba(200,235,255,0.24) 30%, rgba(255,255,255,0.34) 42%, rgba(255,244,205,0.2) 47%, rgba(215,205,255,0.2) 70%, rgba(205,255,235,0.18)); }
     .on-canvas .surface { background: url(images/surface-canvas.webp) 0 0 / calc(400px * var(--near, 1)); mix-blend-mode: hard-light; opacity: 0.5; }
     /* The photo stays put while the choices go by (his ask on the samples page, computers and phones). Not with a postcard's
-       back or other pictures under it. His Vancouver words stay under the photo. */
+       back or other pictures under it. His Vancouver words under it: .pic-hold, below. */
     /* The price again right under the photo while the one beside it has scrolled out of sight (2026-12-23, his "can we put
        the price under the preview if we scroll it off frame?"): --under = the drawn print's lower edge (showFrame). On a
        phone it sits between the two arrows. It takes no presses. */
@@ -1134,10 +1134,19 @@
     .new-under s { margin-right: 6px; color: #6a6a66; font-weight: 400; }
     .new-under small { margin-left: 6px; font-size: 0.75em; }
     .product.tall .new-under { top: calc(var(--under, 100%) + 14px); }   /* an upright photo fills the window's height: less room under it */
+    .pic-hold { display: contents; }
     @media (min-width: 701px) {
       .product.new.choosing .product-pic { position: sticky; top: 106px; }   /* the middle of the window under the bar */
       .product.new.choosing.tall .product-pic { top: 72px; }
       .product.new.choosing:not(.tall) { grid-template-rows: auto 1fr; }
+      /* His Vancouver words (2027-01-01, his screenshot of the photo lying over them, "yes" to the spec): a photo that stays
+         put is let go only at the foot of the whole page, and his words are in that page, so it ran on over them. On those
+         pictures .pic-hold is a box as tall as the choices beside it: the photo stays in it to the last of them, then goes
+         up with the page, and the words begin right under it. Everywhere else, phones too, .pic-hold is no box at all. */
+      .product.new.choosing.with-text .pic-hold { display: block; grid-column: 1; grid-row: 2; align-self: stretch; min-width: 0; }
+      .product.new.choosing.with-text.tall .pic-hold { grid-row: 1 / span 2; }
+      .product.new.choosing.with-text .product-pic { margin-left: auto; margin-right: auto; }   /* an upright photo in the middle of its column */
+      .product.new.choosing.with-text .product-info { grid-column: 2; grid-row: 2; }
     }
     @media (max-width: 700px) {
       .product.new.choosing { display: block; }   /* in a one-column grid it could not leave its own row */
@@ -1641,10 +1650,12 @@
 <!-- Product screen: filled from the card that was opened -->
 <section id="product" class="product" hidden>
   <div class="product-set"><p class="set-title"></p><p class="set-part-title" hidden></p></div>
+  <div class="pic-hold">
   <div class="product-pic"><div class="frame" hidden><div class="sheen"></div></div><img alt="">
     <button class="product-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <button class="step prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
     <button class="step next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
   </div>
   <div class="product-info">
     <h1 class="product-title"></h1>
@@ -1776,7 +1787,7 @@
     </details>
     <details class="faq-item">
       <summary><svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><h2 class="faq-q">What if I change my mind?</h2></summary>
-      <p class="faq-a">Write to me within 7 days of receiving your print. Once every part of it is back with me, I’ll refund you.</p>
+      <p class="faq-a">Write to me within 7 days of receiving your print. You pay the postage back. Once every part of it is back with me, I’ll refund you.</p>
     </details>
     <details class="faq-item">
       <summary><svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><h2 class="faq-q">How do I reach you?</h2></summary>
