@@ -154,30 +154,14 @@
     /* product cards, 4 across */
     .shop { padding: 0 4vw 120px; }
     .set { padding-top: 72px; scroll-margin-top: 56px; }
-    /* the opening paragraph above the sets (2026-12-20, his ask "an opening statement at the top, a paragraph"):
-       the look of .product-text, the gap of a set. Folded under the page title (2026-12-20, his "can we put it in an
-       expand?", "also need a page title", "yes, but give it the first line visible with a ..."): the title in the set
-       names' letters (.set-title) with the FAQ's arrow before it; folded = the paragraph's first line, then "…"; a press
-       on the title opens it all, a second press folds it back. Text under the title's words, as the FAQ's answers.
-       2026-12-20 later (his "make the line end at old... and the arrow should be on the text line, not on the title",
-       then "yes" to the spec): the arrow sits at the start of the paragraph's first line, the same spot at the left;
-       folded, the paragraph ends at "I had an old…" on every screen (.shop-intro-more hidden, .shop-intro-dots shown);
-       a press on those words or the arrow (.shop-intro-lead) opens and folds it, the title still does too.
-       2026-12-20 later still (his "what's with this offset why is the text not centered", then "Put the rrow after the
-       ... and it becomes an up arrow after the last line when open" + "Yes" to the spec): title and paragraph from the
-       page's own left edge, in line with the set names and the cards (no 40px for the arrow); folded, a down arrow right
-       after "old…" (in .shop-intro-dots, so it goes with them); open, an up arrow right after "the US." (in
-       .shop-intro-more), a press on it folds the paragraph; each arrow kept on the line of the word before it
-       (.shop-intro-end); the rest as before. */
+    /* The page's title and its opening (2026-12-20, his asks "an opening statement at the top, a paragraph" and "also need a
+       page title"): the title in the set names' letters (.set-title), the paragraph in the look of .product-text, the gap
+       of a set. Folded under the title until 2027-01-02, when the story moved to a screen of its own (.about: his "an about
+       page which has a picture of me and the story. Keep the headline as it's own thing"). */
     .shop-intro { padding-top: 72px; }
-    .set-title.shop-title { margin-bottom: 12px; }   /* the folded line 12px under the title, phones too (2026-12-20, his "bring the subt title paragraph expand line up closer to the title" + "yes"; was 36px, phones 24px) */
-    .shop-title button { position: relative; display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+    .set-title.shop-title { margin-bottom: 12px; }   /* the paragraph 12px under the title, phones too (2026-12-20, his "bring the subt title paragraph expand line up closer to the title" + "yes"; was 36px, phones 24px) */
     @media (min-width: 701px) { .shop-title-break { display: none; } }   /* phones: the title in two lines, FINE ART, then PHOTOGRAPHY PRINTS; computers one line (2026-12-21, his "on mobile, split the headline into two lines" + "that's the break") */
-    .shop-intro-end { white-space: nowrap; }
-    .shop-intro-arrow { display: inline-block; width: 24px; height: 24px; margin: -6px 0; vertical-align: middle; cursor: pointer; }   /* the line keeps its height */
     .shop-intro-text { margin: 0; font-size: 1rem; color: #555; text-align: justify; text-align-last: left; text-wrap: pretty; }
-    .shop-intro-lead { cursor: pointer; }
-    .shop-intro:not(.open) .shop-intro-more, .shop-intro.open .shop-intro-dots { display: none; }
     .set-title {
       margin: 0 0 36px;
       font-family: 'Urbanist', sans-serif;
@@ -516,6 +500,7 @@
     /* The lines under Add to cart (paper, frame, size, book): justified with the last line left, like his Vancouver words,
        and no lone last word (2026-12-18, his words "make sure my text rules for justification apply especially on mobile") */
     .product-about p { text-align: justify; text-align-last: left; text-wrap: pretty; }
+    .product-about .product-ask { margin-top: 18px; color: #111; }   /* a question of the FAQ under the Framed lines, its answer after it in the lines' grey (2027-01-02, see addAsks) */
     .product-text p + p { margin-top: 1em; }
     /* The book's pages (2026-12-15, his words, see the book's card): under the grey box in the picture's column, one under
        the other at the column's width, the back cover last, the grid's own gap between them. Placed like his Vancouver
@@ -883,6 +868,7 @@
       letter-spacing: 0.04em;
     }
     .cart-sum { font-variant-numeric: tabular-nums; }
+    .cart-us { margin: 4px 0 0; font-size: 1rem; color: #555; text-align: right; }   /* the total in US dollars, for visitors in the US (2027-01-02, see US) */
     .checkout { margin-top: 18px; }
 
     /* ORDER COMPLETE (2026-12-21, his words "can we setup an ORDER COMPLETE page after purchase returns from stripe
@@ -1004,6 +990,15 @@
     }
     .faq-a { margin: 0; padding: 0 0 28px 40px; font-size: 1rem; color: #555; text-align: justify; text-align-last: left; text-wrap: pretty; }
 
+    /* ABOUT (2027-01-02, his "maybe do an about page which has a picture of me and the story", his "yes" to the spec): a
+       screen of its own under the bar, with the FAQ's edges and X: his portrait from the contact page of pietsuess.com on
+       the left, on the right the story that stood under the shop's title; the two together in the middle of the screen.
+       Phones: the portrait on top. */
+    .about { position: relative; padding: 72px 4vw 120px; }
+    .about-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; max-width: 1120px; margin: 0 auto; }
+    .about-pic { display: block; width: 100%; height: auto; }
+    .about-words { margin: 0; font-size: clamp(1rem, 1.3vw, 1.25rem); line-height: 1.7; color: #555; text-align: justify; text-align-last: left; text-wrap: pretty; }
+
     /* phones (2026-12-12): cards 2 across; picture above the choices; sizes 3 a row; tighter paper names; cart full width
        and the screen's real height. 2026-12-13: bar on one line (name, menu mark, cart), set names in the list under the mark */
     @media (max-width: 700px) {
@@ -1061,6 +1056,8 @@
       .bundle-list { --w: 17.6vw; grid-template-columns: 1fr 1fr; gap: 24px 4vw; margin-top: 24px; }   /* the four bundles, two by two (2026-12-21) */
       .bundle-screen { padding: 64px 5vw 270px; }   /* the bundle's own screen: the FAQ's edges, one card across */
       .done-screen { padding: 64px 5vw 80px; }   /* ORDER COMPLETE: the FAQ's edges */
+      .about { padding: 64px 5vw 80px; }   /* ABOUT: the FAQ's edges, the portrait on top */
+      .about-pair { grid-template-columns: 1fr; gap: 24px; }
       .done-items .line { grid-template-columns: 64px 1fr auto; }   /* the cart's phone line, without its X */
       .bundle-big { grid-template-columns: 1fr; gap: 44px; }
       .big-pic { max-height: calc(100vh - 64px - 140px); }
@@ -1191,6 +1188,7 @@
       <a href="#abstract">ABSTRACT</a>
       <a href="#figure">FIGURE</a>
       <span class="bar-line" aria-hidden="true"></span>
+      <a class="bar-about" href="/about">ABOUT</a>
       <a class="bar-out" href="https://pietsuess.com/index.html">PIETSUESS.COM</a>
     </nav>
   </div>
@@ -1210,13 +1208,12 @@
 
 <main id="shop" class="shop">
 
-    <!-- Opening paragraph (2026-12-20, his "yu" + "yup" to the draft): his words from the Photo page, trimmed and
-         reordered; the last sentence is the FAQ's; "That same care ... office wall" is mine, with "rich colour" from his
-         Vancouver story. The sets shuffle in after it (appendChild), so it stays on top. Folded under the page title
-         since 2026-12-20 (his "yes, but give it the first line visible with a ..."); the title = the tab's words (his yes). -->
+    <!-- The page's title and its opening (2026-12-20; the title = the tab's words, his yes). The words of 2027-01-02: up to
+         "a space:" his, the four after it mine on his "add some colourful laguage" + "yes"; the last sentence is the FAQ's.
+         The story that stood here is the About screen's now. The sets shuffle in after this (appendChild), so it stays on top. -->
     <div class="shop-intro">
-      <h1 class="set-title shop-title"><button type="button" aria-expanded="false" aria-controls="shop-intro-text">FINE ART<br class="shop-title-break"> PHOTOGRAPHY PRINTS</button></h1>
-      <p class="shop-intro-text" id="shop-intro-text"><span class="shop-intro-lead">I am inspired by light and in awe of it. When I began taking photos as a teen, I had an <span class="shop-intro-end">old<span class="shop-intro-dots">…<svg class="shop-intro-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></span><span class="shop-intro-more"> Rolleiflex 35mm camera with a broken light meter. This was a blessing, I learned to see the light and know the exposure. Later I spent hours in the lab refining and obsessing over the prints, fine tuning my tools for dodging and burning. That same care goes into every print here, in rich colour, sized for a living room, a bedroom or an office wall. Each one is made to order by a fine art lab, framed prints come ready to hang, and shipping is included to Canada and the <span class="shop-intro-end">US.<svg class="shop-intro-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span></span></p>
+      <h1 class="set-title shop-title">FINE ART<br class="shop-title-break"> PHOTOGRAPHY PRINTS</h1>
+      <p class="shop-intro-text">Photographs by Piet Suess, printed to fill a waiting wall, add some colour to your home, or wake up a space: a jolt of pink over the sofa, a deep blue to fall asleep under, a blaze of orange for the office, a gift to make someone giddy. Each one is made to order by a fine art lab, framed prints come ready to hang, and shipping is included to Canada and the US.</p>
     </div>
 
     <!-- One set in two parts (2026-12-14, his words: "Night Colours should be one Section with it broken into two,
@@ -1228,35 +1225,35 @@
       <div class="set-part" id="night-colours-toronto">
       <h3 class="set-part-title">TORONTO</h3>
       <div class="cards">
-        <a class="card" href="/tina-coffee-breakfast" data-item="tina-coffee-breakfast" data-shape="4x3" data-title="TINA COFFEE - BREAKFAST" data-place="Tina Coffee at 1975 Dundas Street West, Toronto, with the traffic drawn out in pink." data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.7001 0.6003" data-even="1.5547">
+        <a class="card" href="/tina-coffee-breakfast" data-item="tina-coffee-breakfast" data-shape="4x3" data-title="TINA COFFEE - BREAKFAST" data-place="Tina Coffee at 1975 Dundas Street West, Toronto, with the traffic drawn out in pink." data-pic-share="0.7001 0.6003" data-even="1.5547">
           <span class="card-pic"><img src="images/NCT-TinaCoffee_DSC00050_POSTCARD_FRONT.jpg" data-print="images/NCT-TinaCoffee_DSC00050_EVEN.jpg" alt="TINA COFFEE - BREAKFAST" loading="lazy" decoding="async" srcset="images/NCT-TinaCoffee_DSC00050_CARD.webp 1190w, images/NCT-TinaCoffee_DSC00050_POSTCARD_FRONT.jpg 2000w" sizes="(max-width: 700px) 90.0vw, 21.5vw"></span>
           <span class="card-title">TINA COFFEE - BREAKFAST</span>
         </a>
-        <a class="card" href="/spray-can-corner" data-item="spray-can-corner" data-shape="4x3" data-title="SPRAY CAN CORNER" data-place="A painted corner on Dundas Street West, Toronto, beside a vegetarian restaurant’s green sign." data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.7181 0.6243" data-even="1.5335">
+        <a class="card" href="/spray-can-corner" data-item="spray-can-corner" data-shape="4x3" data-title="SPRAY CAN CORNER" data-place="A painted corner on Dundas Street West, Toronto, beside a vegetarian restaurant’s green sign." data-pic-share="0.7181 0.6243" data-even="1.5335">
           <span class="card-pic"><img src="images/NCT-SprayCanCorner_DSC00074_POSTCARD_FRONT.jpg" data-print="images/NCT-SprayCanCorner_DSC00074_EVEN.jpg" alt="SPRAY CAN CORNER" loading="lazy" decoding="async" srcset="images/NCT-SprayCanCorner_DSC00074_CARD.webp 1190w, images/NCT-SprayCanCorner_DSC00074_POSTCARD_FRONT.jpg 2000w" sizes="(max-width: 700px) 90.0vw, 21.5vw"></span>
           <span class="card-title">SPRAY CAN CORNER</span>
         </a>
-        <a class="card" href="/coloring-between-the-lines" data-item="coloring-between-the-lines" data-shape="5x4" data-title="COLORING BETWEEN THE LINES" data-place="Power lines and stars above Dundas Street West, Toronto, with a pole glowing pink." data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.7685 0.7107" data-even="1.3517">
+        <a class="card" href="/coloring-between-the-lines" data-item="coloring-between-the-lines" data-shape="5x4" data-title="COLORING BETWEEN THE LINES" data-place="Power lines and stars above Dundas Street West, Toronto, with a pole glowing pink." data-pic-share="0.7685 0.7107" data-even="1.3517">
           <span class="card-pic"><img src="images/NCT-ColouringBetweenTheLines_DSC00073_POSTCARD_FRONT.jpg" data-print="images/NCT-ColouringBetweenTheLines_DSC00073_EVEN.jpg" alt="COLORING BETWEEN THE LINES" loading="lazy" decoding="async" srcset="images/NCT-ColouringBetweenTheLines_DSC00073_CARD.webp 1190w, images/NCT-ColouringBetweenTheLines_DSC00073_POSTCARD_FRONT.jpg 2000w" sizes="(max-width: 700px) 90.0vw, 21.5vw"></span>
           <span class="card-title">COLORING BETWEEN THE LINES</span>
         </a>
-        <a class="card" href="/little-cross-of-the-arch" data-item="little-cross-of-the-arch" data-shape="4x3" data-title="LITTLE CROSS OF THE ARCH" data-place="A small brick church on Bloor Street West, Toronto, behind strings of tinsel and lights." data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.6880 0.5840" data-even="1.5708">
+        <a class="card" href="/little-cross-of-the-arch" data-item="little-cross-of-the-arch" data-shape="4x3" data-title="LITTLE CROSS OF THE ARCH" data-place="A small brick church on Bloor Street West, Toronto, behind strings of tinsel and lights." data-pic-share="0.6880 0.5840" data-even="1.5708">
           <span class="card-pic"><img src="images/NCT-LittleCrossOfTheArch_DSC00017_POSTCARD_FRONT.jpg" data-print="images/NCT-LittleCrossOfTheArch_DSC00017_EVEN.jpg" alt="LITTLE CROSS OF THE ARCH" loading="lazy" decoding="async" srcset="images/NCT-LittleCrossOfTheArch_DSC00017_CARD.webp 1190w, images/NCT-LittleCrossOfTheArch_DSC00017_POSTCARD_FRONT.jpg 2000w" sizes="(max-width: 700px) 90.0vw, 21.5vw"></span>
           <span class="card-title">LITTLE CROSS OF THE ARCH</span>
         </a>
-        <a class="card" href="/future-moca" data-item="future-moca" data-shape="4x3" data-title="FUTURE MOCA" data-place="The Tower Automotive Building on Sterling Road, Toronto, before the Museum of Contemporary Art moved in." data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.7760 0.7013" data-even="1.4755">
+        <a class="card" href="/future-moca" data-item="future-moca" data-shape="4x3" data-title="FUTURE MOCA" data-place="The Tower Automotive Building on Sterling Road, Toronto, before the Museum of Contemporary Art moved in." data-pic-share="0.7760 0.7013" data-even="1.4755">
           <span class="card-pic"><img src="images/NCT-FutureMOCA_DSC00037_POSTCARD_FRONT.jpg" data-print="images/NCT-FutureMOCA_DSC00037_EVEN.jpg" alt="FUTURE MOCA" loading="lazy" decoding="async" srcset="images/NCT-FutureMOCA_DSC00037_CARD.webp 1190w, images/NCT-FutureMOCA_DSC00037_POSTCARD_FRONT.jpg 2000w" sizes="(max-width: 700px) 90.0vw, 21.5vw"></span>
           <span class="card-title">FUTURE MOCA</span>
         </a>
-        <a class="card" href="/colt-paper" data-item="colt-paper" data-shape="4x3" data-title="COLT PAPER" data-place="A corner of 151 Sterling Road, Toronto, one wall pink and one turquoise." data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.7080 0.6107" data-even="1.5456">
+        <a class="card" href="/colt-paper" data-item="colt-paper" data-shape="4x3" data-title="COLT PAPER" data-place="A corner of 151 Sterling Road, Toronto, one wall pink and one turquoise." data-pic-share="0.7080 0.6107" data-even="1.5456">
           <span class="card-pic"><img src="images/NCT-ColtPaper_DSC00042_POSTCARD_FRONT.jpg" data-print="images/NCT-ColtPaper_DSC00042_EVEN.jpg" alt="COLT PAPER" loading="lazy" decoding="async" srcset="images/NCT-ColtPaper_DSC00042_CARD.webp 1190w, images/NCT-ColtPaper_DSC00042_POSTCARD_FRONT.jpg 2000w" sizes="(max-width: 700px) 90.0vw, 21.5vw"></span>
           <span class="card-title">COLT PAPER</span>
         </a>
-        <a class="card" href="/adaptation" data-item="adaptation" data-shape="4x3" data-title="ADAPTATION" data-place="A chimney and its satellite dishes under the stars, Dundas Street West, Toronto." data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.8421 0.7895" data-even="1.4221">
+        <a class="card" href="/adaptation" data-item="adaptation" data-shape="4x3" data-title="ADAPTATION" data-place="A chimney and its satellite dishes under the stars, Dundas Street West, Toronto." data-pic-share="0.8421 0.7895" data-even="1.4221">
           <span class="card-pic"><img src="images/NCT-Adaptation_DSC00071_POSTCARD_FRONT.jpg" data-print="images/NCT-Adaptation_DSC00071_EVEN.jpg" alt="ADAPTATION" loading="lazy" decoding="async" srcset="images/NCT-Adaptation_DSC00071_CARD.webp 1190w, images/NCT-Adaptation_DSC00071_POSTCARD_FRONT.jpg 2000w" sizes="(max-width: 700px) 90.0vw, 21.5vw"></span>
           <span class="card-title">ADAPTATION</span>
         </a>
-        <a class="card" href="/46-years-of-trust" data-item="46-years-of-trust" data-shape="4x3" data-title="46 YEARS OF TRUST" data-place="Neon in the window of Bento’s, an auto shop at 2000 Dundas Street West, Toronto." data-size="30” x 20” on watercolour" data-price="$2100.00" data-edition="5/5" data-pic-share="0.7161 0.6216" data-even="1.5359">
+        <a class="card" href="/46-years-of-trust" data-item="46-years-of-trust" data-shape="4x3" data-title="46 YEARS OF TRUST" data-place="Neon in the window of Bento’s, an auto shop at 2000 Dundas Street West, Toronto." data-pic-share="0.7161 0.6216" data-even="1.5359">
           <span class="card-pic"><img src="images/NCT-46Years_DSC00076_POSTCARD_FRONT.jpg" data-print="images/NCT-46Years_DSC00076_EVEN.jpg" alt="46 YEARS OF TRUST" loading="lazy" decoding="async" srcset="images/NCT-46Years_DSC00076_CARD.webp 1190w, images/NCT-46Years_DSC00076_POSTCARD_FRONT.jpg 2000w" sizes="(max-width: 700px) 90.0vw, 21.5vw"></span>
           <span class="card-title">46 YEARS OF TRUST</span>
         </a>
@@ -1796,6 +1793,16 @@
   </div>
 </section>
 
+<!-- ABOUT (2027-01-02, see .about in the style rules): online at /about, where the worker hands this page out with that
+     screen open and a title of its own (src/seo.js, tellStory); #about on the test copy. His story word for word. -->
+<section id="about" class="about" aria-label="About" hidden>
+  <button class="faq-close about-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="about-pair">
+    <img class="about-pic" src="images/Piet-Suess-portrait.jpg" alt="Piet Suess portrait" width="1000" height="1051" loading="lazy" decoding="async">
+    <p class="about-words">I am inspired by light and in awe of it. When I began taking photos as a teen, I had an old Rolleiflex 35mm camera with a broken light meter. This was a blessing, I learned to see the light and know the exposure. Later I spent hours in the lab refining and obsessing over the prints, fine tuning my tools for dodging and burning. That same care goes into every print here, in rich colour, sized for a living room, a bedroom or an office wall.</p>
+  </div>
+</section>
+
 <!-- The bundle's own screen (2026-12-20, his "yep" to the spec; see .bundle-screen in the style rules): its words, cards
      and thumbnails filled by the script from the cart's postcards (drawBundleScreen). -->
 <section id="bundle" class="bundle-screen" aria-label="Postcard bundle" hidden>
@@ -1849,6 +1856,7 @@
   <ul class="cart-items"></ul>
   <div class="cart-foot">
     <div class="cart-total"><span>Total</span><span class="cart-sum">$0.00</span></div>
+    <p class="cart-us" hidden></p>
     <button class="checkout" type="button" disabled>Checkout</button>
   </div>
 </aside>
@@ -1956,6 +1964,7 @@
     var product = document.getElementById('product');
     var faq = document.getElementById('faq');   // the FAQ's screen (2026-12-20)
     var bundleScreen = document.getElementById('bundle');   // the bundle's own screen (2026-12-20, his "yep")
+    var storyScreen = document.getElementById('about');   // ABOUT: his portrait and story (2027-01-02; showStory)
     var doneScreen = document.getElementById('done');   // ORDER COMPLETE, back from a finished payment (2026-12-21, his "yes"; showDone)
     // On a picture's own address the worker hands this page out opening with that picture (2026-12-30, his "good all of
     // that" to "each page start with its picture, its name and its place line"; src/seo.js, tell): the cards put away, the
@@ -1964,6 +1973,7 @@
     // its "load" still comes after the script listens for it.
     product.hidden = true;
     shop.hidden = false;
+    storyScreen.hidden = true;   // at /about the worker hands it out open (2027-01-02)
     (function (im) { if (im.complete && im.naturalWidth) im.removeAttribute('src'); })(product.querySelector('.product-pic img'));
     // A city's own page (2026-12-30, his "yes" to the spec: "same look as the shop. Heading TORONTO PHOTOGRAPHY PRINTS,
     // that city's pictures first, its book next, then the rest of the shop. Vancouver gets the same. The main page stays
@@ -2008,13 +2018,13 @@
         });
       });
       // The line and the entry under it stay last in the list, whatever the order (2026-12-27).
-      if (list) [].forEach.call(list.querySelectorAll('.bar-line, .bar-out'), function (n) { list.appendChild(n); });
+      if (list) [].forEach.call(list.querySelectorAll('.bar-line, .bar-about, .bar-out'), function (n) { list.appendChild(n); });
     })();
     // A city's page (see CITIES): its heading, its pictures first, its book next. The other city's pictures come after the
     // books, under the same set name; a press there still counts for NIGHT COLOURS (data-of, read in showProduct).
     if (city) (function () {
       var night = document.getElementById('night-colours'), books = document.getElementById('books');
-      document.querySelector('.shop-title button').firstChild.nodeValue = CITIES[city];
+      document.querySelector('.shop-title').firstChild.nodeValue = CITIES[city];
       var rest = document.createElement('section');
       rest.className = 'set';
       rest.id = 'night-colours-rest';
@@ -2030,23 +2040,6 @@
         if (!c.querySelector('.card-place')) c.appendChild(el('span', 'card-place', c.getAttribute('data-place')));
       });
     })();
-    // The page title opens his opening paragraph and folds it back to its first line (2026-12-20, his "yes, but give it
-    // the first line visible with a ..."). Since his later "yes" the words up to "old…" and their arrow do the same
-    // (.shop-intro-lead); a drag to select those words does not fold the paragraph. Since his "Yes" later that day the
-    // folded line's arrow sits after "old…" (inside the lead, so it opens it as before) and the open paragraph ends in an
-    // up arrow after "the US." that folds it.
-    (function () {
-      var intro = document.querySelector('.shop-intro'), btn = intro && intro.querySelector('.shop-title button'),
-          lead = intro && intro.querySelector('.shop-intro-lead'), upArrow = intro && intro.querySelector('.shop-intro-more .shop-intro-arrow');
-      if (!btn) return;
-      function flip() {
-        var open = intro.classList.toggle('open');
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      }
-      btn.addEventListener('click', flip);
-      if (lead) lead.addEventListener('click', function () { if (!String(window.getSelection() || '')) flip(); });
-      if (upArrow) upArrow.addEventListener('click', flip);
-    })();
     var cards = {}, sets = {};
     document.querySelectorAll('.card').forEach(function (c) { cards[c.getAttribute('data-item')] = c; });
     document.querySelectorAll('.set').forEach(function (s) { sets[s.id] = s; });
@@ -2056,6 +2049,7 @@
     var pTitle = product.querySelector('.product-title');
     var pPlace = product.querySelector('.product-place');   // the place line under the name (2026-12-30)
     var pPrice = product.querySelector('.product-price');
+    var pShip = product.querySelector('.product-ship'), SHIP = pShip.textContent;   // the line under the price and its words, "Shipping included" (see shipSays)
     var pSize = product.querySelector('.product-size');
     var sizes = product.querySelector('.choices.sizes');
     var papers = product.querySelector('.choices.papers');
@@ -2287,6 +2281,17 @@
     // THE NEW PRINTS (2026-12-23, see the style rules): null = the shop as it was. The worker puts the second lab's papers,
     // frames and prices here (src/new-prints.js) for the visitors who get them. Sizes stay the cards' own.
     var NEW = /*NEW PRINTS*/null;
+    // US DOLLARS (2027-01-02, his "fix:" on "US buyers only see CAD"): 0 = none. The worker puts the US dollars for one
+    // Canadian dollar here for visitors in the US (src/us-dollars.js). Prices and payment stay Canadian: the page says about
+    // what they come to, under a price, under the cart's total and on the bundle's screen. On the test copy: ?ship=US.
+    var US = /*US DOLLARS*/0;
+    if (!US && !ONLINE && /[?&]ship=US\b/.test(location.search)) US = 0.7;
+    function inUS(c) { return 'US$' + Math.round(c * US / 100); }   // c = Canadian cents
+    // COLOUR (2027-01-02, his "can we have colr or colour show up for the country that uses them?" + "yes all the running
+    // text"): visitors in the US read "color" in the shop's sentences, everyone else "colour". Names keep their spelling:
+    // NIGHT COLOURS, the Watercolour paper.
+    function spelt(t) { return US && t ? t.replace(/\b([Cc])olour/g, '$1olor') : t; }
+    if (US) [].forEach.call(document.querySelectorAll('.shop-intro-text, .about-words, .faq-a, .product-text p'), function (p) { p.textContent = spelt(p.textContent); });
     var pFrom = null, pPaper = null, pTop = null, pUnder = null;   // "Now printed in Canada"; the sheet under the photo and its surface over it; the price under the photo
     if (NEW) {
       product.classList.add('new');
@@ -2549,8 +2554,20 @@
       var b = group.querySelector('button[aria-pressed="true"]');
       return b ? b.textContent : '';
     }
+    // The line under the price (2027-01-02, his "fix:"): in the US, about what the price is in US dollars; where the new
+    // prints go (Canada), when a print arrives: the days of the picked frame (NEW.arrives, from the worker's src/pictorem.js).
+    // Anything else says "Shipping included", as before.
+    function shipSays(price) {
+      if (US && cents(price)) return 'About ' + inUS(cents(price)) + ', ' + SHIP.toLowerCase();
+      var days = NEW && isPrint() && NEW.arrives[pressed(forms) === 'Framed' ? pressed(colours) : 'Unframed'];
+      return days ? SHIP + ', arrives in ' + days[0] + ' to ' + days[1] + ' working days' : SHIP;
+    }
     function showPrice() {
-      if (current) setText(pPrice, priceOf(current, pressed(sizes), pressed(papers), pressed(forms), pressed(colours)));
+      if (current) {
+        var price = priceOf(current, pressed(sizes), pressed(papers), pressed(forms), pressed(colours));
+        setText(pPrice, price);
+        pShip.textContent = shipSays(price);
+      }
       if (NEW) newPrice();
       showAbout();
     }
@@ -2630,10 +2647,21 @@
           pressed(papers) === 'Canvas' ? 'The print arrives as a loose canvas with white around the picture, ready for your own frame.'
             : 'The print arrives as a loose sheet with white paper around the picture, ready for your own frame or a clip on the wall.');
     }
+    // Under the Framed lines (2027-01-02, his "fix:" on "framed prints need more trust"): two questions of the FAQ with their
+    // answers, word for word, read out of the FAQ itself, so a change there is a change here.
+    function addAsks() {
+      if (pressed(forms) !== 'Framed') return;
+      ['What if my print arrives damaged or wrong?', 'What if I change my mind?'].forEach(function (q) {
+        var d = [].filter.call(document.querySelectorAll('.faq-item'), function (x) { return x.querySelector('.faq-q').textContent === q; })[0];
+        if (!d) return;
+        pAbout.appendChild(el('p', 'product-size product-ask', q));
+        pAbout.appendChild(el('p', 'product-size', d.querySelector('.faq-a').textContent));
+      });
+    }
     function showAbout() {
       pAbout.textContent = '';
       if (!current) return;
-      var add = function (a, b) { pAbout.appendChild(el('p', 'product-size', a)); if (b) pAbout.appendChild(el('p', 'product-size', b)); };
+      var add = function (a, b) { pAbout.appendChild(el('p', 'product-size', spelt(a))); if (b) pAbout.appendChild(el('p', 'product-size', spelt(b))); };
       if (NEW && isPrint() && pressed(papers) === 'Canvas') {   // the lines that say paper say canvas
         var plain = add, cloth = function (t) { return t && t.replace(/^Paper/, 'Canvas').replace('white paper', 'white').replace('is the paper', 'is the canvas'); };
         add = function (a, b) { plain(cloth(a), cloth(b)); };
@@ -2652,9 +2680,10 @@
           add('Paper ' + pl.name[0] + '” x ' + pl.name[1] + '”. Picture ' + one(pl.pic[0]) + '” x ' + one(pl.pic[1]) + '”, with white paper around it.', SIZE_ABOUT);
         } else add('Paper ' + n[0] + '” x ' + n[1] + '”. Picture ' + pic(n[0], up ? 1 : 0) + '” x ' + pic(n[1], up ? 0 : 1) + '”, with white paper around it.', SIZE_ABOUT);
       }
-      if (NEW) { newAbout(add, n); return; }   // the new prints' own lines
+      if (NEW) { newAbout(add, n); addAsks(); return; }   // the new prints' own lines
       [pressed(papers), pressed(forms)].forEach(function (k) { if (ABOUT[k]) add(ABOUT[k][0], ABOUT[k][1]); });
       if (pressed(forms) === 'Framed' && FRAME_ABOUT[pressed(colours)]) add(FRAME_ABOUT[pressed(colours)]);
+      addAsks();
     }
     // Framed is greyed out where the lab makes no frame for the picked paper and size; a Framed pick there goes to Unframed.
     function allowFramed() {
@@ -2841,6 +2870,7 @@
       faq.hidden = true;
       bundleScreen.hidden = true;
       doneScreen.hidden = true;
+      storyScreen.hidden = true;
       product.hidden = false;
       clearTimeout(lookTimer);   // the visit counter (2026-12-21, his "yes"): a picture someone stays on for 2 seconds, by its set
       lookTimer = setTimeout(function () { if (!product.hidden && current === card) shopCount('press', inSet ? inSet.getAttribute('data-of') || inSet.id : '', d.title || small.alt); }, LOOK_MS);
@@ -2864,12 +2894,13 @@
       return true;
     }
     function showShop(setId) {
-      var wasProduct = !product.hidden || !faq.hidden || !bundleScreen.hidden;   // back from a picture, the FAQ or the bundle's screen (2026-12-20): the cards' spot
+      var wasProduct = !product.hidden || !faq.hidden || !storyScreen.hidden || !bundleScreen.hidden;   // back from a picture, the FAQ, ABOUT or the bundle's screen (2026-12-20): the cards' spot
       var left = product.hidden ? null : current;   // the picture just left, if any (2026-12-30)
       product.hidden = true;
       faq.hidden = true;
       bundleScreen.hidden = true;
       doneScreen.hidden = true;
+      storyScreen.hidden = true;
       shop.hidden = false;
       current = null;
       viaCard = false;   // the cards show: no picture is open by a card's press any more (see "Back to the cards" below)
@@ -2902,6 +2933,7 @@
       try { history[swap ? 'replaceState' : 'pushState'](null, '', to); } catch (err) { if (swap) location.replace(to); else location.assign(to); return; }
       route();
     }
+    var STORY = ONLINE ? '/about' : HOME + '#about', viaStory = false;   // ABOUT's address (the worker's STORY, src/seo.js); opened from the menu, so the X goes Back
     var titleTag = document.querySelector('title');
     var shopTitle = (titleTag && titleTag.getAttribute('data-shop')) || document.title;   // on a picture's address the worker keeps the shop's title there
     var wantLine = null;   // a cart line pressed, for the screen it opens (see openLine); used once
@@ -2912,12 +2944,15 @@
       if (!card) {   // the address after "#": an old picture address, the FAQ, the bundle's screen or a set
         try { name = decodeURIComponent(location.hash.slice(1)); } catch (err) {}
         card = cards[name];
+        if (!name && ONLINE && location.pathname === STORY) name = 'about';   // ABOUT at its own address (2027-01-02)
       }
-      document.title = card && card.getAttribute('data-title') ? card.getAttribute('data-title') + ' by Piet Suess' : shopTitle;   // as the worker's (src/seo.js)
+      document.title = card && card.getAttribute('data-title') ? card.getAttribute('data-title') + ' by Piet Suess' : name === 'about' ? 'About Piet Suess' : shopTitle;   // as the worker's (src/seo.js)
       if (name !== 'faq') viaFaqMark = false;
+      if (name !== 'about') viaStory = false;
       if (name !== 'bundle') { bundleBack = false; deckFrom = null; }
       if (card) showProduct(card, want);
       else if (name === 'faq') showFaq();   // the FAQ's screen (2026-12-20)
+      else if (name === 'about') showStory();   // ABOUT (2027-01-02)
       else if (name === 'bundle') showBundleScreen();   // the bundle's own screen (2026-12-20)
       else showShop(name);
       if (followDeck) followDeck();   // the deck belongs to the cards and the pictures' screens
@@ -3073,6 +3108,7 @@
       product.hidden = true;
       bundleScreen.hidden = true;
       doneScreen.hidden = true;
+      storyScreen.hidden = true;
       faq.hidden = false;
       window.scrollTo(0, 0);
     }
@@ -3093,6 +3129,45 @@
       if (panel.classList.contains('on') || setsMenu.classList.contains('open') || siteMenu.classList.contains('open') || contactBox.classList.contains('on')) return;
       e.preventDefault();
       closeFaq();
+    }, true);
+
+    // ABOUT (2027-01-02, his "yes" to the spec; see .about in the style rules): the menu's ABOUT opens its screen under the
+    // bar, in place of what showed. The X, Esc and the browser's Back lead back there, as from the FAQ; reached by its
+    // address or a reload, the X and Esc lead to the cards.
+    function showStory() {
+      if (!storyScreen.hidden) return;
+      if (!shop.hidden) gridScroll = window.scrollY;   // opened from the cards: keep their spot
+      shop.hidden = true;
+      product.hidden = true;
+      faq.hidden = true;
+      bundleScreen.hidden = true;
+      doneScreen.hidden = true;
+      storyScreen.hidden = false;
+      window.scrollTo(0, 0);
+    }
+    function closeStory() {
+      if (storyScreen.hidden) return;
+      if (viaStory) { viaStory = false; history.back(); return; }
+      try { history.replaceState(null, '', HOME + location.search); } catch (err) { location.replace(HOME + location.search); return; }
+      route();
+    }
+    (function (a) {
+      a.setAttribute('href', STORY);
+      a.addEventListener('click', function (e) {
+        setMenu(false);
+        if (e.button || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;   // those open it somewhere else
+        e.preventDefault();
+        if (!storyScreen.hidden) return;
+        viaStory = true;
+        go(STORY);
+      });
+    })(document.querySelector('.bar-about'));
+    storyScreen.querySelector('.about-close').addEventListener('click', closeStory);
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || e.defaultPrevented || storyScreen.hidden) return;
+      if (panel.classList.contains('on') || setsMenu.classList.contains('open') || siteMenu.classList.contains('open') || contactBox.classList.contains('on')) return;
+      e.preventDefault();
+      closeStory();
     }, true);
 
     // The bundle's own screen (2026-12-20, his "yep" to the spec; see .bundle-screen in the style rules): a press on the
@@ -3178,7 +3253,7 @@
         if (bundleBig.children[i] !== box) bundleBig.insertBefore(box, bundleBig.children[i] || null);   // a block already in its place stays put
       });
       setText(bundlePrice, n ? '$' + (packCards(ids).cents / 100).toFixed(2) + CUR : '');   // the cart line's price
-      setText(bundleCount, n ? n + (n === 1 ? ' card' : ' cards') : '');
+      setText(bundleCount, n ? n + (n === 1 ? ' card' : ' cards') + (US ? ', about ' + inUS(packCards(ids).cents) : '') : '');
       fillSay(bundleInvite, ids, false);   // the cart line's invitation, with its fan
     }
     function showBundleScreen() {
@@ -3192,6 +3267,7 @@
       product.hidden = true;
       faq.hidden = true;
       doneScreen.hidden = true;
+      storyScreen.hidden = true;
       bundleScreen.hidden = false;
       if (!was) window.scrollTo(0, 0);
     }
@@ -3496,7 +3572,7 @@
     var panel = document.getElementById('cart');
     var veil = document.querySelector('.veil');
     var list = panel.querySelector('.cart-items');
-    var sum = panel.querySelector('.cart-sum');
+    var sum = panel.querySelector('.cart-sum'), sumUS = panel.querySelector('.cart-us');
     var checkout = panel.querySelector('.checkout');
     var paySlip = document.querySelector('.pay-slip');   // PAY NOW, in from the right (2026-12-22)
     var cartBtn = document.querySelector('.bar-cart');
@@ -3596,6 +3672,7 @@
     function draw() {
       var got = drawLines(cart, list, false);
       sum.textContent = money(got.total);
+      setText(sumUS, US && got.total ? 'About ' + inUS(got.total) : '');   // visitors in the US (see US)
       checkout.disabled = cart.length === 0;
       showPay();
       document.querySelectorAll('.count').forEach(function (n) { n.textContent = got.shown; });   // the lines the cart shows
@@ -3639,6 +3716,7 @@
       product.hidden = true;
       faq.hidden = true;
       bundleScreen.hidden = true;
+      storyScreen.hidden = true;
       doneScreen.hidden = false;
       shopCount('part', 'done');   // the visit counter (2026-12-21): ORDER COMPLETE reached
       window.scrollTo(0, 0);
@@ -3803,7 +3881,8 @@
     try { arrived = decodeURIComponent(location.hash.slice(1)); } catch (err) {}
     if (ONLINE && byLink[location.pathname]) { if (location.hash) keep = location.pathname + location.search; }   // a picture's own address stays, without anything after "#" (2026-12-20)
     else if (cards[arrived]) { if (ONLINE) keep = addressOf(cards[arrived]); }   // an old "#<id>" address: online its link in its place (2026-12-20)
-    else if (arrived !== 'faq' && arrived !== 'bundle') keep = HOME + location.search;   // the FAQ's and the bundle screen's addresses stay, as a picture's (2026-12-20)
+    else if (ONLINE && location.pathname === STORY) { if (location.hash) keep = STORY + location.search; }   // ABOUT's own address stays too (2027-01-02)
+    else if (arrived !== 'faq' && arrived !== 'bundle' && arrived !== 'about') keep = HOME + location.search;   // the FAQ's and the bundle screen's addresses stay, as a picture's (2026-12-20)
     if (keep) { try { history.replaceState(null, '', keep); } catch (err) {} }
     window.scrollTo(0, 0);
     route();
